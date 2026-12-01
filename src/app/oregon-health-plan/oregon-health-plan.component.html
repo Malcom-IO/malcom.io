@@ -1,4 +1,5 @@
-<app-quillquest-shell>
+<!-- The package brings its own <main>, so the shell must not add a second. -->
+<app-quillquest-shell [ownMain]="false">
   <!-- The open-source explainer, whole. Its words are the project's: fix them there, not here. -->
   <div class="uhp-host" [innerHTML]="explainer"></div>
 
