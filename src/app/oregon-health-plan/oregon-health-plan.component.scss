@@ -10,7 +10,7 @@ app-oregon-health-plan {
   --uhp-line: var(--line);
   --uhp-control-line: var(--control-border);
   --uhp-grid: var(--line-soft);
-  --uhp-accent: var(--brand);
+  --uhp-accent: var(--brand-bright);
   --uhp-status: color-mix(in srgb, var(--caution) 9%, var(--surface));
   --uhp-error: var(--warn);
   --uhp-series-1: var(--s1);
@@ -20,6 +20,22 @@ app-oregon-health-plan {
   --uhp-series-5: var(--s5);
   --uhp-font: var(--sans);
   --uhp-font-mono: var(--mono);
+
+  // Meaning colors (0.3.0). Each is used as text on ground, paper, status and
+  // a 12% tint of itself, so each must reach 4.5:1 in both themes. Plain
+  // --brand and dark --info fall short, hence --brand-bright and --info-text.
+  --uhp-good: var(--brand-bright);
+  --uhp-caution: var(--caution);
+  --uhp-info: var(--info-text);
+  // The sign-up steps take the site's glow-card hues (edges and glows only).
+  --uhp-step-1: var(--brand);
+  --uhp-step-2: #3987e5;
+  --uhp-step-3: #1fb5a8;
+  --uhp-link: var(--brand-bright);
+  --uhp-edge: var(--brand-bright);
+  // The boxes under the title are white cards, as on the rest of the site;
+  // the calculator panels keep --uhp-status.
+  --uhp-callout: var(--surface);
 }
 
 // The site's navbar is fixed; the page starts below it. In-page links are

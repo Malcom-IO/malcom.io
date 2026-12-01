@@ -37,6 +37,8 @@
   // Accent text and edges that sit on a surface.
   --caution: #e9a23b;
   --info: #5b9bea;
+  // --info lightened to read as small text on cards and tints (4.5:1).
+  --info-text: #7fb3f0;
   --warn: #e66767;
   --rise: #f0a56a;
   --teal-text: #6fe0d6;
@@ -76,6 +78,7 @@
 
   --caution: #8c5900;
   --info: #1f66c1;
+  --info-text: #1f66c1;
   --warn: #c23333;
   --rise: #a8500f;
   --teal-text: #0f766e;
