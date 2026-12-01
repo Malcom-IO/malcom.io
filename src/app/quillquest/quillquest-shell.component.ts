@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LogoComponent } from '../shared/logo.component';
 import { ThemeToggleComponent } from '../shared/theme-toggle.component';
@@ -15,7 +15,7 @@ import { ThemeToggleComponent } from '../shared/theme-toggle.component';
  */
 @Component({
   selector: 'app-quillquest-shell',
-  imports: [DatePipe, RouterLink, RouterLinkActive, LogoComponent, ThemeToggleComponent],
+  imports: [DatePipe, NgTemplateOutlet, RouterLink, RouterLinkActive, LogoComponent, ThemeToggleComponent],
   template: `
     <header id="header">
       <nav
@@ -45,7 +45,12 @@ import { ThemeToggleComponent } from '../shared/theme-toggle.component';
       </nav>
     </header>
 
-    <main id="main-content"><ng-content></ng-content></main>
+    <ng-template #content><ng-content></ng-content></ng-template>
+    @if (ownMain()) {
+      <main id="main-content"><ng-container [ngTemplateOutlet]="content" /></main>
+    } @else {
+      <div id="main-content"><ng-container [ngTemplateOutlet]="content" /></div>
+    }
 
     <footer class="page-footer">
       <div
@@ -65,5 +70,11 @@ import { ThemeToggleComponent } from '../shared/theme-toggle.component';
   `,
 })
 export class QuillquestShellComponent {
+  /**
+   * False when the projected content brings its own <main>, as the Oregon
+   * explainer from npm does: a page may have only one visible <main>. The
+   * wrapper keeps id="main-content" either way for the skip link.
+   */
+  readonly ownMain = input(true);
   currentDate = new Date();
 }
