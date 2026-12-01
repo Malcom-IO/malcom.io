@@ -1,0 +1,542 @@
+// Shared by the Oregon Universal Health Plan opinion and floor-and-top-up pages.
+// The explainer page itself uses the open-source package's own stylesheet.
+// Chart colors are the --s1 to --s5 tokens (validated categorical slots for
+// each theme); everything else uses the site tokens too.
+
+.uhp-hero {
+  padding: 9rem 0 4.5rem;
+  border-bottom: 1px solid var(--line-soft);
+  background:
+    radial-gradient(
+      110% 80% at 85% 0%,
+      color-mix(in srgb, var(--brand) 10%, transparent),
+      transparent 60%
+    ),
+    var(--ground);
+}
+.uhp-title {
+  font-weight: 700;
+  font-size: clamp(2rem, 5.2vw, 3.3rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0 0 1.25rem;
+}
+.uhp-status {
+  margin: 1.5rem 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--brand);
+  background: var(--surface);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--text-soft);
+}
+.uhp-print-only {
+  display: none;
+}
+
+.uhp-narrow {
+  max-width: 46rem;
+}
+.uhp-body {
+  color: var(--text-soft);
+}
+.section {
+  padding: 4.5rem 0;
+}
+a {
+  color: var(--brand-bright);
+}
+
+.uhp-sub {
+  font-size: 1.2rem;
+  font-weight: 650;
+  margin: 3rem 0 0.75rem;
+}
+.uhp-card-title {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin: 0 0 0.75rem;
+}
+.uhp-kicker {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-bright);
+  margin: 0 0 0.4rem;
+}.uhp-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.uhp-note {
+  margin: 0.9rem 0 0;
+  max-width: 46rem;
+}
+
+// ------------------------------------------------------------------- tables
+.uhp-scroll {
+  // relative: keeps the visually-hidden spans in cells clipped with the table,
+  // otherwise they widen the whole page on phones.
+  position: relative;
+  overflow-x: auto;
+  margin-top: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+.uhp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+
+  th,
+  td {
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+    white-space: nowrap;
+  }
+  td:nth-child(2):not(.num) {
+    white-space: normal;
+    min-width: 15rem;
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: normal;
+    vertical-align: bottom;
+  }
+  tbody th {
+    font-weight: 600;
+    white-space: normal;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  // "Pays less than today": tint plus a leading mark, so it is not color alone.
+  .less {
+    background: color-mix(in srgb, var(--brand) 16%, transparent);
+    color: var(--text);
+  }
+  .less::before {
+    content: '\2193\00a0';
+    content: '\2193\00a0' / '';
+    color: var(--brand-bright);
+  }
+  // "Pays more than today": a mark only, no tint, so neither direction shouts.
+  .more::before {
+    content: '\2191\00a0';
+    content: '\2191\00a0' / '';
+    color: var(--caution);
+  }
+}
+
+// -------------------------------------------------- segmented controls
+.uhp-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+
+  button {
+    min-width: 2.75rem;
+    padding: 0.45rem 0.85rem;
+    background: var(--ground);
+    border: 1px solid var(--control-border);
+    border-radius: 0.5rem;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  button:hover {
+    border-color: var(--muted);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--brand-bright);
+    outline-offset: 2px;
+  }
+  button.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand);
+  }
+}
+.uhp-seg--tabs {
+  margin-top: 1.25rem;
+}
+
+.uhp-key {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+}
+.uhp-key--now {
+  height: 0;
+  width: 1rem;
+  border-radius: 0;
+  border-top: 2px dashed var(--muted);
+  vertical-align: middle;
+}
+
+// -------------------------------------------------------------------- chart
+.uhp-figure {
+  margin: 1.25rem 0 0;
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    font-size: 0.925rem;
+  }
+}
+.uhp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  list-style: none;
+  margin: 0.6rem 0 0.5rem;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+// The opinion page shares this stylesheet; its line chart uses these.
+.uhp-plot {
+  position: relative;
+
+  svg {
+    display: block;
+    overflow: visible;
+    touch-action: pan-y;
+  }
+  .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }  .tick,
+  .end {
+    font-size: 12px;
+    fill: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .end {
+    fill: var(--text-soft);
+  }
+  .axis-title {
+    font-size: 12px;
+    font-weight: 600;
+    fill: var(--text-soft);
+  }
+  .series {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .now {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+  .you,
+  .cross {
+    stroke: var(--text-soft);
+    stroke-width: 1;
+  }
+  .cross {
+    stroke: var(--muted);
+  }
+  .dot {
+    stroke: var(--surface);
+    stroke-width: 2;
+  }
+}
+.uhp-details {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+
+  summary {
+    color: var(--muted);
+    cursor: pointer;
+  }
+}
+
+.uhp-ours {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  white-space: nowrap;
+  vertical-align: 0.08em;
+}
+
+// The bridge: one row per step. Totals are plain rows;
+// On phones the Part B segment is too narrow for its label; the legend and the
+// row total carry it instead.
+@media (max-width: 575.98px) {
+}
+// One row per model. The four measures line up in columns so bar lengths can
+// be compared down the page;
+.uhp-model {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--line-soft);
+}
+@media (max-width: 991.98px) {
+  .uhp-model {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    align-items: start;
+  }
+  .uhp-model:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+// Five measures per model now, not four.
+.uhp-model {
+  grid-template-columns: minmax(0, 2.1fr) repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@media (max-width: 1199.98px) {
+  .uhp-model {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    align-items: start;
+  }
+  .uhp-model:nth-child(2) {
+    border-top: 0;
+  }
+}
+@media (max-width: 767.98px) {
+  // Tighter sections and cards so a phone shows more than one idea per screen.
+  .section {
+    padding: 3rem 0;
+  }
+  .uhp-hero {
+    padding: 7.5rem 0 3rem;
+  }
+  .uhp-sub {
+    margin-top: 2.25rem;
+  }
+}
+
+// ------------------------------------------------------------ phone layout
+@media (max-width: 767.98px) {
+  .uhp-figure {
+    padding: 1rem 0.85rem 0.85rem;
+  }
+
+  // Tables that would scroll sideways become one card per row instead: the row
+  // header on top, then a labeled line for each column.
+  .uhp-table--stack {
+    display: block;
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tbody,
+    tr {
+      display: block;
+    }
+    tr {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    tr:last-child {
+      border-bottom: 0;
+    }
+    tbody th {
+      display: block;
+      padding: 0 0 0.35rem;
+      border: 0;
+      font-size: 1.05rem;
+    }
+    td,
+    td.num {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      min-width: 0;
+      padding: 0.3rem 0.5rem;
+      border: 0;
+      border-radius: 0.35rem;
+      text-align: right;
+      white-space: normal;
+    }
+    td::before {
+      content: attr(data-label);
+      color: var(--muted);
+      margin-right: auto;
+      font-size: 0.875rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    // The "pays less" arrow sits with the amount, not with the label.
+    td.less::before {
+      content: attr(data-label);
+      color: var(--text-soft);
+    }
+    td.less::after {
+      content: '\2193';
+      content: '\2193' / '';
+      order: 3;
+      color: var(--brand-bright);
+    }
+    td.more::before {
+      content: attr(data-label);
+      color: var(--text-soft);
+    }
+    td.more::after {
+      content: '\2191';
+      content: '\2191' / '';
+      order: 3;
+      color: var(--caution);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ print
+// Also what scripts/make-uhp-pdf.mjs renders into the downloadable PDF. The
+// light tokens are forced for print in styles.scss.
+@media print {
+  .uhp-hero {
+    padding: 0 0 1.5rem;
+    background: none;
+  }
+  .section {
+    padding: 1.6rem 0;
+  }  .uhp-screen-only {
+    display: none !important;
+  }
+  .uhp-print-only {
+    display: block;
+  }
+  // "Show ... as a table" is a control; on paper the table is simply there.
+  .uhp-details > summary {
+    display: none;
+  }
+  // The calculator note and the households table start a page together, and
+  // each of the board's four example tables stays whole.
+  // These sections open with a heading, a line of text and one block that
+  // cannot split; started mid-page they strand the heading.
+  #calculator,
+  #status-quo,
+  #total-cost {
+    break-before: page;
+  }
+  // A calculator cannot work on paper. Each one is replaced by a pointer to
+  // the web page (uhp-calculator.component.scss hides the calculator itself);
+  // The six cards are kept whole and do not fit under the hero, and Chrome
+  // then leaves their heading behind on page one. The hero is the cover page;
+  // the short version starts the next one.
+  #short-version {
+    break-before: page;
+  }
+  .uhp-print-note {
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  // The collapsed sections are opened for print; their toggles are just labels.
+  summary {
+    list-style: none;
+    pointer-events: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  // Nothing boxed is cut in two by a page edge: every card, each model, each
+  // form field, each figure and each table moves to the next page whole.
+  .brand-card,
+  .uhp-figure,
+  .uhp-model,
+  .uhp-status,
+  .uhp-table,
+  tr {
+    break-inside: avoid;
+  }
+  // The households table is nearly a page tall: let it run on from under its
+  // heading and break between rows instead of jumping to a fresh page.
+  .uhp-households {
+    break-inside: auto;
+
+    th,
+    td {
+      padding-top: 0.4rem;
+      padding-bottom: 0.4rem;
+    }
+  }
+  // A heading or label stays with what it introduces.
+  .h-section,
+  .uhp-sub,
+  .uhp-kicker,
+  .uhp-card-title,
+  summary,
+  figcaption,
+  .uhp-legend {
+    break-after: avoid;
+  }
+  // ...including the paragraph between a heading and its figure or cards.
+  .h-section + p,
+  .uhp-sub + p {
+    break-after: avoid;
+    // ...and is never itself cut in two to honor that.
+    break-inside: avoid;
+  }
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+  .uhp-scroll {
+    overflow: visible;
+  }
+}
+
+// The navbar is two rows tall below lg; give the sources strip room under it.
+@media screen and (max-width: 991.98px) {
+  .uhp-hero {
+    padding-top: 10rem;
+  }
+}
+
+// Example households: a name with its particulars underneath.
+.uhp-household-detail {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+// Room for a household's name on one line, so twelve rows stay compact.
+@media (min-width: 768px) {
+  .uhp-households th[scope='row'] {
+    min-width: 21rem;
+  }
+}

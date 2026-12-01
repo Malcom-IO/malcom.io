@@ -65,7 +65,7 @@ interface Line {
   imports: [RouterLink, QuillquestShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './oregon-opinion.component.html',
-  styleUrls: ['./oregon-health-plan.component.scss', './oregon-opinion.component.scss'],
+  styleUrls: ['./uhp-pages.scss', './oregon-opinion.component.scss'],
 })
 export class OregonOpinionComponent {
   private row(who: string, income: number) {

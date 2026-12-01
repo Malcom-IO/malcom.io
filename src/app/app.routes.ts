@@ -133,7 +133,7 @@ export const routes: Routes = [
       ),
     title: 'Oregon Universal Health Plan, explained: coverage, taxes, costs | Malcom IO',
     data: {
-      ogTitle: "What Oregon's Universal Health Plan would actually do",
+      ogTitle: "Oregon's proposed Universal Health Plan, explained (unofficial)",
       // Kept under ~155 chars so search results don't truncate it.
       description:
         "Oregon's proposed Universal Health Plan in plain language: who is covered, the five " +

@@ -3,262 +3,102 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  ViewEncapsulation,
   afterNextRender,
-  computed,
+  effect,
   inject,
-  signal,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { ViewportScroller } from '@angular/common';
+import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { enhanceExplainer, explainerHtml } from 'oregon-uhp-explainer/explainer';
+import type { EnhancedExplainer } from 'oregon-uhp-explainer/explainer';
 import { QuillquestShellComponent } from '../quillquest/quillquest-shell.component';
-import { MODELS, RevenueModel, SCENARIOS, payrollTax } from './uhp-model';
-
-import { HOUSEHOLD_ROWS } from './uhp-households';
-import { UhpCalculatorComponent } from './uhp-calculator.component';
-import { version as uhpCalculatorVersion } from 'oregon-uhp-explainer/package.json';
-import {
-  BEST,
-  BOARD,
-  BRIDGE,
-  LOW,
-  PRIVATE_TODAY,
-  RATE_RESET,
-  REVENUE_TARGET,
-  RAISED_IN_OREGON,
-  HIGH_PLAN,
-  SCENARIOS_STATEWIDE,
-  perPerson,
-} from './uhp-statewide';
-
-/** Longest bar in the statewide charts, in billions; bars scale against it. */
-const BAR_MAX = 8;
-
-const USD = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-});
-
-const BASE = 'https://www.oregon.gov/uhpgb';
-
-/** Chart series colors: categorical slots 1 to 5, set per theme in _tokens.scss. */
-const SERIES = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)'] as const;
+import { ThemeService, defaultTheme } from '../shared/theme.service';
 
 /**
- * A plain-language explainer of Oregon's proposed Universal Health Plan. Its
- * calculators are the open-source widget (see uhp-calculator.component.ts); the
- * rest of the page runs on the Governance Board's published models in uhp-model.ts.
+ * The page's own address. Every in-page link in the explainer starts with it,
+ * because index.html has `<base href="/">` and a bare "#sources" would go home.
+ */
+const PAGE = '/oregon-universal-health-plan';
+
+/**
+ * The explainer page is the open-source project's (npm `oregon-uhp-explainer`,
+ * github.com/Malcom-IO/oregon-uhp-explainer), pinned to an exact version in
+ * package.json. Its text is CC BY 4.0 and every figure in it is tested against
+ * the Governance Board's documents before a release, so corrections reach this
+ * page with a version bump, not a hand edit. Do not edit its wording here: open
+ * an issue on the project.
  *
- * This is a civic explainer, not studio marketing: it is deliberately neutral,
- * every number traces to a board document (see uhp-model.ts), and it says
- * plainly what the board has not decided. Not linked from the main nav.
+ * The HTML is built into the prerendered page, so it reads complete without
+ * scripts. In the browser, `enhanceExplainer` adds both calculators, the picker
+ * over the board's examples and print handling, and follows the site's theme.
+ *
+ * malcom.io's own words (the opinion link, the contact form) sit after the
+ * package's element, under their own heading, and never inside it: the project
+ * is neutral and does not link to the opinion pages.
+ *
+ * The stylesheets are the package's, scoped under `.uhp-page` and
+ * `.oregon-uhp`, hence no view encapsulation; the .scss maps the site's color
+ * tokens onto the package's.
  */
 @Component({
   selector: 'app-oregon-health-plan',
-  imports: [NgTemplateOutlet, RouterLink, QuillquestShellComponent, UhpCalculatorComponent],
+  imports: [RouterLink, QuillquestShellComponent],
   templateUrl: './oregon-health-plan.component.html',
-  styleUrl: './oregon-health-plan.component.scss',
+  styleUrls: [
+    '../../../node_modules/oregon-uhp-explainer/explainer.css',
+    '../../../node_modules/oregon-uhp-explainer/oregon-uhp.css',
+    './oregon-health-plan.component.scss',
+  ],
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OregonHealthPlanComponent {
-  readonly updated = 'November 13, 2026';
-  /** Copyright year: the year of the last update, not of the visit. */
-  readonly year = this.updated.slice(-4);
-  readonly sources = {
-    report: `${BASE}/Documents/board-meetings/2026/20261015/20261015-legislative-report-draft.pdf`,
-    brief: `${BASE}/Documents/board-meetings/2026/20261015/legislative-brief-10142026.pdf`,
-    econw: `${BASE}/Documents/board-meetings/2026/20260618/20260605-ECOnorthwest-FR-Full-Report.pdf`,
-    appendix: `${BASE}/Documents/board-meetings/2026/20261015/expenditure-revenue-appendix-10142026.pdf`,
-    board: `${BASE}/Pages/index.aspx`,
-    meetings: `${BASE}/board-meetings/Pages/2026-meetings.aspx`,
-  };
-  /** Built after each site build by scripts/make-uhp-pdf.mjs. */
-  readonly pdf = '/oregon-universal-health-plan.pdf';
+  private readonly theme = inject(ThemeService).theme;
 
-  readonly models = MODELS;
-  readonly scenarios = SCENARIOS;
-  readonly series = SERIES;
-
-  /** "One rate: 13.5%" or "Rates: 3%, 9%, 12%, 14.3%". */
-  rateLadder(m: RevenueModel): string {
-    const rates = m.rates.map((r) => this.pct(r, 2));
-    return rates.length === 1 ? `One rate: ${rates[0]}` : `Rates: ${rates.join(', ')}`;
-  }
-
-  // ---------------------------------------------------------------- coverage
-  /** From the report's "Scope of Covered Benefits" list (page 9). */
-  readonly covered = [
-    { title: 'Hospital and emergency', detail: 'Inpatient care, surgery and ambulance rides' },
-    { title: 'Doctor visits', detail: 'Primary, specialty and preventive care, with screenings' },
-    { title: 'Prescription drugs', detail: 'Including specialty medications' },
-    { title: 'Mental health', detail: 'Substance use treatment and crisis services too' },
-    { title: 'Dental and vision', detail: 'Part of the core plan, not an add-on' },
-    { title: 'Maternity and family', detail: 'Newborn, fertility and reproductive care' },
-    { title: 'Tests and equipment', detail: 'Labs, imaging, rehabilitation, medical equipment' },
-    { title: 'End-of-life care', detail: 'Hospice and palliative care' },
-  ];
-
-  // ------------------------------------------------------- the five models
-  /** The measures drawn as bars beside each model, each on its own scale. */
-  readonly fifths = ['Lowest fifth', 'Second fifth', 'Middle fifth', 'Fourth fifth', 'Top fifth'];
-  readonly modelMetrics: readonly {
-    key: string;
-    label: string;
-    width: (m: RevenueModel) => number;
-    value: (m: RevenueModel) => string;
-  }[] = [
-    {
-      key: 'nothing',
-      label: 'Tax filers who pay nothing',
-      width: (m) => m.returnsOwingNothing * 100,
-      value: (m) => `${Math.round(m.returnsOwingNothing * 100)} of 100`,
-    },
-    {
-      key: 'top',
-      label: 'Top rate, on the highest slice of income',
-      width: (m) => (m.topRate / 0.15) * 100,
-      value: (m) => this.pct(m.topRate, 2),
-    },
-    {
-      key: 'middle',
-      label: 'Household contribution, middle fifth',
-      width: (m) => (m.middleFifthRate / 0.03) * 100,
-      value: (m) => `${this.pct(m.middleFifthRate)} of income`,
-    },
-    {
-      key: 'combined',
-      label: 'With the payroll tax, middle fifth',
-      width: (m) => (m.combinedByFifth[2] / 0.12) * 100,
-      value: (m) => `${this.pct(m.combinedByFifth[2])} of income`,
-    },
-    {
-      key: 'top1',
-      label: 'Share paid by the top 1%',
-      width: (m) => (m.top1Share / 0.45) * 100,
-      value: (m) => this.pct(m.top1Share, 0),
-    },
-  ];
-
-  // --------------------------------------------------------- statewide math
-  readonly best = BEST;
-  readonly low = LOW;
-  readonly target = REVENUE_TARGET;
-  readonly privateToday = PRIVATE_TODAY;
-  readonly rateReset = RATE_RESET;
-  readonly bridge = BRIDGE;
-  readonly statewide = SCENARIOS_STATEWIDE;
-  readonly highPlan = HIGH_PLAN;
-  /** The two published estimates, side by side. */
-  readonly estimates = [
-    {
-      name: "Milliman's best estimate",
-      who: "The board's actuary",
-      tone: 'blue',
-      current: BEST.statusQuo,
-      plan: BEST.plan,
-      taxes: REVENUE_TARGET.best,
-      privateNow: PRIVATE_TODAY.best,
-    },
-    {
-      name: "The board's assumptions",
-      who: 'Slower cost growth and more savings',
-      tone: 'green',
-      current: LOW.statusQuo,
-      plan: BOARD.plan,
-      taxes: REVENUE_TARGET.board,
-      privateNow: PRIVATE_TODAY.board,
-    },
-  ];
-  readonly perPerson = perPerson;
-  readonly abs = Math.abs;
-  readonly round = Math.round;
-  /** Today against the plan, for each estimate; bars share one scale. */
-  readonly raisedGroups = [
-    { title: "Milliman's best estimate", rows: RAISED_IN_OREGON.best },
-    { title: "The board's assumptions", rows: RAISED_IN_OREGON.board },
-  ].map((g) => ({
-    title: g.title,
-    rows: g.rows.map((r) => ({
-      ...r,
-      total: Math.round((r.main + r.partB) * 10) / 10,
-      mainPct: (r.main / 40) * 100,
-      partBPct: (r.partB / 40) * 100,
-    })),
-  }));
-
-  /** "$78.3B" */
-  bn(billions: number): string {
-    return `$${billions.toFixed(1)}B`;
-  }
-  /** "+$7.2B" or "−$1.3B", with a real minus sign. */
-  signed(billions: number): string {
-    return `${billions < 0 ? '−' : '+'}$${Math.abs(billions).toFixed(1)}B`;
-  }
-  /** "$7.2B more" or "$0.6B less". */
-  moreLess(billions: number): string {
-    return `$${Math.abs(billions).toFixed(1)}B ${billions < 0 ? 'less' : 'more'}`;
-  }
-  /** Bar length as a percent of its track. */
-  barPct(billions: number): number {
-    return (Math.abs(billions) / BAR_MAX) * 100;
-  }
-  /** Dollars rounded to the nearest hundred. */
-  usd100(dollars: number): string {
-    return USD.format(Math.round(dollars / 100) * 100);
-  }
-
-  // ------------------------------------------------------- example tables
-  /** The installed open-source calculator's version, for the source note. */
-  readonly uhpVersion = uhpCalculatorVersion;
-  readonly scenarioId = signal(SCENARIOS[1].id);
-  readonly scenario = computed(() => SCENARIOS.find((s) => s.id === this.scenarioId())!);
-
-  /** Fixed example households for the side-by-side table. */
-  readonly households = HOUSEHOLD_ROWS;
-
-  /** The payroll tax at a few payroll sizes, for firms that do not want to type. */
-  readonly bizExamples = [420_000, 1_100_000, 8_500_000, 20_000_000, 190_000_000].map((payroll) => ({
-    payroll,
-    one: payrollTax(payroll, 1),
-    rest: payrollTax(payroll, 2),
-  }));
+  /**
+   * The whole explainer as one `<div class="uhp-page">`. Bypassing the
+   * sanitizer is required: it would strip the inline styles that draw the
+   * charts, the inline SVG, and the ids and data attributes the scripts use.
+   * The string comes from our own pinned package, holds no script, and has no
+   * user input in it. It starts in the Oregon pages' default theme, which the
+   * prerendered page carries; in the browser, enhanceExplainer applies the
+   * reader's own choice.
+   */
+  readonly explainer = inject(DomSanitizer).bypassSecurityTrustHtml(
+    explainerHtml({ bar: false, skipLink: false, anchorBase: PAGE, theme: defaultTheme(PAGE) }),
+  );
 
   constructor() {
-    const host = inject(ElementRef<HTMLElement>);
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      // Paper has no "show more": open every collapsed section for printing,
-      // then put back the ones the reader had left closed.
-      const root: HTMLElement = host.nativeElement;
-      let opened: HTMLDetailsElement[] = [];
-      const beforePrint = () => {
-        opened = [...root.querySelectorAll<HTMLDetailsElement>('details:not([open])')];
-        for (const d of opened) d.open = true;
-      };
-      const afterPrint = () => {
-        for (const d of opened) d.open = false;
-        opened = [];
-      };
-      window.addEventListener('beforeprint', beforePrint);
-      window.addEventListener('afterprint', afterPrint);
-      destroyRef.onDestroy(() => {
-        window.removeEventListener('beforeprint', beforePrint);
-        window.removeEventListener('afterprint', afterPrint);
-      });
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    let page: EnhancedExplainer | null = null;
+    const scroller = inject(ViewportScroller);
+    inject(DestroyRef).onDestroy(() => {
+      page?.destroy();
+      scroller.setOffset([0, 0]);
     });
-  }
 
-  // ------------------------------------------------------------ formatting
-  usd(value: number): string {
-    return USD.format(Math.round(value));
-  }
+    // The router's anchor scrolling ignores CSS scroll-margin, and the
+    // explainer's sections have less top padding than the site's, so without
+    // an offset a heading lands under the fixed navbar (two rows on phones).
+    // Set for this page only; the site default is put back on leaving.
+    scroller.setOffset(() => {
+      const nav = host.ownerDocument.querySelector('.malcom-navbar');
+      return [0, nav ? Math.ceil(nav.getBoundingClientRect().bottom) + 16 : 0];
+    });
 
-  /** Always one decimal, so 9.0% sits beside 9.4% without looking like a different kind of number. */
-  pct1(value: number): string {
-    return `${(value * 100).toFixed(1)}%`;
-  }
+    // The site's light and dark switch drives the page and both calculators.
+    effect(() => {
+      const theme = this.theme();
+      page?.setTheme(theme);
+    });
 
-  pct(value: number, digits = 1): string {
-    return `${Number((value * 100).toFixed(digits))}%`;
+    // Browser only: afterNextRender never runs during prerendering.
+    afterNextRender(() => {
+      const root = host.querySelector<HTMLElement>('.uhp-page');
+      if (!root) return;
+      page = enhanceExplainer(root, { theme: this.theme() });
+    });
   }
 }

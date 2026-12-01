@@ -1,6 +1,6 @@
-// Render the Oregon health plan pages from the built site into PDFs:
-//   dist/browser/oregon-universal-health-plan.pdf
+// Render the Oregon health plan opinion page from the built site into a PDF:
 //   dist/browser/oregon-universal-health-plan-opinion.pdf
+// The explainer page links the open-source project's own PDF instead.
 // Each page's own print styles do the work (light theme, no navigation, every
 // collapsed section open), so the PDF cannot drift from the page. Runs after
 // `ng build`, locally (`npm run pdf`) and in the deploy workflow.
@@ -19,7 +19,6 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const SITE = join(ROOT, 'dist/browser');
 // Each page is printed to a PDF named after it, beside it in the built site.
 const PAGES = [
-  { route: '/oregon-universal-health-plan', file: 'oregon-universal-health-plan.pdf' },
   { route: '/oregon-universal-health-plan/opinion', file: 'oregon-universal-health-plan-opinion.pdf' },
 ];
 const LIVE = 'https://www.malcom.io';
@@ -184,18 +183,17 @@ async function render(cdp, origin, { route: ROUTE, file }) {
     await send('Emulation.setEmulatedMedia', { media: 'print' });
     await send('Page.navigate', { url: origin + ROUTE });
 
-    // Wait for the app to take over. Each page has something only the browser
-    // draws: the opinion page its chart lines, the explainer its calculator
-    // (mounted though hidden in print).
+    // Wait for the app to take over: the opinion page's chart lines are drawn
+    // only in the browser.
     const drawn = await evaluate(`new Promise((resolve) => {
       const started = Date.now();
       (function check() {
-        if (document.querySelector('.uhp-plot path.series, app-uhp-calculator .oregon-uhp')) return resolve(true);
+        if (document.querySelector('.uhp-plot path.series')) return resolve(true);
         if (Date.now() - started > 20000) return resolve(false);
         setTimeout(check, 100);
       })();
     })`);
-    if (!drawn) throw new Error('The page did not finish rendering (no chart lines or calculator after 20s).');
+    if (!drawn) throw new Error('The page did not finish rendering (no chart lines after 20s).');
 
     const counts = await evaluate(`(async () => {
       // The site starts dark; the PDF is the light theme.

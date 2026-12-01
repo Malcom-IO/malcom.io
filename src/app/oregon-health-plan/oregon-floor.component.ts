@@ -44,7 +44,7 @@ interface Bar {
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './oregon-floor.component.html',
   styleUrls: [
-    './oregon-health-plan.component.scss',
+    './uhp-pages.scss',
     './oregon-opinion.component.scss',
     './oregon-floor.component.scss',
   ],
