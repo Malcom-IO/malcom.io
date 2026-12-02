@@ -383,10 +383,12 @@
           </div>
         </details>
       </figure>
-      <p class="uhp-note">
-        The private-employer family is drawn with nine tenths of its income as wages at the 9%
-        example rate.
-      </p>
+      @if (who() === 'private') {
+        <p class="uhp-note">
+          The private-employer family is drawn with nine tenths of its income as wages at the 9%
+          example rate.
+        </p>
+      }
 
       <div class="op-trade">
         <div class="brand-card glow glow-rose edge-top">
