@@ -250,35 +250,72 @@
   </div>
 </section>
 
-<!--Side project: a civic explainer. Its own section, visibly not a product.-->
-<section id="oregon-health-plan" class="section section-line" appReveal>
+<!--Side projects: health care explainers and opinions. Their own section, visibly not products.
+     One card per page on the hub at /health-care; add a card here when the hub gets one.-->
+<section id="health-care" class="section section-line" appReveal>
   <div class="container">
-    <p class="eyebrow">Side project</p>
-    <h2 class="h-section">Oregon's Universal Health Plan, explained</h2>
-    <a
-      routerLink="/oregon-universal-health-plan"
-      class="civic-card"
-      aria-label="Read the explainer: Oregon's Universal Health Plan. Five tax models, none chosen yet; 30 to 39 billion dollars a year in new state taxes; 2032 is the earliest it could be running."
-    >
-      <div class="civic-text">
-        <p class="lead-lg mb-0">
-          Oregon's Universal Health Plan Governance Board has proposed one public health plan for
-          everyone in the state, paid for with new taxes instead of premiums. Its draft report
-          runs 77 pages. We read it, checked its math, and wrote the short version.
-        </p>
-        <ul class="civic-points">
-          <li>What it covers, and what happens to the coverage you have</li>
-          <li>The five tax models, side by side</li>
-          <li>A calculator for what your household would pay</li>
-        </ul>
-        <span class="btn btn-primary">Read the explainer <span aria-hidden="true">&rarr;</span></span>
-      </div>
-      <div class="civic-figures" aria-hidden="true">
-        <div><strong>5</strong><span>tax models, none chosen yet</span></div>
-        <div><strong>$30&ndash;39B</strong><span>in new state taxes a year</span></div>
-        <div><strong>2032</strong><span>earliest it could be running</span></div>
-      </div>
-    </a>
+    <p class="eyebrow">Side projects</p>
+    <h2 class="h-section">Health care is a mess. Here are some ideas.</h2>
+    <p class="lead-lg text-muted-2" style="max-width: 56ch">
+      Explainers and proposals, with the numbers behind them. Some take no position. Some are
+      opinion and say so.
+    </p>
+    <div class="civic-grid">
+      <a
+        routerLink="/oregon-universal-health-plan"
+        class="civic-card"
+        aria-label="Read the explainer: Oregon's Universal Health Plan. Five tax models, none chosen yet; 30 to 39 billion dollars a year in new state taxes; 2032 is the earliest it could be running."
+      >
+        <div class="civic-text">
+          <span class="civic-kind">Explainer &middot; Takes no position</span>
+          <h3 class="civic-title">Oregon's Universal Health Plan, explained</h3>
+          <p class="mb-0">
+            One public health plan for everyone in the state, paid for with new taxes instead of
+            premiums. We read the board's report, checked its math, and wrote the short version.
+          </p>
+          <ul class="civic-points">
+            <li>What it covers, and what happens to the coverage you have</li>
+            <li>The five tax models, side by side</li>
+            <li>A calculator for what your household would pay</li>
+          </ul>
+          <span class="btn btn-primary">Read the explainer <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <div class="civic-figures" aria-hidden="true">
+          <div><strong>5</strong><span>tax models, none chosen yet</span></div>
+          <div><strong>$30&ndash;39B</strong><span>in new state taxes a year</span></div>
+          <div><strong>2032</strong><span>earliest it could be running</span></div>
+        </div>
+      </a>
+
+      <a
+        routerLink="/health-care/insurance-reforms"
+        class="civic-card civic-card--blue"
+        aria-label="Read the opinion: eight changes to medical insurance. Private plans pay hospitals 254 percent of Medicare rates; under 1 percent of denied marketplace claims are appealed."
+      >
+        <div class="civic-text">
+          <span class="civic-kind">Opinion &middot; Working draft</span>
+          <h3 class="civic-title">Eight changes to medical insurance</h3>
+          <p class="mb-0">
+            Rules that would make insurance work better whoever ends up paying for it. Each one
+            comes with a figure and its source.
+          </p>
+          <ul class="civic-points">
+            <li>Cap what hospitals can charge</li>
+            <li>Make prior approval fast and rare</li>
+            <li>Publish denial rates, and penalize the pattern</li>
+          </ul>
+          <span class="btn civic-action">Read the eight <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <div class="civic-figures" aria-hidden="true">
+          <div><strong>8</strong><span>changes, largest first</span></div>
+          <div><strong>254%</strong><span>of Medicare: what private plans pay hospitals</span></div>
+          <div><strong>&lt;1%</strong><span>of denied marketplace claims are appealed</span></div>
+        </div>
+      </a>
+    </div>
+    <p class="civic-all">
+      <a routerLink="/health-care" class="product-link">All health care ideas <span aria-hidden="true">&rarr;</span></a>
+    </p>
   </div>
 </section>
 
@@ -297,7 +334,7 @@
     <nav class="d-flex flex-wrap gap-4 font-monospace small page-footer-nav" aria-label="Footer">
       <a routerLink="/">Home</a>
       <a routerLink="/quillquest">QuillQuest</a>
-      <a routerLink="/oregon-universal-health-plan">Oregon health plan</a>
+      <a routerLink="/health-care">Health care ideas</a>
       <a [routerLink]="['/']" fragment="contact">Contact</a>
       <a routerLink="/privacy">Privacy</a>
     </nav>
