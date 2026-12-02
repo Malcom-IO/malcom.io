@@ -24,6 +24,7 @@ npx wrangler login
 # secrets — stored in Cloudflare, never committed:
 npx wrangler secret put TURNSTILE_SECRET   # paste the Turnstile secret key
 npx wrangler secret put RESEND_API_KEY      # paste the Resend API key
+npx wrangler secret put MAIL_TO             # the inbox submissions go to
 
 npx wrangler deploy
 ```
@@ -33,7 +34,8 @@ Hand that URL + your **Turnstile site key** over to wire up the front-end form.
 
 ## Config (`wrangler.toml`)
 
-- `MAIL_TO` — where submissions are emailed (`hidden@example.com`).
+- `MAIL_TO` — where submissions are emailed. A **secret**, not in this file, so the address
+  stays out of the public repo: `npx wrangler secret put MAIL_TO`.
 - `MAIL_FROM` — the sender; must be on your Resend-verified domain
   (`contact@malcom.io`). Until the domain is verified, Resend only lets you send
   from `onboarding@resend.dev` to your own account email — useful for a first test.

@@ -6,6 +6,6 @@ compatibility_date = "2026-07-01"
 # Secrets are set in Cloudflare, never here:
 #   npx wrangler secret put TURNSTILE_SECRET
 #   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put MAIL_TO          (where submissions are emailed)
 [vars]
-MAIL_TO = "hidden@example.com"
 MAIL_FROM = "Malcom IO <contact@malcom.io>"
