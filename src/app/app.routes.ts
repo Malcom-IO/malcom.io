@@ -171,5 +171,34 @@ export const routes: Routes = [
       robots: 'noindex',
     } satisfies SeoData,
   },
+  {
+    // Marcus's health care writing, one card per idea. Not studio marketing and
+    // not in the nav; the pages under it say whether they explain or argue.
+    path: 'health-care',
+    loadComponent: () =>
+      import('./health-care/health-care.component').then((m) => m.HealthCareComponent),
+    title: 'Health care ideas | Malcom IO',
+    data: {
+      ogTitle: 'Health care is a mess. Here are some ideas.',
+      description:
+        "Side projects from a health care software engineer: Oregon's Universal Health Plan " +
+        'explained without taking a side, and an opinion on medical insurance, with sources.',
+    } satisfies SeoData,
+  },
+  {
+    // Opinion, and labeled a working draft: eight insurance reforms, largest first.
+    path: 'health-care/insurance-reforms',
+    loadComponent: () =>
+      import('./health-care/insurance-reforms.component').then(
+        (m) => m.InsuranceReformsComponent,
+      ),
+    title: 'Opinion: eight changes to medical insurance | Malcom IO',
+    data: {
+      ogTitle: 'Opinion: eight changes to medical insurance',
+      description:
+        "One person's list of eight insurance reforms: cap hospital prices, let doctors define " +
+        'standard care, fix prior approval and denials. Each with a source.',
+    } satisfies SeoData,
+  },
   { path: '**', redirectTo: '' },
 ];

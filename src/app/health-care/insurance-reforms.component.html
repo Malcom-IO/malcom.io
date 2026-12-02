@@ -1,0 +1,82 @@
+<app-quillquest-shell>
+  <section class="hc-hero">
+    <div class="container">
+      <div class="hc-narrow">
+        <p class="eyebrow eyebrow--hero">Opinion &middot; Working draft</p>
+        <h1 class="hc-title">Eight changes to medical insurance</h1>
+        <p class="hc-label">
+          <strong>This is one person's opinion, and a draft.</strong> I build health care
+          software; I am not a policy professional. Every figure links to its source.
+        </p>
+        <p class="lead-lg mb-0">
+          These should apply to every plan, including the employer plans that cover most
+          workers and that state insurance law mostly cannot reach.
+        </p>
+        <p class="text-muted-2 font-monospace small mt-3 mb-0">
+          Updated {{ updated }} &middot; <a routerLink="/health-care">All health care ideas</a>
+        </p>
+      </div>
+
+      <div class="hc-facts hc-wide">
+        <div class="brand-card glow edge-top hc-fact">
+          <strong>254%</strong>
+          <span>of Medicare rates: what private plans pay hospitals. <a class="hc-source" href="https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html">RAND, 2022 data</a></span>
+          <span class="hc-meter" aria-hidden="true"><i style="width: 100%"></i></span>
+        </div>
+        <div class="brand-card glow glow-rose glow-tl edge-top hc-fact">
+          <strong>Under 1%</strong>
+          <span>of denied claims on HealthCare.gov are ever appealed. <a class="hc-source" href="https://www.kff.org/private-insurance/claims-denials-and-appeals-in-aca-marketplace-plans-in-2024/">KFF, marketplace 2024</a></span>
+          <span class="hc-meter" aria-hidden="true"><i style="width: 1%"></i></span>
+        </div>
+        <div class="brand-card glow glow-blue glow-br edge-top hc-fact">
+          <strong>71%</strong>
+          <span>of covered workers are in employer plans exempt from most state insurance law. <a class="hc-source" href="https://www.kff.org/health-costs/2026-employer-health-benefits-survey/">KFF, 2026 survey</a></span>
+          <span class="hc-meter" aria-hidden="true"><i style="width: 71%"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="changes">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">The eight, largest first</h2>
+        <ul class="hc-key" role="list" aria-label="What each tag means">
+          <li><span class="hc-tag hc-tag--saves">{{ effectLabel.saves }}</span></li>
+          <li><span class="hc-tag hc-tag--harm">{{ effectLabel.harm }}</span></li>
+          <li><span class="hc-tag hc-tag--costs">{{ effectLabel.costs }}</span></li>
+        </ul>
+        <ol class="hc-reforms" role="list">
+          @for (r of reforms; track r.title; let i = $index) {
+            <li class="brand-card glow edge-top hc-reform {{ r.glow }}" [class.hc-reform--lead]="i === 0">
+              <h3><span class="hc-num" aria-hidden="true">{{ i + 1 }}</span>{{ r.title }}</h3>
+              <div class="hc-tags">
+                <span class="hc-tag hc-tag--{{ r.effect }}">{{ effectLabel[r.effect] }}</span>
+                <span class="hc-tag hc-tag--who">{{ r.who }}</span>
+              </div>
+              <p>{{ r.what }}</p>
+              <p class="hc-why">
+                <strong>{{ r.figure }}</strong> {{ r.why }}
+                <a class="hc-source" [href]="r.source.href">{{ r.source.label }}</a>
+              </p>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="help">
+    <div class="container">
+      <div class="brand-card glow glow-amber glow-left hc-help hc-wide">
+        <h2 class="h-section">Tell me what I got wrong</h2>
+        <p>
+          This list started as an argument with friends, one of whom works for an insurer. It
+          is better for it. If a number is off, a rule already exists, or something is
+          missing, I want to hear it.
+        </p>
+        <a [routerLink]="['/']" fragment="contact" class="btn btn-primary">Send a correction</a>
+      </div>
+    </div>
+  </section>
+</app-quillquest-shell>
