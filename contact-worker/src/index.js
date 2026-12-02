@@ -62,7 +62,7 @@ export default {
       },
       body: JSON.stringify({
         from: env.MAIL_FROM, // e.g. "Malcom IO <contact@malcom.io>"
-        to: env.MAIL_TO, // e.g. "marcus@malcom.io"
+        to: env.MAIL_TO, // a secret: the inbox submissions go to
         reply_to: email,
         subject: `[malcom.io] ${subject || 'New contact message'}`,
         text: `From: ${name} <${email}>\n\n${body}`,
