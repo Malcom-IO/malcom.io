@@ -340,7 +340,11 @@
 }
 .civic-card:hover {
   border-color: var(--c-text);
-  transform: translateY(-3px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .civic-card:hover {
+    transform: translateY(-3px);
+  }
 }
 .civic-card:focus-visible {
   outline: 2px solid var(--c-text);
@@ -420,7 +424,6 @@
 }
 // The second card's button takes the card's accent, so the two differ.
 .civic-action {
-  --bs-btn-focus-shadow-rgb: 91, 155, 234;
   --bs-btn-color: var(--c-text);
   --bs-btn-border-color: var(--c);
   --bs-btn-hover-color: var(--ground);
