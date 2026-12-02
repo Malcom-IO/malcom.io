@@ -65,6 +65,24 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <div><strong>&lt;1%</strong><span>of denied marketplace claims are appealed</span></div>
               </div>
             </a>
+
+            <a class="brand-card glow glow-teal glow-br hc-idea" routerLink="/health-care/public-option">
+              <div>
+                <span class="card-eyebrow">3 &middot; Explainer &middot; Working draft</span>
+                <h2>What a public option would actually take</h2>
+                <p>
+                  A government-backed plan sold next to private ones. The seven decisions that shape
+                  one, what Medicare already has, and what Washington, Colorado and Nevada have
+                  learned.
+                </p>
+                <span class="hc-idea-go">Read the explainer <span aria-hidden="true">&rarr;</span></span>
+              </div>
+              <div class="hc-figures" aria-hidden="true">
+                <div><strong>7</strong><span>decisions that shape one</span></div>
+                <div><strong>~10%</strong><span>cheaper, paying near Medicare rates</span></div>
+                <div><strong>47%</strong><span>of Colorado's marketplace chose its public option</span></div>
+              </div>
+            </a>
           </div>
           <p class="hc-next hc-wide">
             Also here: <a routerLink="/oregon-universal-health-plan/opinion">two things I would
