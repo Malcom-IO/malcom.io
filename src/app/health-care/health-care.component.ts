@@ -1,0 +1,78 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { QuillquestShellComponent } from '../quillquest/quillquest-shell.component';
+
+/**
+ * The index of Marcus's health care writing: one card per idea, newest work
+ * added at the bottom. Not studio marketing; each page under it says whether
+ * it explains or argues.
+ */
+@Component({
+  selector: 'app-health-care',
+  imports: [RouterLink, QuillquestShellComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './health-care.scss',
+  template: `
+    <app-quillquest-shell>
+      <section class="hc-hero">
+        <div class="container">
+          <div class="hc-narrow">
+            <p class="eyebrow eyebrow--hero">Side projects &middot; Marcus Malcom</p>
+            <h1 class="hc-title">Health care is a mess. Here are some ideas.</h1>
+            <p class="lead-lg mb-0">
+              Explainers, proposals and the numbers behind them, from twenty-seven years of
+              building health care software. Some pages take no position. Some are my opinion
+              and say so.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="hc-ideas hc-wide">
+            <a class="brand-card glow glow-left hc-idea" routerLink="/oregon-universal-health-plan">
+              <div>
+                <span class="card-eyebrow">1 &middot; Explainer &middot; Takes no position</span>
+                <h2>Oregon's Universal Health Plan, explained</h2>
+                <p>
+                  One public health plan for everyone in the state, paid for with new taxes
+                  instead of premiums. What it covers, the five tax models side by side, and a
+                  calculator for what your household would pay.
+                </p>
+                <span class="hc-idea-go">Read the explainer <span aria-hidden="true">&rarr;</span></span>
+              </div>
+              <div class="hc-figures" aria-hidden="true">
+                <div><strong>5</strong><span>tax models, none chosen yet</span></div>
+                <div><strong>$30&ndash;39B</strong><span>in new state taxes a year</span></div>
+                <div><strong>2032</strong><span>earliest it could be running</span></div>
+              </div>
+            </a>
+
+            <a class="brand-card glow glow-blue glow-tl hc-idea" routerLink="/health-care/insurance-reforms">
+              <div>
+                <span class="card-eyebrow">2 &middot; Opinion &middot; Working draft</span>
+                <h2>Eight changes to medical insurance</h2>
+                <p>
+                  Rules that would make insurance work better whoever ends up paying for it, from
+                  capping hospital prices to ending slow approvals and wrongful denials.
+                </p>
+                <span class="hc-idea-go">Read the eight <span aria-hidden="true">&rarr;</span></span>
+              </div>
+              <div class="hc-figures" aria-hidden="true">
+                <div><strong>8</strong><span>changes, in order of size</span></div>
+                <div><strong>254%</strong><span>of Medicare: what private plans pay hospitals</span></div>
+                <div><strong>&lt;1%</strong><span>of denied marketplace claims are appealed</span></div>
+              </div>
+            </a>
+          </div>
+          <p class="hc-next hc-wide">
+            Also here: <a routerLink="/oregon-universal-health-plan/opinion">two things I would
+            change in Oregon's plan</a>.
+          </p>
+        </div>
+      </section>
+    </app-quillquest-shell>
+  `,
+})
+export class HealthCareComponent {}
