@@ -104,6 +104,14 @@ a:not(.btn) {
 }
 
 // -------------------------------------------------------------- reforms
+.hc-facts-lead {
+  margin: 2rem 0 0;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+.hc-facts-lead + .hc-facts {
+  margin-top: 0.75rem;
+}
 .hc-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

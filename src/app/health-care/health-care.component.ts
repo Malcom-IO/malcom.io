@@ -61,7 +61,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
               </div>
               <div class="hc-figures" aria-hidden="true">
                 <div><strong>8</strong><span>changes, in order of size</span></div>
-                <div><strong>254%</strong><span>of Medicare: what private plans pay hospitals</span></div>
+                <div><strong>2.5&times;</strong><span>what private plans pay hospitals vs. Medicare</span></div>
                 <div><strong>&lt;1%</strong><span>of denied marketplace claims are appealed</span></div>
               </div>
             </a>
