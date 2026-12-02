@@ -200,5 +200,18 @@ export const routes: Routes = [
         'standard care, fix prior approval and denials. Each with a source.',
     } satisfies SeoData,
   },
+  {
+    // Explainer, labeled a working draft: what building a public option would involve.
+    path: 'health-care/public-option',
+    loadComponent: () =>
+      import('./health-care/public-option.component').then((m) => m.PublicOptionComponent),
+    title: 'What a public option would actually take | Malcom IO',
+    data: {
+      ogTitle: 'What a public option would actually take',
+      description:
+        'The seven decisions that shape a public health plan, what Medicare already has, and ' +
+        'what Washington, Colorado and Nevada have learned. Each figure with a source.',
+    } satisfies SeoData,
+  },
   { path: '**', redirectTo: '' },
 ];

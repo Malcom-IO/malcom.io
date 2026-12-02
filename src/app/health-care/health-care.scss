@@ -48,7 +48,7 @@ a:not(.btn) {
   display: grid;
   gap: 1.25rem;
 }
-a.hc-idea {
+.hc-idea {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 1.5rem 2.5rem;
@@ -260,13 +260,126 @@ a.hc-idea {
     color: var(--text-soft);
     max-width: 60ch;
   }
+  .hc-help-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hc-help-alt {
+    margin: 0.9rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+}
+
+// ---------------------------------------------------------- public option
+.hc-intro {
+  color: var(--text-soft);
+  max-width: 62ch;
+  margin: -0.5rem 0 1.5rem;
+}
+.hc-intro--flush {
+  margin: 0;
+}
+// A plain statement of fact, in the note shape the opinion label uses.
+.hc-label--info {
+  border-left-color: var(--info-text);
+  background: color-mix(in srgb, var(--info-text) 8%, var(--surface));
+  max-width: 46rem;
+}
+// Named choices inside a decision card, one per line.
+.hc-options {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.4rem;
+  color: var(--text-soft);
+
+  ::marker {
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--muted);
+  }
+  strong {
+    color: var(--text);
+  }
+}
+.hc-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.hc-states {
+  display: grid;
+  gap: 1.25rem;
+}
+.hc-panel {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  height: auto;
+  padding: 1.4rem 1.5rem 1.5rem;
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    margin: 0;
+  }
+  p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+  ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+  }
+  strong {
+    color: var(--text);
+  }
+}
+.hc-state-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+.hc-state-facts {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.7rem 1.5rem;
+  margin: 0;
+  font-size: 0.95rem;
+
+  dt {
+    font-weight: 600;
+    color: var(--text);
+  }
+  dd {
+    margin: 0;
+    color: var(--text-soft);
+    max-width: 68ch;
+  }
+}
+.hc-panel .hc-lesson {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--text);
+}
+.hc-panel-sources {
+  line-height: 1.5;
 }
 
 @media (max-width: 767.98px) {
   .hc-hero {
     padding: 7.5rem 0 2.5rem;
   }
-  a.hc-idea {
+  .hc-idea {
     grid-template-columns: minmax(0, 1fr);
   }
   .hc-figures {
@@ -281,8 +394,17 @@ a.hc-idea {
     }
   }
   .hc-facts,
-  .hc-reforms {
+  .hc-reforms,
+  .hc-pair {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .hc-state-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+
+    dd {
+      margin-bottom: 0.7rem;
+    }
   }
   .brand-card.hc-idea,
   .hc-reform {

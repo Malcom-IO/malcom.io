@@ -1,0 +1,367 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { QuillquestShellComponent } from '../quillquest/quillquest-shell.component';
+
+interface Source {
+  label: string;
+  href: string;
+}
+
+interface Decision {
+  title: string;
+  what: string;
+  /** When the choice is between named models, each gets its own line. */
+  options?: { name: string; text: string }[];
+  /** The figure that shows what rides on the choice, then the sentence it sits in. */
+  figure: string;
+  why: string;
+  sources: Source[];
+  /** Glow classes, varied card to card. */
+  glow: string;
+}
+
+interface StateResult {
+  state: string;
+  plan: string;
+  /** Labeled rows: who can buy it, who runs it, Medicare's role, the price rule, help paying. */
+  facts: { label: string; text: string }[];
+  results: string[];
+  lesson: string;
+  sources: Source[];
+  glow: string;
+}
+
+const CBO_2021: Source = { label: 'CBO, 2021', href: 'https://www.cbo.gov/publication/57020' };
+
+/**
+ * What it would take to build a public option: the decisions that define one,
+ * what Medicare already has, and what three states have learned. An explainer
+ * and a working draft: it takes no side, every figure carries its source, and
+ * the page asks readers to correct it.
+ */
+@Component({
+  selector: 'app-public-option',
+  imports: [RouterLink, QuillquestShellComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './health-care.scss',
+  templateUrl: './public-option.component.html',
+})
+export class PublicOptionComponent {
+  readonly updated = 'December 2, 2026';
+
+  readonly decisions: Decision[] = [
+    {
+      title: 'Who runs it',
+      what: 'There are three models.',
+      options: [
+        {
+          name: 'A federal plan.',
+          text: "Run by the Department of Health and Human Services, as in the House's 2009 bill.",
+        },
+        {
+          name: 'Medicare, opened up.',
+          text: 'To people aged 50 to 64, as in the Medicare at 50 Act.',
+        },
+        {
+          name: 'State rules for private plans.',
+          text: 'The state sets payment and premium rules, and private insurers sell the plans, as in Washington, Colorado and Nevada.',
+        },
+      ],
+      figure: '$2 billion',
+      why: 'in start-up money for the federal plan in the 2009 House bill, plus enough to hold 90 days of claims in reserve, all to be repaid from premiums over ten years.',
+      sources: [
+        {
+          label: 'H.R. 3962, sections 321 and 322',
+          href: 'https://www.govinfo.gov/content/pkg/BILLS-111hr3962eh/html/BILLS-111hr3962eh.htm',
+        },
+        {
+          label: 'Medicare at 50 Act',
+          href: 'https://www.govinfo.gov/content/pkg/BILLS-117s1279is/xml/BILLS-117s1279is.xml',
+        },
+      ],
+      glow: 'glow-left',
+    },
+    {
+      title: 'What it pays doctors and hospitals',
+      what: 'There are three choices, and this one drives almost everything else.',
+      options: [
+        { name: "Medicare's rates.", text: 'What Medicare pays today.' },
+        {
+          name: 'Medicare plus a markup.',
+          text: 'The Congressional Budget Office (CBO) used 120% and 150% of Medicare as examples.',
+        },
+        {
+          name: 'Negotiated rates.',
+          text: 'Bargained with doctors and hospitals, the way an insurer does.',
+        },
+      ],
+      figure: 'About double',
+      why: "Medicare's rates: what commercial plans paid hospitals in 2020. They paid doctors about 25% more than Medicare. In 2009 CBO estimated that a plan paying hospitals Medicare rates, and doctors 5% more, would be about 10% cheaper than a typical private plan.",
+      sources: [
+        CBO_2021,
+        {
+          label: 'CBO, July 2009',
+          href: 'https://www.kff.org/wp-content/uploads/sites/2/2009/12/trirangel.pdf',
+        },
+      ],
+      glow: 'glow-blue glow-tl',
+    },
+    {
+      title: 'Whether doctors and hospitals have to take it',
+      what:
+        'Low rates with voluntary participation can leave a plan with no network. There are ' +
+        'three ways to fill it.',
+      options: [
+        {
+          name: 'Tie it to Medicare.',
+          text: "Anyone who takes Medicare patients must take the plan's too.",
+        },
+        { name: 'Require contracts.', text: 'Hospitals must sign with the plan when it offers.' },
+        { name: 'Pay enough.', text: 'Set rates high enough that they sign up on their own.' },
+      ],
+      figure: 'Under 2,000',
+      why: "people joined Washington's public option in its first year, when it was sold in 19 of 39 counties. A 2021 law then said that where a county had no public option plan, hospitals paid by the state's employee plans or Medicaid had to contract with one.",
+      sources: [
+        {
+          label: 'Georgetown CHIR, 2021',
+          href: 'https://chir.georgetown.edu/fixer-upper-washington-state-enacts-legislation-boost-public-option/',
+        },
+      ],
+      glow: 'glow-teal glow-br',
+    },
+    {
+      title: 'Who can buy it',
+      what: 'The wider the door, the bigger the effect, in both directions.',
+      options: [
+        {
+          name: 'Marketplace buyers.',
+          text: 'People buying their own coverage, as in the 2009 bill, which also let some employers send their workers there.',
+        },
+        { name: 'People aged 50 to 64.', text: 'As in Medicare buy-in bills.' },
+        { name: 'Employers too.', text: 'Any employer could offer it to its workers.' },
+      ],
+      figure: '$155 billion',
+      why: "in added federal deficits over 2026 to 2031, CBO estimated, to lower Medicare's age to 60. Medicare would gain 7.3 million people, but only 0.4 million fewer would be uninsured: most would switch from other coverage. That is not a buy-in. The new members would get Medicare's usual subsidies instead of paying the full cost.",
+      sources: [{ label: 'CBO, 2022', href: 'https://www.cbo.gov/publication/57918' }],
+      glow: 'glow-amber glow-tl',
+    },
+    {
+      title: 'Whether it pays its own way',
+      what:
+        "Most designs make premiums cover the plan's costs, after a start-up loan. Two things " +
+        'then need rules.',
+      options: [
+        { name: 'Shortfalls.', text: 'What happens when premiums fall short of costs.' },
+        {
+          name: 'Sicker members.',
+          text: 'Whether the plan shares in the payments that move money between insurers based on how sick their members are.',
+        },
+      ],
+      figure: 'Somewhat higher',
+      why: 'premiums than the average private plan, CBO expected in 2009, for a plan that negotiated its rates: it would do less to limit the care members use, and would draw sicker members. CBO projected about 6 million members.',
+      sources: [
+        {
+          label: 'CBO, October 2009',
+          href: 'https://webharvest.gov/congress111th/20101205040640/http://cbo.gov/ftpdocs/106xx/doc10688/hr3962Rangel.pdf',
+        },
+        CBO_2021,
+      ],
+      glow: 'glow-rose',
+    },
+    {
+      title: 'What it costs to run',
+      what:
+        'It would be smaller than Medicare, so CBO expects it to cost more to run than ' +
+        'traditional Medicare, the part the government runs itself. If it negotiated rates, ' +
+        "built networks and advertised like an insurer, its costs could be similar to private plans'.",
+      figure: '2% vs 12%',
+      why: 'of spending went to administration in 2020: 2% in traditional Medicare, 12% in private plans, where the figure includes profit.',
+      sources: [CBO_2021],
+      glow: 'glow-violet glow-bl',
+    },
+    {
+      title: 'Who keeps the savings',
+      what:
+        'Most people who buy on the marketplace get a federal subsidy tied to the price of a ' +
+        'benchmark plan. A cheaper public option lowers that benchmark, so much of the saving ' +
+        'goes to the federal budget, and subsidized people who stay in a private plan can end ' +
+        'up paying more. A state needs a federal waiver to get that money back.',
+      figure: '$307 million',
+      why: 'is what the federal government passed back to Colorado for 2026 under its waiver, for the Colorado Option and a state fund that covers insurers\' largest claims, together.',
+      sources: [
+        CBO_2021,
+        {
+          label: 'CMS letter to Colorado, 2026',
+          href: 'https://www.cms.gov/files/document/1332-co-2026-ptf-letter.pdf',
+        },
+      ],
+      glow: 'glow-left',
+    },
+  ];
+
+  readonly states: StateResult[] = [
+    {
+      state: 'Washington',
+      plan: 'Cascade Select, since 2021',
+      facts: [
+        {
+          label: 'Who can buy it',
+          text: 'Any resident buying their own coverage, whatever their immigration status (under a federal waiver since 2024). Sold only on the state marketplace, Washington Healthplanfinder.',
+        },
+        {
+          label: 'Who runs it',
+          text: "Private insurers chosen by the state's Health Care Authority. The state does not pay claims.",
+        },
+        {
+          label: "Medicare's role",
+          text: 'A ceiling on prices. The plans may pay doctors and hospitals no more than 160% of what Medicare would, on average. The first bill said 100%.',
+        },
+        {
+          label: 'Help paying',
+          text: 'Federal subsidies apply as for any marketplace plan. The state adds its own for households under 250% of the poverty line.',
+        },
+      ],
+      results: [
+        'Under 2,000 members in its first year, in 19 of 39 counties.',
+        "In 2023 its average premiums were lower than other plans' for the first time.",
+        'About 40% of the marketplace in 2026, with plans in 38 of 39 counties.',
+      ],
+      lesson: 'A price cap was not enough on its own. Hospitals also had to take the plan.',
+      sources: [
+        {
+          label: 'Washington Healthplanfinder',
+          href: 'https://www.wahealthplanfinder.org/us/en/my-account/savings-options/cascade-care-savings.html',
+        },
+        { label: 'CMS waiver fact sheet', href: 'https://www.cms.gov/files/document/1332-wa-fact-sheet.pdf' },
+        {
+          label: 'Health Care Authority',
+          href: 'https://www.hca.wa.gov/about-hca/programs-and-initiatives/cascade-select-public-option',
+        },
+        { label: 'State law', href: 'https://app.leg.wa.gov/rcw/default.aspx?cite=41.05.410' },
+        {
+          label: 'Milbank, 2020',
+          href: 'https://www.milbank.org/quarterly/articles/redefining-the-public-option-lessons-from-washington-state-and-new-mexico/',
+        },
+        {
+          label: 'Georgetown CHIR, 2021',
+          href: 'https://chir.georgetown.edu/fixer-upper-washington-state-enacts-legislation-boost-public-option/',
+        },
+        {
+          label: 'Cost board, 2023',
+          href: 'https://app.leg.wa.gov/ReportsToTheLegislature/Home/GetPDF?fileName=HCCTB+Cascade+Select+Public+Option+Report_cc9df888-ee2a-4d92-9dfd-6030a5f2b9ea.pdf',
+        },
+        {
+          label: 'Stateline, 2026',
+          href: 'https://stateline.org/2026/03/02/states-try-public-option-obamacare-plans-to-reduce-coverage-costs/',
+        },
+        {
+          label: 'Insurance Commissioner, 2026',
+          href: 'https://www.insurance.wa.gov/sites/default/files/2025-12/2026-individual-market-health-plan-report.pdf',
+        },
+      ],
+      glow: 'glow-teal glow-tl',
+    },
+    {
+      state: 'Colorado',
+      plan: 'Colorado Option, since 2023',
+      facts: [
+        {
+          label: 'Who can buy it',
+          text: 'Anyone buying their own coverage, and employers with fewer than 50 workers, on the state marketplace or off it, whatever their immigration status.',
+        },
+        {
+          label: 'Who runs it',
+          text: 'Private insurers. Every insurer in those markets must offer it, with one standard set of benefits. The Division of Insurance enforces the price targets.',
+        },
+        {
+          label: "Medicare's role",
+          text: 'A floor under prices. If an insurer misses its target, the state can hold a hearing and set what it pays hospitals, but no lower than 155% of Medicare, and more for some hospitals.',
+        },
+        {
+          label: 'The price rule',
+          text: "Premiums 15% below the insurer's own 2021 level by 2025, after medical inflation. Since 2026, increases held to medical inflation.",
+        },
+        {
+          label: 'Help paying',
+          text: 'Federal subsidies work the same as for any other plan.',
+        },
+      ],
+      results: [
+        'Through 2026 every rate hearing was called off, because insurers and hospitals settled on lower rates first.',
+        '47% of marketplace sign-ups in 2025, up from 13% in 2023.',
+        "The state's evaluator estimated bronze members paid $33 a month less than similar people in other plans.",
+      ],
+      lesson:
+        'Targets backed by the power to set rates moved prices, mostly by negotiation. How much is still argued.',
+      sources: [
+        { label: 'Division of Insurance', href: 'https://doi.colorado.gov/colorado-option' },
+        {
+          label: '2026 standard plans',
+          href: 'https://doi.colorado.gov/sites/doi/files/documents/2026%20Colorado%20Option%20Standard%20Plans_0.pdf',
+        },
+        {
+          label: 'Mathematica, 2026',
+          href: 'https://doi.colorado.gov/sites/doi/files/documents/CO-Option-10-16-1304-Report.pdf',
+        },
+        {
+          label: 'Brown University, 2025',
+          href: 'https://cahpr.sph.brown.edu/sites/default/files/documents/Policy%20Briefs/2025/Policy%20Brief_%20Colorado%20Option%20Prices.pdf',
+        },
+      ],
+      glow: 'glow-blue glow-br',
+    },
+    {
+      state: 'Nevada',
+      plan: 'Battle Born State Plans, since 2026',
+      facts: [
+        {
+          label: 'Who can buy it',
+          text: 'Anyone who can buy a marketplace plan, at any income. Sold only through the state marketplace, Nevada Health Link.',
+        },
+        {
+          label: 'Who runs it',
+          text: 'Private insurers under contract with the state. Insurers that run Medicaid plans must bid to offer one to keep that business. The law lets the state run the plan itself "if necessary." It has not.',
+        },
+        {
+          label: "Medicare's role",
+          text: 'A floor under prices. The plans must pay doctors and hospitals rates comparable to or better than Medicare\'s.',
+        },
+        {
+          label: 'The price rule',
+          text: "Premiums at least 3% below a benchmark plan in the first year, and 15% by the fourth once a state fund that covers insurers' largest claims is counted.",
+        },
+        {
+          label: 'Help paying',
+          text: 'Federal subsidies apply. The federal government passed $28.9 million back to Nevada for 2026 under its waiver.',
+        },
+      ],
+      results: [
+        '3 of 8 marketplace insurers offered one in the first year.',
+        '10,762 people had enrolled by mid-January 2026. The state had projected about 35,000.',
+        'Challengers announced an appeal to the state Supreme Court in December 2025.',
+      ],
+      lesson: 'Too early to judge.',
+      sources: [
+        { label: 'Nevada Health Link', href: 'https://www.nevadahealthlink.com/bbsp/' },
+        { label: 'State law', href: 'https://www.leg.state.nv.us/nrs/NRS-695K.html' },
+        {
+          label: 'CMS waiver fact sheet',
+          href: 'https://www.cms.gov/files/document/nevada-section-1332-waiver-fact-sheet.pdf',
+        },
+        {
+          label: 'CMS letter to Nevada, 2026',
+          href: 'https://www.cms.gov/files/document/1332-nv-2026-ptf-letter.pdf',
+        },
+        {
+          label: 'KFF Health News, 2026',
+          href: 'https://www.npr.org/2026/02/18/nx-s1-5717181/nevada-public-option-health-plan-aca',
+        },
+        {
+          label: 'National Taxpayers Union',
+          href: 'https://www.ntu.org/publications/detail/ntu-state-sen-titus-file-appeal-in-nevada-health-care-case',
+        },
+      ],
+      glow: 'glow-amber glow-bl',
+    },
+  ];
+}
