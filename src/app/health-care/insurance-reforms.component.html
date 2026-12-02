@@ -75,7 +75,13 @@
           is better for it. If a number is off, a rule already exists, or something is
           missing, I want to hear it.
         </p>
-        <a [routerLink]="['/']" fragment="contact" class="btn btn-primary">Send a correction</a>
+        <div class="hc-help-actions">
+          <a [routerLink]="['/']" fragment="contact" class="btn btn-primary">Send a correction</a>
+          <a href="https://github.com/Malcom-IO/malcom.io/issues/new?template=correction.yml" class="btn btn-primary">Open a GitHub issue</a>
+        </div>
+        <p class="hc-help-alt">
+          The form reaches me privately. GitHub issues are public, and so are the fixes.
+        </p>
       </div>
     </div>
   </section>

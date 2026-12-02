@@ -1,0 +1,240 @@
+<app-quillquest-shell>
+  <section class="hc-hero">
+    <div class="container">
+      <div class="hc-narrow">
+        <p class="eyebrow eyebrow--hero">Explainer &middot; Working draft</p>
+        <h1 class="hc-title">What a public option would actually take</h1>
+        <p class="hc-label">
+          <strong>This explains; it does not argue for or against.</strong> I build health care
+          software; I am not a policy professional. Every figure links to its source.
+        </p>
+        <p class="lead-lg mb-0">
+          A public option is a government-backed health plan you could choose instead of a private
+          one, sold alongside them. No national one exists. Here is what building one involves, the
+          choices that decide whether it saves money, and what three states have learned.
+        </p>
+        <p class="text-muted-2 font-monospace small mt-3 mb-0">
+          Updated {{ updated }} &middot; <a routerLink="/health-care">All health care ideas</a>
+        </p>
+      </div>
+
+      <div class="hc-facts hc-wide">
+        <div class="brand-card glow edge-top hc-fact">
+          <strong>About 10%</strong>
+          <span>cheaper than a typical private plan, if it paid hospitals Medicare rates and doctors 5% more. <a class="hc-source" href="https://www.kff.org/wp-content/uploads/sites/2/2009/12/trirangel.pdf">CBO, 2009</a></span>
+        </div>
+        <div class="brand-card glow glow-rose glow-tl edge-top hc-fact">
+          <strong>&minus;12.1%</strong>
+          <span>hospitals' margin on traditional Medicare patients in 2024. At the hospitals rated relatively efficient, the median was &minus;1%. <a class="hc-source" href="https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch3_MedPAC_Report_To_Congress_SEC.pdf">MedPAC, 2026</a></span>
+        </div>
+        <div class="brand-card glow glow-blue glow-br edge-top hc-fact">
+          <strong>47%</strong>
+          <span>of Colorado's marketplace sign-ups chose its public option in 2025. Every insurer there must offer one. <a class="hc-source" href="https://doi.colorado.gov/sites/doi/files/documents/CO-Option-10-16-1304-Report.pdf">Mathematica, 2026</a></span>
+          <span class="hc-meter" aria-hidden="true"><i style="width: 47%"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="decisions">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">Seven decisions that shape a public option</h2>
+        <p class="hc-intro">
+          Every proposal answers these, and the answers decide whether it costs less than private
+          insurance or about the same.
+        </p>
+        <ol class="hc-reforms" role="list">
+          @for (d of decisions; track d.title; let i = $index) {
+            <li class="brand-card glow edge-top hc-reform {{ d.glow }}">
+              <h3><span class="hc-num" aria-hidden="true">{{ i + 1 }}</span>{{ d.title }}</h3>
+              <p>{{ d.what }}</p>
+              @if (d.options; as options) {
+                <ol class="hc-options">
+                  @for (o of options; track o.name) {
+                    <li><strong>{{ o.name }}</strong> {{ o.text }}</li>
+                  }
+                </ol>
+              }
+              <p class="hc-why">
+                <strong>{{ d.figure }}</strong> {{ d.why }}
+                @for (s of d.sources; track s.href; let last = $last) {
+                  <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {<span>, </span>}
+                }
+              </p>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="machinery">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">What Medicare already has, and what would be new</h2>
+        <p class="hc-intro">
+          A federal public option could reuse much of what Medicare has. What it could borrow,
+          and what it would have to build:
+        </p>
+        <div class="hc-pair">
+          <div class="brand-card glow glow-left edge-top hc-panel">
+            <span class="card-eyebrow">Already there</span>
+            <ul>
+              <li>
+                <strong>Premium billing.</strong> Medicare bills people directly when there is no
+                Social Security check to take the premium from. It also sells its hospital
+                coverage (Part A) to people who have not worked long enough to get it free, for
+                up to $565 a month in 2026.
+                <a class="hc-source" href="https://www.medpac.gov/wp-content/uploads/2026/10/MedPAC_Payment_Basics_26_PartB_premiums_FINAL_SEC.pdf">MedPAC, premium billing</a>,
+                <a class="hc-source" href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles">CMS, 2026 premiums</a>
+              </li>
+              <li>
+                <strong>Staff who set premiums every year,</strong> though the premium for
+                doctor and outpatient coverage (Part B) covers only about a quarter of its cost.
+                Taxes pay the rest.
+                <a class="hc-source" href="https://www.medpac.gov/wp-content/uploads/2026/10/MedPAC_Payment_Basics_26_PartB_premiums_FINAL_SEC.pdf">MedPAC, Part B financing</a>
+              </li>
+              <li>
+                <strong>A marketplace.</strong> Medicare's agency runs HealthCare.gov for 30
+                states.
+                <a class="hc-source" href="https://www.cms.gov/newsroom/fact-sheets/marketplace-2026-open-enrollment-period-report-national-snapshot">CMS, 2026 marketplace report</a>
+              </li>
+              <li>
+                <strong>Claims processing,</strong> done for traditional Medicare by private
+                contractors.
+                <a class="hc-source" href="https://www.cms.gov/medicare/coding-billing/medicare-administrative-contractors-macs/whats-mac">CMS, claims contractors</a>
+              </li>
+              <li>
+                <strong>Running alongside private plans.</strong> 55% of people eligible for
+                Medicare are in private Medicare Advantage plans, which Medicare pays.
+                <a class="hc-source" href="https://www.kff.org/medicare/medicare-advantage-enrollment-update-and-key-trends/">KFF, 2026</a>
+              </li>
+            </ul>
+          </div>
+          <div class="brand-card glow glow-amber glow-br edge-top hc-panel">
+            <span class="card-eyebrow">Would be new</span>
+            <ul>
+              <li>
+                <strong>Plans at the marketplace's bronze, silver and gold levels</strong> (low to
+                high coverage), priced to compete with private plans. Medicare's premiums are set
+                by law.
+              </li>
+              <li>
+                <strong>Benefits built for younger people.</strong> Marketplace plans must cap
+                what members pay out of pocket and cover maternity and children's care.
+                Traditional Medicare has no such cap.
+                <a class="hc-source" href="https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/">HealthCare.gov, the cap</a>,
+                <a class="hc-source" href="https://www.healthcare.gov/coverage/what-marketplace-plans-cover/">HealthCare.gov, benefits</a>,
+                <a class="hc-source" href="https://www.medicare.gov/basics/costs/medicare-costs">Medicare.gov</a>
+              </li>
+              <li>
+                <strong>Premiums that cover its own costs,</strong> including paying back the
+                start-up loan.
+              </li>
+              <li>
+                <strong>Doctors and hospitals for people under 65.</strong> Taking Medicare
+                patients does not oblige a doctor to take public option patients unless the law
+                says so.
+              </li>
+              <li>
+                <strong>The work insurers do for members:</strong> customer service, appeals, and
+                deciding which care needs approval.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="states">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">What three states have learned</h2>
+        <p class="hc-label hc-label--info">
+          <strong>None of the three is run by a government, and none is part of Medicare.</strong>
+          Each is a private insurer's plan that follows state rules on price. Medicare is only the
+          yardstick for what the plans pay doctors and hospitals: no Medicare enrollment, network
+          or money is involved. One report calls them "private-public partnerships"; one researcher
+          calls the model a "redefined public option."
+          <a class="hc-source" href="https://www.npr.org/2026/02/18/nx-s1-5717181/nevada-public-option-health-plan-aca">KFF Health News, 2026</a>,
+          <a class="hc-source" href="https://www.milbank.org/quarterly/articles/redefining-the-public-option-lessons-from-washington-state-and-new-mexico/">Milbank, 2020</a>
+        </p>
+        <div class="hc-states">
+          @for (s of states; track s.state) {
+            <div class="brand-card glow edge-top hc-panel hc-state {{ s.glow }}">
+              <div class="hc-state-head">
+                <h3>{{ s.state }}</h3>
+                <span class="card-eyebrow">{{ s.plan }}</span>
+              </div>
+              <dl class="hc-state-facts">
+                @for (f of s.facts; track f.label) {
+                  <dt>{{ f.label }}</dt>
+                  <dd>{{ f.text }}</dd>
+                }
+                <dt>So far</dt>
+                <dd>
+                  <ul>
+                    @for (r of s.results; track r) {
+                      <li>{{ r }}</li>
+                    }
+                  </ul>
+                </dd>
+              </dl>
+              <p class="hc-lesson">{{ s.lesson }}</p>
+              <p class="hc-panel-sources">
+                @for (src of s.sources; track src.href; let last = $last) {
+                  <a class="hc-source" [href]="src.href">{{ src.label }}</a>@if (!last) {<span>, </span>}
+                }
+              </p>
+            </div>
+          }
+        </div>
+        <p class="hc-next">
+          Oregon's health agency drew up a plan for one in 2021, as a state law required. I can
+          find no law since that creates it.
+          <a href="https://chir.georgetown.edu/oregons-public-option-implementation-report-emphasizes-cost-containment-health-equity/">Georgetown CHIR, on Oregon</a>.
+          The state's larger effort is the
+          <a routerLink="/oregon-universal-health-plan">Universal Health Plan</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="bottom-line">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">What decides whether it saves money</h2>
+        <p class="hc-intro hc-intro--flush">
+          Most of the machinery exists. What decides it is what the plan pays doctors and
+          hospitals, and whether they have to take it. Near Medicare rates, its premiums could be
+          substantially lower than private plans', CBO says, and some private insurers would
+          probably leave the market. At private insurers' rates, its premiums would be about the
+          same as theirs, or higher. Either way, the savings and the lost revenue are the same
+          dollars: most of what members and taxpayers save is what doctors, hospitals and drug
+          makers no longer receive.
+          <a class="hc-source" href="https://www.cbo.gov/publication/57020">CBO, 2021</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="help">
+    <div class="container">
+      <div class="brand-card glow glow-amber glow-left hc-help hc-wide">
+        <h2 class="h-section">Tell me what I got wrong</h2>
+        <p>
+          If a number is off, a state has moved on, or a design is missing, I want to hear it.
+        </p>
+        <div class="hc-help-actions">
+          <a [routerLink]="['/']" fragment="contact" class="btn btn-primary">Send a correction</a>
+          <a href="https://github.com/Malcom-IO/malcom.io/issues/new?template=correction.yml" class="btn btn-primary">Open a GitHub issue</a>
+        </div>
+        <p class="hc-help-alt">
+          The form reaches me privately. GitHub issues are public, and so are the fixes.
+        </p>
+      </div>
+    </div>
+  </section>
+</app-quillquest-shell>

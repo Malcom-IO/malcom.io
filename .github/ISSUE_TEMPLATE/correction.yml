@@ -1,0 +1,36 @@
+name: Correction
+description: A number, source or statement on malcom.io that is wrong or out of date.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. This issue is public. If you would rather reach Marcus privately, use the contact form at https://www.malcom.io/#contact instead.
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      placeholder: https://www.malcom.io/health-care/public-option
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Quote the sentence or figure as it appears on the page.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to where the right figure can be checked.
+    validations:
+      required: false
