@@ -38,7 +38,7 @@ export const CHANGES: readonly Change[] = [
     name: 'Same pay, same share',
     description:
       'A partial worker credit. An employee takes a quarter of the payroll tax paid on their wages off their own household contribution.',
-    fixes: 'Wages taxed far more heavily than other income; public employees and single workers paying more than today',
+    fixes: 'Wages taxed far more heavily than other income, which lands hardest on public employees',
     costs: 'A higher household rate, which lands on income with no employer behind it',
     priced: 'As a range, from two of the board\'s own models',
     standing: 'The core. Worth doing on its own',
@@ -110,8 +110,8 @@ export function payrollRate(kind: EmployerKind): number {
 // --------------------------------------------------------- 2. A slower climb
 /**
  * What a household buying its own coverage pays today, premiums and
- * out-of-pocket, in the board's examples: $6,900 for one person (Table S1) and
- * $22,871 for a family of four (Appendix FR, Figure AFR4Fc). Sizes between
+ * out-of-pocket, in the board's examples: $6,900 for one person (Table R11) and
+ * $23,400 for a family of four (scenarios memo, Figure AS14). Sizes between
  * are a straight line between the two, which is ours.
  */
 const OWN_PLAN = {
