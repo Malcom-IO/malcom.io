@@ -1,10 +1,12 @@
 /**
  * The numbers behind the Oregon Universal Health Plan explainer.
  *
- * Every figure here is transcribed from the Universal Health Plan Governance
- * Board's draft legislative report (dated 2026-10-13), its legislative brief, or
- * the report's Appendix FR (draft 2026-10-13, "expenditure-revenue-appendix"),
- * which holds the bracket schedule for each model. The one thing we infer is how
+ * Every figure here was transcribed from the Universal Health Plan Governance
+ * Board's October 2026 draft report and its Appendix FR, which holds the bracket
+ * schedule for each model. Re-checked 2026-12-04 against the final report
+ * (December 2026) and its expenditure and revenue technical memo, which replaced
+ * Appendix FR: the rates, exemptions, brackets and shares used here are
+ * unchanged (report Tables R2, R3, R7 and R9; memo pages 31-35 and 45-46). The one thing we infer is how
  * the appendix's 2022-dollar brackets are brought to 2026 (see INDEX_2022_TO_2026).
  * When the board revises its models, this file is the only place the numbers live.
  *
@@ -343,7 +345,11 @@ export interface Scenario {
   rows: readonly ScenarioRow[];
 }
 
-/** Report Tables S1 to S4 (pages 43-47), household-pays rows, verbatim. */
+/**
+ * The October draft's Tables S1 to S4, household-pays rows, verbatim, kept as a
+ * check on the schedules. The final report's Tables R11 to R14 (pages 41-45)
+ * replace them; the Medicare rows there are at different incomes.
+ */
 export const SCENARIOS: readonly Scenario[] = [
   {
     id: 'self',

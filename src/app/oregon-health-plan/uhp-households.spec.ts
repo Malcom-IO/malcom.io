@@ -62,7 +62,7 @@ describe('example households', () => {
     expect(Math.round(940 - ours('Single public employee', 80_000).models[2])).toBe(-2_757);
   });
 
-  // The "pays today" column must match the explainer's table (1.2.1), or the
+  // The "pays today" column must match the explainer's table (imported from the package), or the
   // opinion page would contradict the page it links to.
   it("uses the explainer's costs today", () => {
     expect(HOUSEHOLD_ROWS.map((r) => r.now)).toEqual([

@@ -17,7 +17,7 @@
           resting on assumptions I name. No actuary has priced this.
         </p>
         <p class="text-muted-2 font-monospace small mt-3 mb-0">
-          Written {{ updated }}
+          Written {{ written }}, updated {{ updated }} for the board's final report
           <span class="uhp-screen-only">
             &middot; <a routerLink="/oregon-universal-health-plan">The explainer</a>
             &middot; <a routerLink="/oregon-universal-health-plan/opinion">What I do propose</a>
@@ -35,7 +35,7 @@
         <div class="brand-card glow glow-rose edge-top op-stat">
           <p class="op-stat-label">A small cut for what it gives up</p>
           <p class="op-stat-big">{{ pctSpan(cut.actuary) }}</p>
-          <p class="op-stat-foot">Off the new taxes, by my rough math: a household rate of {{ rateSpan(atActuary.household.floor) }} where the draft needs {{ pct1(atActuary.household.draft) }}, at the actuary's cost estimate. At the low end it could be close to nothing</p>
+          <p class="op-stat-foot">Off the new taxes, by my rough math: a household rate of {{ rateSpan(atActuary.household.floor) }} where the board's plan needs {{ pct1(atActuary.household.draft) }}, at the actuary's cost estimate. At the low end it could be close to nothing</p>
         </div>
         <div class="brand-card glow glow-amber glow-bl edge-top op-stat">
           <p class="op-stat-label">More spent on paperwork</p>
@@ -49,14 +49,14 @@
         </div>
         <div class="brand-card glow glow-teal glow-br edge-top op-stat">
           <p class="op-stat-label">It does not solve the Vermont problem</p>
-          <p class="op-stat-big op-stat-big--words">Still about 11% + 9%</p>
-          <p class="op-stat-foot">Employer and household rates at the actuary's cost estimate, against {{ pct1(atActuary.payrollLow.draft) }} and {{ pct1(atActuary.household.draft) }} for the draft. Vermont dropped its plan at 11.5% and 9.5%. A floor narrows that gap; it does not close it</p>
+          <p class="op-stat-big op-stat-big--words">Still about 10% + 8%</p>
+          <p class="op-stat-foot">Employer and household rates at the actuary's cost estimate, against {{ pct1(atActuary.payrollLow.draft) }} and {{ pct1(atActuary.household.draft) }} for the board's plan. Vermont dropped its plan at 11.5% and 9.5%. A floor takes the rates to about 80% to 90% of Vermont's, still a tax near the size that sank it</p>
         </div>
       </div>
       <p class="uhp-note">
         It also brings back two tiers of coverage, and ties some of it to a job again. Compared
         with today, most households above the exemption would still come out ahead, because the
-        premium is gone. My objection is to the floor against the board's draft, not against
+        premium is gone. My objection is to the floor against the board's plan, not against
         today. The rest of this page is how I got here. If the board's actuary priced it and the
         numbers came out very differently, I would look again.
       </p>
@@ -68,7 +68,7 @@
     <div class="container">
       <h2 class="h-section">The idea</h2>
       <p class="uhp-narrow uhp-body">
-        The board's draft covers nearly everything, with few or no copays. This idea covers less
+        The board's plan covers nearly everything, with few or no copays. This idea covers less
         in the public plan, at a lower tax, and lets people and employers buy the rest.
       </p>
       <div class="op-models">
@@ -76,7 +76,7 @@
           <span class="card-eyebrow">The idea &middot; public, everyone</span>
           <h3 class="op-model-name">The floor</h3>
           <p class="op-option-what">
-            One basic public plan for every Oregonian, paid for by the same taxes as the draft,
+            One basic public plan for every Oregonian, paid for by the same taxes as the board's plan,
             at lower rates.
           </p>
           <dl class="op-facts">
@@ -107,27 +107,28 @@
   <!-- ====================================================== open questions -->
   <section class="section section-line" id="open">
     <div class="container">
-      <h2 class="h-section">Three questions the draft leaves open</h2>
+      <h2 class="h-section">Three questions the board's report does not settle</h2>
       <div class="op-stats fl-stats3">
         <div class="brand-card glow glow-amber edge-top op-stat">
           <p class="op-stat-label">Copays</p>
           <p class="op-stat-big op-stat-big--words">Not decided</p>
-          <p class="op-stat-foot">The board prefers none and says targeted copays bring "affordability and administrative burden considerations", but it "has not established a final cost-sharing policy" (legislative brief, pages 2 and 3). In plain terms: copays can keep people from care, and billing patients costs money</p>
+          <p class="op-stat-foot">The board prefers none and says targeted copays bring "affordability and administrative burden considerations", but it "has not established a final cost-sharing policy" (legislative brief, page 2). In plain terms: copays can keep people from care, and billing patients costs money</p>
         </div>
         <div class="brand-card glow glow-blue glow-tl edge-top op-stat">
           <p class="op-stat-label">Private insurance alongside the plan</p>
-          <p class="op-stat-big op-stat-big--words">Not discussed</p>
-          <p class="op-stat-foot">Whether insurers "would primarily serve a supplemental role", selling extra coverage on top: "This topic was not discussed by the Board" (brief, page 12)</p>
+          <p class="op-stat-big op-stat-big--words">Extras only</p>
+          <p class="op-stat-foot">The board's "intended end state" would bar insurers from "offering coverage duplicating universal health plan benefits, while permitting coverage for services outside the universal health plan benefit package." How is still to be worked out (brief, page 12)</p>
         </div>
         <div class="brand-card glow glow-teal glow-br edge-top op-stat">
           <p class="op-stat-label">Which plan pays the bill first when a worker has both</p>
           <p class="op-stat-big op-stat-big--words">Put off</p>
-          <p class="op-stat-foot">"The Board discussed this issue but deferred a policy decision" (brief, page 12)</p>
+          <p class="op-stat-foot">"The board discussed this issue but deferred a policy decision" (brief, page 11)</p>
         </div>
       </div>
       <p class="uhp-note">
         A floor and a top-up is one answer to all three: some copays, insurers selling extras,
-        and the public plan paying first. It is not the answer I would pick.
+        and the public plan paying first. Insurers selling extras is close to what the board
+        intends; a top-up that pays the floor's copays may not be. It is not the answer I would pick.
       </p>
     </div>
   </section>
@@ -148,9 +149,9 @@
           <p class="op-stat-foot">Voters on a universal plan paid for by a 10% tax on payroll and other income</p>
         </div>
         <div class="brand-card glow glow-blue glow-tl edge-top op-stat">
-          <p class="op-stat-label">Oregon's draft, Model 3: employers + households</p>
+          <p class="op-stat-label">Oregon's report, Model 3: employers + households</p>
           <p class="op-stat-big">9.6–14% + 7.7%</p>
-          <p class="op-stat-foot">Employer payroll tax and household tax rate at the board's cost estimate. About 30% higher at the estimate of Milliman, its actuary (cost expert)</p>
+          <p class="op-stat-foot">Employer payroll tax and household tax rate as the board's report prints them. The Legislative Revenue Office expects them to raise about $34.8 billion in 2032, between the board's $30.0 billion and the $39.0 billion of Milliman, its actuary (cost expert)</p>
         </div>
         <div class="brand-card glow glow-teal glow-br edge-top op-stat">
           <p class="op-stat-label">Medicare, since 1965</p>
@@ -183,7 +184,7 @@
       <figure class="uhp-figure">
         <figcaption>
           <strong>Billions of dollars a year, 2032</strong>
-          <span class="text-muted-2">Against the draft, at the actuary's estimate of ${{ actuary.target }} billion in new taxes</span>
+          <span class="text-muted-2">Against the board's plan, at the actuary's estimate of ${{ actuary.target }} billion in new taxes</span>
         </figcaption>
         <div class="op-evidence">
           @for (b of bars; track b.label) {
@@ -226,7 +227,7 @@
       </div>
       <p class="uhp-note">
         <span class="uhp-ours">my math</span> People pay more privately than comes off the
-        taxes. Billing patients again costs clinics money the draft had counted as saved. The
+        taxes. Billing patients again costs clinics money the board had counted as saved. The
         per-person figures are averages over every Oregonian. The private cost falls on adults
         above the exemption who use care or buy a top-up, so their share is far larger. For
         scale: the actuary's cost estimate is ${{ gap }} billion above the board's, and this
@@ -235,14 +236,14 @@
       </p>
 
       <h3 class="uhp-sub">What it does to the rates</h3>
-      <div class="uhp-scroll" tabindex="0" role="region" aria-label="Model 3's rates as drafted and with a floor, at both cost estimates">
+      <div class="uhp-scroll" tabindex="0" role="region" aria-label="Model 3's rates in the board's plan and with a floor, at both cost estimates">
         <table class="uhp-table uhp-table--stack" role="table">
           <thead role="rowgroup">
             <tr role="row">
               <th role="columnheader" scope="col">If the new taxes must raise</th>
-              <th role="columnheader" scope="col" class="num">Household tax rate, draft</th>
+              <th role="columnheader" scope="col" class="num">Household tax rate, board's plan</th>
               <th role="columnheader" scope="col" class="num op-col-pick">Household tax rate, with a floor</th>
-              <th role="columnheader" scope="col" class="num">Employer payroll tax, draft</th>
+              <th role="columnheader" scope="col" class="num">Employer payroll tax, board's plan</th>
               <th role="columnheader" scope="col" class="num op-col-pick">Employer payroll tax, with a floor</th>
             </tr>
           </thead>
@@ -252,9 +253,9 @@
                 <th role="rowheader" scope="row">
                   ${{ r.target }} billion, {{ r.target === actuary.target ? "the actuary's estimate" : "the board's estimate" }}
                 </th>
-                <td role="cell" class="num" data-label="Household tax rate, draft">{{ pct1(r.household.draft) }}</td>
+                <td role="cell" class="num" data-label="Household tax rate, board's plan">{{ pct1(r.household.draft) }}</td>
                 <td role="cell" class="num op-col-pick" data-label="Household tax rate, with a floor">{{ rateSpan(r.household.floor) }}</td>
-                <td role="cell" class="num" data-label="Employer payroll tax, draft">{{ pct1(r.payrollLow.draft) }}</td>
+                <td role="cell" class="num" data-label="Employer payroll tax, board's plan">{{ pct1(r.payrollLow.draft) }}</td>
                 <td role="cell" class="num op-col-pick" data-label="Employer payroll tax, with a floor">{{ rateSpan(r.payrollLow.floor) }}</td>
               </tr>
             }
@@ -262,29 +263,30 @@
         </table>
       </div>
       <p class="uhp-note">
-        <span class="uhp-ours">my math</span> I lowered every rate in the board's third funding
-        option, Model 3, by the same share. The employer rate shown applies above $500,000 of
-        payroll; the 14% rate above $10 million would fall the same way. This is the draft's
+        <span class="uhp-ours">my math</span> I scaled Model 3's published rates, which raise $34.8
+        billion (report Table R4), to each cost estimate, then lowered every rate in the board's third
+        funding option by the same share. The employer rate shown applies above $500,000 of
+        payroll; the 14% rate above $10 million would fall the same way. This is the board's
         Model 3, not the proposal on my opinion page.
         <strong>At the actuary's estimate even the floor needs an employer rate of
         {{ rateSpan(atActuary.payrollLow.floor) }} and a household rate of
-        {{ rateSpan(atActuary.household.floor) }}, close to Vermont's 11.5% and 9.5%.</strong>
-        A floor narrows that gap. It does not close it.
+        {{ rateSpan(atActuary.household.floor) }}, against Vermont's 11.5% and 9.5%.</strong>
+        A floor lowers the rates. It does not change what they fall on.
       </p>
 
       <h3 class="uhp-sub">Where the numbers come from</h3>
       <ul class="uhp-note fl-method">
         <li>
-          <strong>Dental, vision and more.</strong> The draft plan spends $4.5 to $5.1 billion on
+          <strong>Dental, vision and more.</strong> The board's plan spends $4.5 to $5.1 billion on
           dental, vision, fertility, hearing aids and a few smaller benefits (report, Table E6).
           Medicaid's part stays in the floor. I put it between its $0.8 billion of dental funding
-          (report, page 28) and a quarter of the total, its share of Oregonians. I assume
+          (report, page 23) and a quarter of the total, its share of Oregonians. I assume
           {{ pct(children.low) }} to {{ pct(children.high) }} of the rest is for children and
           stays too.
         </li>
         <li>
           <strong>Copays.</strong> Oregonians paid about $3.5 billion out of their own pockets in
-          2022, leaving out long-term care and drugstore items (Appendix FR, Figure AFR1a, an
+          2022, leaving out long-term care and drugstore items (the board's technical memo, Figure TFR1a, an
           estimate from national figures). At 5.3% growth a year, the lower of the brief's two
           rates, that is ${{ oop }} billion in 2032. It includes people on Medicare, today's
           dental bills and some care the plan would not cover, so I assume the floor's copays
@@ -292,7 +294,7 @@
           a copay schedule. It is the number an actuary would replace.
         </li>
         <li>
-          <strong>Billing.</strong> The draft counts two provider savings (report, page 23 and
+          <strong>Billing.</strong> The board counts two provider savings (report, page 19 and
           Table E7). One is $3.0 to $3.3 billion from providers collecting every dollar and "no
           longer needing to bill individuals". I assume that is lost in step with the copays.
           The other is $4 to $5 billion in billing and eligibility work. A clinic that bills any
@@ -316,7 +318,7 @@
       <h2 class="h-section">Who pays less, and who pays more</h2>
       <div class="op-trade">
         <div class="brand-card glow glow-teal edge-top">
-          <span class="card-eyebrow">Pays less than under the draft</span>
+          <span class="card-eyebrow">Pays less than under the board's plan</span>
           <ul class="op-list">
             <li><strong>Everyone who pays the new taxes,</strong> by roughly {{ pctSpan(cut.actuary) }} of those taxes ({{ pctSpan(cut.board) }} at the board's estimate), before any copays or top-up.</li>
             <li><strong>People who use little care</strong> and skip the top-up. They keep the whole tax cut.</li>
@@ -325,7 +327,7 @@
           </ul>
         </div>
         <div class="brand-card glow glow-rose glow-tl edge-top">
-          <span class="card-eyebrow">Pays more than under the draft</span>
+          <span class="card-eyebrow">Pays more than under the board's plan</span>
           <ul class="op-list">
             <li><strong>People who are sick,</strong> above the exemption. A household with a chronic illness reaches the yearly limit every year.</li>
             <li><strong>People who put off care because of a copay,</strong> and pay for it later in worse health.</li>
@@ -353,11 +355,11 @@
         <div class="brand-card glow glow-amber edge-top">
           <span class="card-eyebrow">Limits</span>
           <ul class="op-list">
-            <li><strong>It cannot be thin for everyone.</strong> People who qualify for Medicaid "would keep access to every service Medicaid requires" (report, page 9). That is about one Oregonian in four in the report's 2032 figures.</li>
-            <li><strong>It gives up part of the simpler system.</strong> The draft's savings come from one payer and no patient billing. A floor keeps some of both, and the plan, not the front desk, would have to say at every visit what each patient owes.</li>
+            <li><strong>It cannot be thin for everyone.</strong> People who qualify for Medicaid "would retain expanded benefits in alignment with Medicaid requirements" (report, page 9). That is about one Oregonian in four in the report's 2032 figures.</li>
+            <li><strong>It gives up part of the simpler system.</strong> The board's savings come from one payer and no patient billing. A floor keeps some of both, and the plan, not the front desk, would have to say at every visit what each patient owes.</li>
             <li><strong>It makes two tiers.</strong> A rule that a top-up cannot buy a place in line would have to be written into law, and it does not stop a clinic from preferring patients whose copays an insurer pays. Some coverage would again depend on your job.</li>
-            <li><strong>If the public plan pays first, as here, it may be harder to defend in court.</strong> The brief says paying first "could also be vulnerable" to challenge under the federal law that governs employer plans (page 12). That is true of the draft too.</li>
-            <li><strong>It does not fix the cost estimate.</strong> The tax rates would still assume the lower of two cost estimates unless rates are printed for both.</li>
+            <li><strong>If the public plan pays first, as here, it may be harder to defend in court.</strong> The brief says paying first "could also be vulnerable" to challenge under the federal law that governs employer plans (brief, page 11). That is true of the board's plan too.</li>
+            <li><strong>It does not fix the cost estimate.</strong> The published rates raise $34.8 billion, more than the board's $30.0 billion and less than its actuary's $39.0 billion. The brief says the final rates "would need to be recalculated" (page 6).</li>
           </ul>
         </div>
         <div class="brand-card glow glow-blue glow-tl edge-top">
@@ -374,17 +376,18 @@
 
       <p class="uhp-status op-ask">
         <strong>Where I come down:</strong> I would not do this. If the board wants to settle
-        the question, its actuary could price the plan at two benefit levels, the draft's and a
+        the question, its actuary could price the plan at two benefit levels, the board's and a
         floor with copays tied to income, and show what a household would pay under each. My
         own proposal is on my
         <a routerLink="/oregon-universal-health-plan/opinion">opinion page</a>.
       </p>
       <p class="uhp-note op-end">
-        Written {{ updated }} by Marcus Malcom, who built the
+        Written {{ written }} and updated {{ updated }} for the board's final report by Marcus Malcom, who built the
         <a routerLink="/oregon-universal-health-plan">explainer</a>. An idea I looked at: not
         the board's view, and not a recommendation.
-        Quotations are from the board's draft legislative report (October 13, 2026) and its
-        legislative brief, by the page numbers printed on each. Vermont: Governor Shumlin's financing presentation of December 17,
+        Quotations are from the board's final report to the Legislature (December 2026), its
+        legislative brief (the report's Appendix A) and its expenditure and revenue technical memo, by the
+        page numbers printed on each. Vermont: Governor Shumlin's financing presentation of December 17,
         2014. Colorado: Amendment 69, November 8, 2016, defeated 78.8% to 21.2%. Medicare:
         Medicare.gov and KFF. Disagree?
         <a [routerLink]="['/']" fragment="contact">Tell me</a>.
