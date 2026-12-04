@@ -71,7 +71,8 @@ export class OregonOpinionComponent {
   private row(who: string, income: number) {
     return PLUS_ROWS.find((r) => r.who === who && r.income === income)!;
   }
-  readonly updated = 'November 13, 2026';
+  readonly written = 'November 13, 2026';
+  readonly updated = 'December 4, 2026';
   readonly year = 2026;
   /** Built after each site build by scripts/make-uhp-pdf.mjs. */
   readonly pdf = '/oregon-universal-health-plan-opinion.pdf';
@@ -167,7 +168,7 @@ export class OregonOpinionComponent {
     const at = (income: number, credit: number, softCap: boolean) =>
       bill(income, income * s.wageShare, 4, s.employer, { credit, softCap });
     return [
-      { id: 'm3', label: 'Draft, Model 3', value: (i: number) => at(i, 0, false) },
+      { id: 'm3', label: "Board's Model 3", value: (i: number) => at(i, 0, false) },
       { id: 'c1', label: 'Change 1 alone', value: (i: number) => at(i, CREDIT, false) },
       { id: 'c2', label: 'My proposal', value: (i: number) => at(i, CREDIT, true) },
     ];

@@ -24,13 +24,13 @@
             <span class="card-eyebrow">2 &middot; How people sign up</span>
             <strong>Ask for proof on day one</strong>
             <span class="op-topic-what">
-              The draft enrolls anyone on a signed statement, with proof due 60 days later. I
+              The board's plan enrolls anyone on a signed statement, with proof due 60 days later. I
               would ask for one document at sign-up.
             </span>
           </a>
         </div>
         <p class="text-muted-2 font-monospace small mt-3 mb-0">
-          Written {{ updated }}
+          Written {{ written }}, updated {{ updated }} for the board's final report
           <span class="uhp-screen-only">
             &middot; <a [href]="pdf" download="oregon-universal-health-plan-opinion.pdf">Download this page as a PDF</a>
           </span>
@@ -96,12 +96,12 @@
         <div class="brand-card glow glow-rose edge-top op-stat">
           <p class="op-stat-label">Average tax on wage income, against other income</p>
           <p class="op-stat-big">{{ pct1(wageGap.wages) }} vs {{ pct1(wageGap.other) }}</p>
-          <p class="op-stat-foot">Household contribution plus payroll tax (Appendix FR, page 33)</p>
+          <p class="op-stat-foot">Household contribution plus payroll tax (technical memo, page 35)</p>
         </div>
         <div class="brand-card glow glow-amber glow-bl edge-top op-stat">
           <p class="op-stat-label">A single public employee at $80,000</p>
           <p class="op-stat-big">$620 &rarr; $3,697</p>
-          <p class="op-stat-foot">Today, then Model 3. The appendix says nearly all single public employees would pay more</p>
+          <p class="op-stat-foot">Today, then Model 3. The technical memo says nearly all single public employees would pay more</p>
         </div>
         <div class="brand-card glow glow-blue glow-tl edge-top op-stat">
           <p class="op-stat-label">A self-employed family of four at $2,000,000</p>
@@ -109,9 +109,9 @@
           <p class="op-stat-foot">Today, then Model 3. No upper limit</p>
         </div>
         <div class="brand-card glow glow-teal glow-br edge-top op-stat">
-          <p class="op-stat-label">What the rates are sized to raise, against the actuary's estimate</p>
-          <p class="op-stat-big">$30B vs $39B</p>
-          <p class="op-stat-foot">Both estimates are the report's. Every rate would be about 30% higher <span class="uhp-ours">my math</span></p>
+          <p class="op-stat-label">What the board's rates raise in 2032, against what the plan needs</p>
+          <p class="op-stat-big">$34.8B vs $30B&ndash;$39B</p>
+          <p class="op-stat-foot">The Legislative Revenue Office's projection, against the board's and Milliman's estimates. At $39B every rate would be about 12% higher; at $30B about 15% lower <span class="uhp-ours">my math</span></p>
         </div>
       </div>
       <p class="uhp-note">
@@ -207,7 +207,7 @@
             <tr role="row">
               <th role="columnheader" scope="col">Household</th>
               <th role="columnheader" scope="col" class="num">Pays today</th>
-              <th role="columnheader" scope="col" class="num">Draft, Model 3</th>
+              <th role="columnheader" scope="col" class="num">Board's Model 3</th>
               <th role="columnheader" scope="col" class="num op-col-pick">My proposal: changes 1 and 2</th>
               <th role="columnheader" scope="col" class="num op-col-payroll">Its employer's payroll tax</th>
             </tr>
@@ -220,7 +220,7 @@
                   <span class="uhp-household-detail">{{ row.detail }}</span>
                 </th>
                 <td role="cell" class="num" data-label="Pays today">{{ usd(row.now) }}</td>
-                <td role="cell" class="num" data-label="Draft, Model 3">{{ usd(row.model3) }}</td>
+                <td role="cell" class="num" data-label="Board's Model 3">{{ usd(row.model3) }}</td>
                 <td
                   role="cell"
                   class="num op-col-pick"
@@ -259,7 +259,7 @@
             <tr role="row">
               <th role="columnheader" scope="col">Household</th>
               <th role="columnheader" scope="col" class="num">Pays today</th>
-              <th role="columnheader" scope="col" class="num">Draft, Model 3</th>
+              <th role="columnheader" scope="col" class="num">Board's Model 3</th>
               <th role="columnheader" scope="col" class="num">Change 1 alone ({{ pct1(rate) }} rate)</th>
               <th role="columnheader" scope="col" class="num op-col-pick">My proposal: both ({{ pct1(proposal) }} rate)</th>
             </tr>
@@ -269,7 +269,7 @@
               <tr role="row">
                 <th role="rowheader" scope="row">{{ row.who }}, {{ usd(row.income) }}</th>
                 <td role="cell" class="num" data-label="Pays today">{{ usd(row.now) }}</td>
-                <td role="cell" class="num" data-label="Draft, Model 3">{{ usd(row.model3) }}</td>
+                <td role="cell" class="num" data-label="Board's Model 3">{{ usd(row.model3) }}</td>
                 <td role="cell" class="num" data-label="Change 1 alone">{{ usd(row.withCredit) }}</td>
                 <td role="cell" class="num op-col-pick" data-label="My proposal: both">{{ usd(row.withBoth) }}</td>
               </tr>
@@ -318,7 +318,7 @@
           <span class="text-muted-2">{{ caption() }}</span>
         </figcaption>
         <ul class="uhp-legend" aria-hidden="true">
-          <li><span class="uhp-key op-key--m3"></span>Draft, Model 3</li>
+          <li><span class="uhp-key op-key--m3"></span>Board's Model 3</li>
           <li><span class="uhp-key op-key--c1"></span>Change 1 alone (mine)</li>
           <li><span class="uhp-key op-key--c2"></span>My proposal: both changes</li>
           @if (thresholdY() !== null) {
@@ -405,7 +405,7 @@
           <ul class="op-list">
             <li><strong>Most workers up to about the middle,</strong> public employees most of all. A family of four with a private employer pays less up to about {{ usd(employedCrossover) }}, at the middle of my rate range; at the top of it, only to just under the median. Not all: the couple at $85,000 pays about {{ usd10(coupleExtra) }} more.</li>
             <li><strong>Households at the top,</strong> above about {{ usd(topCrossover) }} for a self-employed family of four.</li>
-            <li><strong>The plan itself,</strong> if the appendix is right that without a credit there is "a large financial incentive" to turn employees into contractors, and if fewer of the highest earners leave.</li>
+            <li><strong>The plan itself,</strong> if the technical memo is right that without a credit there is "a large financial incentive" to turn employees into contractors, and if fewer of the highest earners leave.</li>
           </ul>
         </div>
       </div>
@@ -418,14 +418,16 @@
       <p class="uhp-kicker">Change 3</p>
       <h2 class="h-section">Honest rates</h2>
       <p class="uhp-narrow uhp-body">
-        The draft's rates are sized to the board's own cost estimate. Its actuary's is about 30%
-        higher. Print both, and reset them each year to what the plan costs.
+        The board set its rates to raise about $30 billion, but at the rates it published the
+        Legislative Revenue Office projects $34.8 billion in 2032: more than the board's own estimate
+        of what the plan needs, and less than its actuary's $39 billion, with no rule for moving
+        between them. Print the rates at both, and reset them each year to what the plan costs.
       </p>
-      <div class="uhp-scroll" tabindex="0" role="region" aria-label="Rates at both cost estimates">
+      <div class="uhp-scroll" tabindex="0" role="region" aria-label="Rates as published and at both cost estimates">
         <table class="uhp-table uhp-table--stack" role="table">
           <thead role="rowgroup">
             <tr role="row">
-              <th role="columnheader" scope="col">Sized to raise</th>
+              <th role="columnheader" scope="col">Raises</th>
               <th role="columnheader" scope="col" class="num">Household rate, Model 3</th>
               <th role="columnheader" scope="col" class="num op-col-pick">Household rate, my proposal</th>
               <th role="columnheader" scope="col" class="num">Payroll tax above $500,000</th>
@@ -433,6 +435,13 @@
             </tr>
           </thead>
           <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row">${{ targets.published.target }} billion, the board's rates as published</th>
+              <td role="cell" class="num" data-label="Household rate, Model 3">{{ pct1(targets.published.household) }}</td>
+              <td role="cell" class="num op-col-pick" data-label="Household rate, my proposal">{{ pct1(targets.published.householdProposal) }}</td>
+              <td role="cell" class="num" data-label="Payroll tax above $500,000">{{ pct1(targets.published.payrollLow) }}</td>
+              <td role="cell" class="num" data-label="Payroll tax above $10 million">{{ pct1(targets.published.payrollHigh) }}</td>
+            </tr>
             <tr role="row">
               <th role="rowheader" scope="row">${{ targets.board.target }} billion, the board's estimate</th>
               <td role="cell" class="num" data-label="Household rate, Model 3">{{ pct1(targets.board.household) }}</td>
@@ -451,8 +460,9 @@
         </table>
       </div>
       <p class="uhp-note">
-        <span class="uhp-ours">my math</span> Every rate scaled by the same 30%. My proposal's rate is the middle of a rough range ({{ proposalSpan }} at $30 billion). Every figure
-        above this section uses the lower row, as the board's draft does.
+        <span class="uhp-ours">my math</span> Household and payroll rates scaled to each estimate, with the business taxes held at
+        the report's $1.54 billion. My proposal's rate is the middle of a rough range ({{ proposalSpan }} at the board's
+        rates). Every figure above this section uses the board's rates as published, as the report's examples do.
       </p>
     </div>
   </section>
@@ -463,9 +473,9 @@
       <p class="uhp-kicker">Beyond the revenue model</p>
       <h2 class="h-section">Signing up on your word</h2>
       <p class="uhp-narrow uhp-body">
-        The draft covers anyone who says Oregon is their home and that they intend to stay.
+        The board's plan covers anyone who says Oregon is their home and that they intend to stay.
         Every taxpayer will ask what stops someone from saying it, getting care and leaving. The
-        draft's answer is thin.
+        report's answer is thin.
       </p>
       <div class="op-stats">
         <div class="brand-card glow glow-rose edge-top op-stat">
@@ -481,7 +491,7 @@
         <div class="brand-card glow glow-blue glow-tl edge-top op-stat">
           <p class="op-stat-label">If the plan drops you because it could not verify you</p>
           <p class="op-stat-big op-stat-big--words">Sign again</p>
-          <p class="op-stat-foot">They "can re-enroll by attesting that they still meet the residency standard" (report, page 8)</p>
+          <p class="op-stat-foot">They "could re-enroll by attesting that they still meet the residency standard" (report, page 8)</p>
         </div>
         <div class="brand-card glow glow-teal glow-br edge-top op-stat">
           <p class="op-stat-label">If the statement was false, or proof never comes</p>
@@ -490,10 +500,10 @@
         </div>
       </div>
       <p class="uhp-note">
-        The draft makes new members wait six months for full benefits, and that wait covers less
+        The board's plan makes new members wait six months for full benefits, and that wait covers less
         than it sounds like. From day one a new member gets primary care, behavioral health,
         emergency care and "medically necessary services." The only things the report names as
-        waiting are planned outpatient procedures and fertility services.
+        waiting are elective outpatient procedures and fertility services.
       </p>
 
       <h3 class="uhp-sub">My proposal: proof on day one</h3>
@@ -511,7 +521,7 @@
           <span class="text-muted-2">What the plan does for a newcomer who has a document</span>
         </figcaption>
         <div class="op-flow-row">
-          <span class="op-flow-label">The draft <b>4 steps</b></span>
+          <span class="op-flow-label">The board's plan <b>4 steps</b></span>
           <ol class="op-flow-steps">
             <li>Take a statement</li>
             <li>Start coverage</li>
@@ -528,11 +538,11 @@
         </div>
         <p class="op-flow-note">
           With nothing to show that day, both versions ask and track 60 days. Mine does it once;
-          the draft can repeat it.
+          the board's can repeat it.
         </p>
       </figure>
       <p class="uhp-narrow uhp-body">
-        So: keep cover for care that cannot wait, ask for proof up front, and make the statement
+        So: keep coverage for care that cannot wait, ask for proof up front, and make the statement
         mean something.
       </p>
       <div class="op-models">
@@ -540,7 +550,7 @@
           <span class="card-eyebrow">Part 1 &middot; mine</span>
           <h4 class="op-model-name">Proof first</h4>
           <p class="op-option-what">
-            The state checks its own records, as the draft plans, but at sign-up and not
+            The state checks its own records, as the board plans, but at sign-up and not
             after. A match, or one document, finishes enrollment that day: an Oregon license, a
             lease, a utility bill, a pay stub showing an Oregon home address, enrollment papers
             from a Tribe with Oregon lands. With no lease in your name, a letter counts: from a
@@ -556,7 +566,7 @@
             With no proof yet, a new member still gets emergency, urgent, primary and behavioral
             health care, prescriptions a month at a time, and any treatment a clinician says
             cannot safely wait, for up to 60 days. So do their children. The plan pays the
-            hospital or clinic for this care whatever happens later. Other care the draft allows
+            hospital or clinic for this care whatever happens later. Other care the board's plan allows
             in the first six months starts the day proof arrives.
           </p>
         </div>
@@ -569,8 +579,8 @@
             care and another state's resident for tax. It has to be true the day you sign;
             leaving later for a job or family is no offense. It asks nothing about immigration
             status. Out-of-state students, seasonal farm workers and people in custody, whom the
-            draft covers as exceptions, show a school, employer or facility record instead, and
-            their taxes do not change. Tribal members may join or not, as the draft says.
+            board's plan covers as exceptions, show a school, employer or facility record instead, and
+            their taxes do not change. Tribal members may join or not, as the board's plan says.
           </p>
         </div>
         <div class="brand-card glow glow-rose glow-br edge-top op-model">
@@ -588,49 +598,49 @@
         </div>
       </div>
 
-      <div class="uhp-scroll" tabindex="0" role="region" aria-label="Sign-up under the draft and under my proposal">
+      <div class="uhp-scroll" tabindex="0" role="region" aria-label="Sign-up under the board's plan and under my proposal">
         <table class="uhp-table uhp-table--stack" role="table">
           <thead role="rowgroup">
             <tr role="row">
               <th role="columnheader" scope="col">Sign-up</th>
-              <th role="columnheader" scope="col">The draft</th>
+              <th role="columnheader" scope="col">The board's plan</th>
               <th role="columnheader" scope="col" class="op-col-pick">My proposal</th>
             </tr>
           </thead>
           <tbody role="rowgroup">
             <tr role="row">
               <th role="rowheader" scope="row">To enroll</th>
-              <td role="cell" data-label="The draft">A statement</td>
+              <td role="cell" data-label="The board's plan">A statement</td>
               <td role="cell" class="op-col-pick" data-label="My proposal">A statement, plus one document or a match in state records</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">With no proof yet</th>
-              <td role="cell" data-label="The draft">The first-six-months benefits, for up to 60 days</td>
+              <td role="cell" data-label="The board's plan">The first-six-months benefits, for up to 60 days</td>
               <td role="cell" class="op-col-pick" data-label="My proposal">Emergency, urgent, primary and behavioral health care, prescriptions, and anything that cannot safely wait, for up to 60 days</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Proof never comes</th>
-              <td role="cell" data-label="The draft">Coverage depends on it; no penalty or bill stated</td>
+              <td role="cell" data-label="The board's plan">Coverage depends on it; no penalty or bill stated</td>
               <td role="cell" class="op-col-pick" data-label="My proposal">Membership ends at day 60, except treatment that cannot stop; no bill for care already given</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">A false statement</th>
-              <td role="cell" data-label="The draft">Not addressed</td>
+              <td role="cell" data-label="The board's plan">Not addressed</td>
               <td role="cell" class="op-col-pick" data-label="My proposal">Billed for the care</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Signing up again after being dropped</th>
-              <td role="cell" data-label="The draft">A new statement, and a new 60 days</td>
+              <td role="cell" data-label="The board's plan">A new statement, and a new 60 days</td>
               <td role="cell" class="op-col-pick" data-label="My proposal">Proof</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Tax</th>
-              <td role="cell" data-label="The draft">A tax return renews coverage; the statement is not tied to tax</td>
+              <td role="cell" data-label="The board's plan">A tax return renews coverage; the statement is not tied to tax</td>
               <td role="cell" class="op-col-pick" data-label="My proposal">The statement goes to the Department of Revenue</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Full benefits</th>
-              <td role="cell" data-label="The draft">After six months</td>
+              <td role="cell" data-label="The board's plan">After six months</td>
               <td role="cell" class="op-col-pick" data-label="My proposal">After six months</td>
             </tr>
           </tbody>
@@ -641,7 +651,7 @@
         <div class="brand-card glow glow-rose edge-top">
           <span class="card-eyebrow">What it costs, and what it cannot do</span>
           <ul class="op-list">
-            <li><strong>People with the least paper wait longest.</strong> That includes long-time Oregonians who file no return and have no lease, not only newcomers. Until proof arrives they get less than the draft gives them, and after day 60 only treatment that cannot stop.</li>
+            <li><strong>People with the least paper wait longest.</strong> That includes long-time Oregonians who file no return and have no lease, not only newcomers. Until proof arrives they get less than the board's plan gives them, and after day 60 only treatment that cannot stop.</li>
             <li><strong>For 60 days the plan still pays for urgent and everyday care on a statement alone,</strong> and past day 60 for treatment that cannot stop. That is the price of nobody waiting.</li>
             <li><strong>A signed statement and a possible bill will scare off some people who qualify,</strong> and clinics will have to judge what can wait.</li>
             <li><strong>It does not stop a short stay with real paperwork.</strong> A lease proves an address, not an intent to stay. Someone who rents a room, gets treated and leaves pays Oregon tax and the household contribution for those months if they have income, and nothing if they do not. The report names the risk; Milliman's estimate counts some of it.</li>
@@ -653,13 +663,13 @@
           <span class="card-eyebrow">What I looked at and set aside</span>
           <ul class="op-list">
             <li><strong>A waiting period based on time lived in Oregon.</strong> The committee weighed a "tenure-based distinction" and notes that Medicaid rules "prohibit states from imposing any durational residency requirements." In 1974 the Supreme Court struck down a one-year county residency wait for poor people's non-emergency care at county expense (<em>Memorial Hospital v. Maricopa County</em>). Asking for proof that someone lives here is different from asking how long they have lived here.</li>
-            <li><strong>A longer wait for full benefits.</strong> It would land on every new member, and the same case law is a risk to the six months the draft already has.</li>
+            <li><strong>A longer wait for full benefits.</strong> It would land on every new member, and the same case law is a risk to the six months the board's plan already has.</li>
           </ul>
         </div>
       </div>
       <p class="uhp-status op-ask">
         <strong>What I would ask for:</strong> have the board's counsel test these four parts,
-        and the draft's own six-month wait, against federal law. Parts 3 and 4 would need to be
+        and the plan's own six-month wait, against federal law. Parts 3 and 4 would need to be
         written into statute. And have the plan publish each year how many people enroll within
         a year of arriving, what their care costs, and how many leave within a year. Nobody has
         to guess at the size of this once it is counted.
@@ -667,7 +677,7 @@
       <p class="uhp-note">
         In this section "the committee" is the board's Operations committee, and "enrollment
         proposal" is its Preliminary Proposal: Enrollment, which the board approved on February
-        19, 2026 and the draft report cites.
+        19, 2026 and the final report cites.
       </p>
     </div>
   </section>
@@ -685,12 +695,12 @@
         <div class="brand-card op-option">
           <p class="op-stat-big">{{ usd(splitSaving) }}</p>
           <h3 class="uhp-card-title">Count related firms as one</h3>
-          <p class="op-option-what">Each $500,000 exemption is worth this much a year, so splitting one firm into several pays. The draft has no rule against it. <span class="uhp-ours">my math</span></p>
+          <p class="op-option-what">Each $500,000 exemption is worth this much a year, so splitting one firm into several pays. The report has no rule against it. <span class="uhp-ours">my math</span></p>
         </div>
         <div class="brand-card op-option">
           <p class="op-stat-big">14%</p>
           <h3 class="uhp-card-title">Treat public employers like private ones</h3>
-          <p class="op-option-what">School districts, cities and the state would pay the top payroll rate from the first dollar, because they spend more of payroll on coverage today. In the board's example that is still less than the premium they pay now, but it is one public budget taxing another.</p>
+          <p class="op-option-what">School districts, cities and the state would pay the top payroll rate from the first dollar, because they spend more of payroll on coverage today. In the board's example that is less than the $12,000 premium they pay now for a worker earning up to $85,000, and more above that. The report calls it one option that needs much more study, and it is one public budget taxing another.</p>
         </div>
         <div class="brand-card op-option">
           <p class="op-stat-big">55%</p>
@@ -726,10 +736,11 @@
         model. My figures for the slower climb are rough; theirs would not be.
       </p>
       <p class="uhp-note op-end">
-        Written {{ updated }} by Marcus Malcom, who built the
+        Written {{ written }}, and updated {{ updated }} for the board's final report, by Marcus Malcom, who built the
         <a routerLink="/oregon-universal-health-plan">explainer</a>. This is my view, not the
-        board's and not a finding of that page. Quotations are from the draft report, its
-        Appendix FR and the ECOnorthwest finance and revenue report. Disagree?
+        board's and not a finding of that page. Quotations are from the board's final report, its
+        expenditure and revenue technical memo, the ECOnorthwest finance and revenue report (Appendix B)
+        and the board's enrollment proposal. Disagree?
         <a [routerLink]="['/']" fragment="contact">Tell me</a>.
       </p>
     </div>

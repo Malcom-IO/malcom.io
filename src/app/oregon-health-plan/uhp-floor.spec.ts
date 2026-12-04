@@ -77,19 +77,27 @@ describe('floor and top-up arithmetic', () => {
   });
 
   it('scales every rate by the same share, and the larger cut gives the lower rate', () => {
+    // The published rates raise $34.84 billion (Table R4), $1.54 billion of it
+    // from business taxes that do not scale.
     const board = floorRates('board');
     const cut = taxCut('board');
-    expect(board.household.draft).toBeCloseTo(MODEL3.topRate, 6);
-    expect(board.household.floor.low).toBeCloseTo(MODEL3.topRate * (1 - cut.high), 6);
-    expect(board.household.floor.high).toBeCloseTo(MODEL3.topRate * (1 - cut.low), 6);
+    const down = (30 - 1.54) / (34.84 - 1.54);
+    expect(board.household.draft).toBeCloseTo(MODEL3.topRate * down, 6);
+    expect(board.household.draft).toBeCloseTo(0.0657, 4);
+    // The cut comes out of the household and payroll part, not the business taxes.
+    expect(board.household.floor.low).toBeCloseTo(MODEL3.topRate * down * (1 - cut.high * (30 / (30 - 1.54))), 6);
+    expect(board.household.floor.high).toBeCloseTo(MODEL3.topRate * down * (1 - cut.low * (30 / (30 - 1.54))), 6);
     expect(board.household.floor.high).toBeLessThan(board.household.draft);
     const actuary = floorRates('actuary');
-    expect(actuary.household.draft).toBeCloseTo(MODEL3.topRate * 1.3, 6);
-    // "At the actuary's estimate even the floor's rates are close to Vermont's 11.5% + 9.5%."
-    expect(actuary.payrollLow.floor.low).toBeGreaterThan(0.105);
-    expect(actuary.payrollLow.floor.high).toBeLessThan(0.125);
-    expect(actuary.household.floor.low).toBeGreaterThan(0.085);
-    expect(actuary.household.floor.high).toBeLessThan(0.1);
+    expect(actuary.household.draft).toBeCloseTo(MODEL3.topRate * ((39 - 1.54) / (34.84 - 1.54)), 6);
+    expect(actuary.household.draft).toBeCloseTo(0.0865, 4);
+    expect(actuary.payrollLow.draft).toBeCloseTo(0.108, 3);
+    // Shown on the page: 9.2-10.3% and 7.3-8.3% at the actuary's estimate.
+    const within = (v: number, lo: number, hi: number) => { expect(v).toBeGreaterThan(lo); expect(v).toBeLessThan(hi); };
+    within(actuary.payrollLow.floor.low, 0.0915, 0.0925);
+    within(actuary.payrollLow.floor.high, 0.1025, 0.1035);
+    within(actuary.household.floor.low, 0.0725, 0.0735);
+    within(actuary.household.floor.high, 0.0825, 0.0835);
   });
 
   it('gives per-person figures from the same pieces', () => {

@@ -32,7 +32,7 @@ interface Bar {
 /**
  * An idea Marcus is floating, not a recommendation: a thinner public plan (the
  * floor) with a private top-up. A separate page on purpose. The explainer
- * takes no position, and the opinion page argues for two changes to the draft;
+ * takes no position, and the opinion page argues for two changes to the board's plan;
  * this one asks for something to be priced. Arithmetic in uhp-floor.ts.
  *
  * Built like the other two pages, to be read as cards, bars and tables, and it
@@ -50,7 +50,8 @@ interface Bar {
   ],
 })
 export class OregonFloorComponent {
-  readonly updated = 'November 13, 2026';
+  readonly written = 'November 13, 2026';
+  readonly updated = 'December 4, 2026';
   readonly year = 2026;
 
   readonly actuary = floorPieces('actuary');
@@ -80,7 +81,7 @@ export class OregonFloorComponent {
     return [
       bar('Dental, vision and more move to the top-up', 'For adults who are not on Medicaid', p.topUp, 'off'),
       bar('Copays, paid by patients or their top-up', 'Above the exemption, up to a yearly limit', p.copays, 'off'),
-      bar('Clinics bill patients and top-up insurers again', 'Part of two savings the draft counts is lost', p.givenBack, 'back'),
+      bar('Clinics bill patients and top-up insurers again', 'Part of two savings the board counts is lost', p.givenBack, 'back'),
       bar('Net: comes off the new taxes', 'Low end: least moved, most lost. High end: the reverse', p.net, 'net'),
     ];
   })();

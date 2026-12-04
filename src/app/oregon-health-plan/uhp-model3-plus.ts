@@ -1,6 +1,6 @@
 import { HOUSEHOLD_ROWS } from './uhp-households';
 import { EmployerKind, FPL_200, MODELS, employerRate } from './uhp-model';
-import { REVENUE_TARGET } from './uhp-statewide';
+import { RATES_RAISE_2032, REVENUE_TARGET, rateScale } from './uhp-statewide';
 
 /**
  * Arithmetic for the OPINION page only. None of it is the board's, and none of
@@ -10,15 +10,15 @@ import { REVENUE_TARGET } from './uhp-statewide';
  * three changes to it. Each change has a short name and a description, like
  * the models themselves.
  *
- * Why Model 3, and why it needs changing, in the board's own numbers (Appendix
- * FR page 33): it has the lowest household rate and leans least on the top 1%,
+ * Why Model 3, and why it needs changing, in the board's own numbers (technical
+ * memo page 35): it has the lowest household rate and leans least on the top 1%,
  * but with no worker credit it taxes wage income at 15.1% (household
  * contribution plus payroll tax) and other income at 5.9%.
  */
 const MODEL2 = MODELS[1];
 export const MODEL3 = MODELS[2];
 
-/** The payroll rate the board's Table S2 uses for its private employer, rounded to 9%. */
+/** The payroll rate the board's Table R12 uses for its private employer, rounded to 9%. */
 export const PRIVATE_RATE = 0.09;
 
 export interface Change {
@@ -58,7 +58,7 @@ export const CHANGES: readonly Change[] = [
     name: 'Honest rates',
     description:
       "Publish the rates at both the board's $30 billion and its actuary's $39 billion, and reset them each year to what the plan costs, under a stated ceiling.",
-    fixes: 'Rates sized to the lower of two estimates, about 30% apart',
+    fixes: 'Rates that raise $34.8 billion against estimates of $30 billion and $39 billion, with no rule for moving between them',
     costs: 'Nothing in dollars; it shows the higher number up front',
     priced: 'Yes: the rates scale with the target',
     standing: 'Worth doing with or without the other two',
@@ -69,7 +69,7 @@ export const CHANGES: readonly Change[] = [
 /** The share of the employer's payroll tax on a worker's wages credited back. */
 export const CREDIT = 0.25;
 
-/** Appendix FR pages 32-33, 2022 data, $ millions: Model 3's household contribution and payroll tax. */
+/** Technical memo pages 34-35, 2022 data, $ millions: Model 3's household contribution and payroll tax. */
 const HOUSEHOLD_REVENUE = 8_171;
 const PAYROLL_REVENUE = 11_341;
 /** Income taxed at Model 3's rate: its revenue divided by its rate, about $106 billion. */
@@ -141,8 +141,8 @@ export function softCapped(bill: number, size: number): number {
 /**
  * The share of the household contribution the slower climb gives up, as a
  * range. It is three quarters of whatever sits above the threshold, and the
- * documents give shares of the contribution by income group (Appendix FR page
- * 33 and Figure AFR4Ff), not bills by household. So how much of each group's
+ * documents give shares of the contribution by income group (technical memo page
+ * 35 and Figure TFR4Ff, page 45), not bills by household. So how much of each group's
  * contribution sits above the threshold is assumed, and stated:
  *
  * LOW:  75% of what the top 1% pay, and 20% of what the next 4% pay.
@@ -152,7 +152,7 @@ export function softCapped(bill: number, size: number): number {
  * share above is at least 1 - (average threshold / average bill): 16.4% of
  * about $163 billion of income (2022) over very roughly 17,000 returns is
  * $1.6 million a return, a bill near $150,000 against a threshold near
- * $35,000, so about three quarters at least. For the next 4%, Figure AFR4Fa
+ * $35,000, so about three quarters at least. For the next 4%, Figure TFR4Fa (page 39)
  * puts the 95th percentile at $150,000 for one person, $350,000 for two and
  * $500,000 for four: a single person there is already at the threshold, a
  * family of four mostly is not. Each group's share of the contribution is
@@ -198,14 +198,15 @@ export function proposalRate(credit = CREDIT): number {
 }
 
 /**
- * What the slower climb moves off the top, in billions a year. Households are
- * 40% of the target; with the rate raised, the contribution before the cap is
- * that over (1 - loss), so the amount moved is loss / (1 - loss) of it.
+ * What the slower climb moves off the top, in billions a year. The household
+ * contribution at the board's rates is $14.1 billion (report Table R4); with
+ * the rate raised, the contribution before the cap is that over (1 - loss), so
+ * the amount moved is loss / (1 - loss) of it.
  */
 export function slowerClimbDollars(credit = CREDIT): { low: number; high: number } {
   const loss = slowerClimbLoss(credit);
   const moved = (l: number) =>
-    Math.round(((REVENUE_TARGET.board * 0.4 * l) / (1 - l)) * 10) / 10;
+    Math.round(((RATES_RAISE_2032.household * l) / (1 - l)) * 10) / 10;
   return { low: moved(loss.low), high: moved(loss.high) };
 }
 
@@ -277,10 +278,11 @@ export function crossover(
 }
 
 // --------------------------------------------------------- 3. Honest rates
-/** How much more the actuary's estimate needs than the board's. */
-export const TARGET_SCALE = REVENUE_TARGET.best / REVENUE_TARGET.board;
-
-/** The rates at the board's target and at the actuary's, for Model 3 and for the proposal. */
+/**
+ * The rates as published (which raise $34.8 billion), and scaled to the
+ * board's $30 billion estimate and its actuary's $39 billion, for Model 3 and
+ * for the proposal.
+ */
 export function ratesAtBothTargets(credit = CREDIT) {
   const at = (scale: number) => ({
     household: MODEL3.topRate * scale,
@@ -289,8 +291,9 @@ export function ratesAtBothTargets(credit = CREDIT) {
     payrollHigh: 0.14 * scale,
   });
   return {
-    board: { target: REVENUE_TARGET.board, ...at(1) },
-    actuary: { target: REVENUE_TARGET.best, ...at(TARGET_SCALE) },
+    published: { target: RATES_RAISE_2032.total, ...at(1) },
+    board: { target: REVENUE_TARGET.board, ...at(rateScale(REVENUE_TARGET.board)) },
+    actuary: { target: REVENUE_TARGET.best, ...at(rateScale(REVENUE_TARGET.best)) },
   };
 }
 
@@ -311,5 +314,5 @@ export const FIVE_MODELS = (() => {
   ];
 })();
 
-/** How heavily Model 3 taxes wage income and other income (Appendix FR page 33). */
+/** How heavily Model 3 taxes wage income and other income (technical memo page 35). */
 export const WAGE_GAP = { wages: 0.151, other: 0.059 };

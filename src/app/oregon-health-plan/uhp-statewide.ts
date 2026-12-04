@@ -1,8 +1,8 @@
 /**
  * The statewide cost math, taken apart.
  *
- * INPUTS are transcribed from the board's draft legislative report (dated
- * 2026-10-13), Tables E2 to E11, in billions of dollars for 2032. Everything
+ * INPUTS are transcribed from the board's final report to the Legislature
+ * (December 2026), Tables E2 to E12, in billions of dollars for 2032. Everything
  * under DERIVED is our own arithmetic on those inputs and is labeled "our math"
  * on the page. The spec checks that the inputs add up the way the report says
  * they do, so a transcription slip fails a test.
@@ -78,12 +78,30 @@ export const BOARD = {
   plan: 66.2,
 };
 
-/** Medicare Part B premiums the plan would pay (report page 30). */
+/** Medicare Part B premiums the plan would pay (report Table E11, page 25). */
 export const PART_B = 3.5;
 /** Oregon's projected 2032 population (Table E2). */
 export const POPULATION_2032 = 4_423_000;
-/** New state revenue needed each year (Table E11). */
+/** New state revenue needed each year (Table E12, page 26). */
 export const REVENUE_TARGET = { best: 39.0, board: 30.0 };
+
+/**
+ * What Model 3 raises in 2032 at the rates the board published, by the
+ * Legislative Revenue Office's projection, in billions (report Table R4,
+ * page 34; technical memo page 49: "roughly $34.8 billion" for every model).
+ * `business` is the corporate and CAT add-ons, which do not scale with the
+ * rates; `household` is the household contribution.
+ */
+export const RATES_RAISE_2032 = { total: 34.84, business: 1.54, household: 14.1 };
+
+/**
+ * The factor on the household and payroll rates for them to raise `target`
+ * billion, with the business taxes held at the report's figure. Our math.
+ */
+export function rateScale(target: number): number {
+  const { total, business } = RATES_RAISE_2032;
+  return (target - business) / (total - business);
+}
 
 // ------------------------------------------------------------------ DERIVED
 

@@ -81,8 +81,9 @@ describe('Model 3 with changes (opinion page)', () => {
     const loss = slowerClimbLoss();
     expect(loss.low).toBeCloseTo(0.75 * (0.75 * 0.296 + 0.2 * 0.1935), 4);
     expect(loss.high).toBeCloseTo(0.75 * (0.9 * 0.296 + 0.45 * 0.1935), 4);
-    // $12 billion x loss / (1 - loss).
-    expect(slowerClimbDollars()).toEqual({ low: 2.9, high: 4.3 });
+    // $14.1 billion x loss / (1 - loss).
+    // Household contribution at the board's rates is $14.1 billion (Table R4).
+    expect(slowerClimbDollars()).toEqual({ low: 3.4, high: 5.1 });
     const range = proposalRateRange();
     // The rate rises by 7.69% x loss / (1 - loss): only the net contribution is grossed up.
     expect(range.low).toBeCloseTo(0.0987 + 0.0769 * (loss.low / (1 - loss.low)), 4);
@@ -140,14 +141,19 @@ describe('Model 3 with changes (opinion page)', () => {
     expect(top).toBeLessThan(900_000);
   });
 
-  it("scales every rate by 1.3 at the actuary's estimate", () => {
+  // The published rates raise $34.84 billion (Table R4); business taxes,
+  // $1.54 billion of it, do not scale with the rates.
+  it("scales the rates from the report's $34.8 billion to each estimate", () => {
     const r = ratesAtBothTargets();
-    expect(r.board.household).toBeCloseTo(0.0769, 6);
-    expect(r.actuary.household).toBeCloseTo(0.1, 3);
-    expect(r.board.householdProposal).toBeCloseTo(proposalRate(), 10);
-    expect(r.actuary.householdProposal).toBeCloseTo(proposalRate() * 1.3, 6);
-    expect(r.actuary.payrollLow).toBeCloseTo(0.1248, 4);
-    expect(r.actuary.payrollHigh).toBeCloseTo(0.182, 3);
+    expect(r.published.target).toBe(34.84);
+    expect(r.published.household).toBeCloseTo(0.0769, 6);
+    expect(r.published.householdProposal).toBeCloseTo(proposalRate(), 10);
+    expect(r.board.household).toBeCloseTo(0.0657, 4);
+    expect(r.actuary.household).toBeCloseTo(0.0865, 4);
+    expect(r.actuary.householdProposal).toBeCloseTo(proposalRate() * ((39 - 1.54) / 33.3), 6);
+    expect(r.board.payrollLow).toBeCloseTo(0.082, 3);
+    expect(r.actuary.payrollLow).toBeCloseTo(0.108, 3);
+    expect(r.actuary.payrollHigh).toBeCloseTo(0.1575, 3);
   });
 
   it('lands below every draft model at the top, and below Model 3 in the middle', () => {

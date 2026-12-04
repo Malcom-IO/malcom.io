@@ -1,5 +1,5 @@
 import { MODEL3 } from './uhp-model3-plus';
-import { BEST, LOW, POPULATION_2032, REVENUE_TARGET, perPerson } from './uhp-statewide';
+import { BEST, LOW, POPULATION_2032, REVENUE_TARGET, perPerson, rateScale } from './uhp-statewide';
 
 /**
  * Arithmetic for the FLOOR AND TOP-UP page only. None of it is the board's,
@@ -22,16 +22,16 @@ export interface Range {
 }
 
 // ------------------------------------------------------------------- inputs
-/** Medicaid's dental funding in 2032 (report page 28; legislative brief page 7). */
+/** Medicaid's dental funding in 2032 (report page 23 and Table E10; brief page 6). */
 export const MEDICAID_DENTAL = 0.8;
 
-/** Medicaid's share of Oregonians in 2032: 1,150,000 of 4,423,000 (report page 18). */
+/** Medicaid's share of Oregonians in 2032: 1,150,000 of 4,423,000 (report Table E2, page 15). */
 export const MEDICAID_SHARE = 1_150_000 / POPULATION_2032;
 
 /**
  * What Oregonians paid out of pocket in 2022: $5,342 million, less $1,072
  * million for non-durable products and $776 million for long-term care
- * (Appendix FR, Figure AFR1a). The appendix imputes it from national shares.
+ * (technical memo, Figure TFR1a, page 6). The memo imputes it from national shares.
  * It includes people on Medicare, today's out-of-pocket dental and vision,
  * and some care the plan would not cover, so it overstates what a floor's
  * copays could apply to; COPAYS_KEPT is set low for that reason.
@@ -42,7 +42,7 @@ export const MEDICAID_SHARE = 1_150_000 / POPULATION_2032;
  */
 export const OUT_OF_POCKET_2022 = 3.494;
 
-/** The lower of the two yearly growth rates the brief uses (5.3% to 6.4%, page 7). */
+/** The lower of the two yearly growth rates the brief uses (5.3% to 6.4%, brief page 6; report page 23). */
 export const GROWTH = 0.053;
 
 /** Out-of-pocket spending carried to 2032 at that rate. */
@@ -68,7 +68,7 @@ export const COPAYS_KEPT: Range = { low: 0.3, high: 0.55 };
 export const CHILD_SHARE: Range = { low: 0.1, high: 0.2 };
 
 /**
- * ASSUMED: the share of the draft's other provider saving, reduced billing and
+ * ASSUMED: the share of the board's other provider saving, reduced billing and
  * eligibility work (Table E7), that is lost when clinics bill patients again.
  * A clinic that bills any patient keeps its billing office, so some of it goes
  * however small the copays are.
@@ -79,13 +79,13 @@ export const ADMIN_LOST: Range = { low: 0.1, high: 0.3 };
 export type Target = 'actuary' | 'board';
 
 export interface FloorPieces {
-  /** New state revenue the draft needs at this estimate (Table E11). */
+  /** New state revenue the board's plan needs at this estimate (Table E12, page 26). */
   target: number;
   /** Adult dental, vision, hearing, fertility and more leave the plan. */
   topUp: Range;
   /** Copays stay with patients. */
   copays: Range;
-  /** Two provider savings the draft counts are partly lost when clinics bill patients again. */
+  /** Two provider savings the board counts are partly lost when clinics bill patients again. */
   givenBack: Range;
   /** What comes off the new taxes. Low end: least moved, most given back. High end: the reverse. */
   net: Range;
@@ -94,14 +94,14 @@ export interface FloorPieces {
 }
 
 /**
- * The floor against the draft, at the actuary's estimate or the board's.
+ * The floor against the board's plan, at the actuary's estimate or the board's.
  *
  * TOP-UP. "Dental, vision and more" (Table E6) less Medicaid's part, less the
  * children's share. Medicaid's part is between its dental funding ($0.8
  * billion) and its share of the population times the whole category.
  *
- * GIVEN BACK. The draft counts two provider savings (Table E7, report page
- * 23). One is from providers collecting every dollar billed and no longer
+ * GIVEN BACK. The board counts two provider savings (Table E7, report page
+ * 19). One is from providers collecting every dollar billed and no longer
  * billing individuals: unpaid cost sharing, which comes back in step with the
  * copays kept. The other is reduced billing and eligibility work: ADMIN_LOST
  * of it goes when clinics bill patients at all.
@@ -154,24 +154,28 @@ const PAYROLL = { low: 0.096, high: 0.14 };
 
 export interface FloorRates {
   target: number;
-  /** The draft's rate, then the floor's as a range (the larger cut gives the lower rate). */
+  /** The board's plan's rate (field `draft`), then the floor's as a range (the larger cut gives the lower rate). */
   household: { draft: number; floor: Range };
   payrollLow: { draft: number; floor: Range };
   payrollHigh: { draft: number; floor: Range };
 }
 
 /**
- * Model 3's rates with the floor. Every rate is scaled by the same share, as
- * the opinion page's "Honest rates" does, and at the actuary's estimate the
- * draft's rates are first scaled up to raise $39 billion.
+ * Model 3's rates with the floor. The published rates raise $34.8 billion
+ * (report Table R4), so they are first scaled to the target, as the opinion
+ * page's "Honest rates" does, and then cut by the floor's share.
  */
 export function floorRates(target: Target): FloorRates {
   const p = floorPieces(target);
-  const up = p.target / REVENUE_TARGET.board;
-  const cut = taxCut(target);
+  const up = rateScale(p.target);
+  // The business taxes do not scale, so the floor's cut comes out of the
+  // household and payroll part alone: scale the rates to the smaller target.
   const at = (rate: number) => ({
     draft: rate * up,
-    floor: { low: rate * up * (1 - cut.high), high: rate * up * (1 - cut.low) },
+    floor: {
+      low: rate * rateScale(p.target - p.net.high),
+      high: rate * rateScale(p.target - p.net.low),
+    },
   });
   return {
     target: p.target,
