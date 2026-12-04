@@ -1004,4 +1004,43 @@ $payroll: var(--s4);
   .op-topics {
     break-inside: avoid;
   }
+  // Change 3 starts a page so its table and the note under it stay together.
+  #rates {
+    break-before: page;
+  }
+  // The closing line of the sign-up argument stays with the figure above it.
+  .op-flow {
+    break-after: avoid;
+  }
+  .op-flow + .uhp-body {
+    break-inside: avoid;
+    break-before: avoid;
+  }
+  // The last section is tight so it ends on one page with the byline.
+  section#smaller {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  #smaller .op-ask {
+    margin: 1rem 0 0.75rem;
+  }
+  #smaller .brand-card {
+    padding: 0.8rem 1rem;
+  }
+  // Two by two, as inline blocks, so the four smaller fixes can break between
+  // rows instead of moving to a new page whole. Raised specificity: the base
+  // grid rule comes earlier in this file but is a plain class.
+  #smaller .op-fixes {
+    display: block;
+  }
+  #smaller .op-fixes > * {
+    display: inline-block;
+    width: calc(50% - 0.9rem); // room for the space between inline blocks
+    margin: 0 0 0.75rem;
+    vertical-align: top;
+    break-inside: avoid;
+  }
+  #smaller .op-fixes > :nth-child(odd) {
+    margin-right: 1.25rem;
+  }
 }
