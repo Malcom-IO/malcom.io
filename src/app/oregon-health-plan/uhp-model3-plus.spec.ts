@@ -62,17 +62,17 @@ describe('Model 3 with changes (opinion page)', () => {
   });
 
   it('starts the slower climb at twice what an own plan costs today', () => {
-    // Table S1 and Figure AFR4Fc.
+    // Table R11 and Figure AS14.
     expect(ownPlanToday(1)).toBe(6_900);
-    expect(ownPlanToday(4)).toBe(22_871);
+    expect(ownPlanToday(4)).toBe(23_400);
     expect(threshold(1)).toBe(13_800);
-    expect(threshold(4)).toBe(45_742);
+    expect(threshold(4)).toBe(46_800);
     // Sizes between sit on the line between the two.
     expect(threshold(2)).toBeGreaterThan(threshold(1));
     expect(threshold(2)).toBeLessThan(threshold(4));
     expect(KEPT).toBe(0.25);
     expect(softCapped(40_000, 4)).toBe(40_000);
-    expect(softCapped(85_742, 4)).toBe(45_742 + 10_000);
+    expect(softCapped(86_800, 4)).toBe(46_800 + 10_000);
   });
 
   // The loss is assumed shares of the board's group shares: top 1% halfway
@@ -91,15 +91,15 @@ describe('Model 3 with changes (opinion page)', () => {
     expect(proposalRate()).toBeGreaterThan(range.low);
     expect(proposalRate()).toBeLessThan(range.high);
     expect(proposalRate()).toBeCloseTo(0.124, 3);
-    // A family of four with no employer reaches the threshold near $430,000.
-    expect(Math.round(thresholdIncome(4) / 10_000) * 10_000).toBe(430_000);
+    // A family of four with no employer reaches the threshold near $440,000.
+    expect(Math.round(thresholdIncome(4) / 10_000) * 10_000).toBe(440_000);
   });
 
   it('puts the top rows near three and four times today, not six', () => {
     const one = row('Family of four, self-employed', 1_000_000);
     const two = row('Family of four, self-employed', 2_000_000);
-    expect(Math.round(one.withBoth / 1_000)).toBe(63);
-    expect(Math.round(two.withBoth / 1_000)).toBe(94);
+    expect(Math.round(one.withBoth / 1_000)).toBe(64);
+    expect(Math.round(two.withBoth / 1_000)).toBe(95);
     // It never stops rising, and both are below Model 3.
     expect(two.withBoth).toBeGreaterThan(one.withBoth);
     expect(one.withBoth).toBeLessThan(one.model3);

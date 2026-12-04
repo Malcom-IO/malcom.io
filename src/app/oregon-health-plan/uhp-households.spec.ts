@@ -43,22 +43,31 @@ describe('example households', () => {
     expect(Math.round(row.models[4])).toBe(3_669);
   });
 
-  // Appendix Figure AFR4Fc prints savings for Model 3, which has no worker
-  // credit and so does not depend on the employer's payroll rate.
-  it('matches Appendix Figure AFR4Fc under Model 3 for the families of four', () => {
-    const saving = (who: string, income: number) => {
-      const row = ours(who, income);
-      return Math.round(row.now - row.models[2]);
-    };
-    expect(saving('Family of four, private employer', 70_000)).toBe(9_692);
-    expect(saving('Family of four, private employer', 110_000)).toBe(6_616);
-    expect(saving('Family of four, public employer', 110_000)).toBe(616);
-    expect(saving('Family of four, private employer', 220_000)).toBe(-1_843);
+  // The technical memo's Figure TFR4Fc prints savings for Model 3, which has no
+  // worker credit and so does not depend on the employer's payroll rate. The
+  // memo counts them against its own costs today ($10,000 with a private
+  // employer, $4,000 with a public one), not the amounts the table now shows,
+  // so this checks the schedule, not the "pays today" column.
+  it('matches Figure TFR4Fc under Model 3 for the families of four', () => {
+    const saving = (who: string, income: number, memoNow: number) =>
+      Math.round(memoNow - ours(who, income).models[2]);
+    expect(saving('Family of four, private employer', 70_000, 10_000)).toBe(9_692);
+    expect(saving('Family of four, private employer', 110_000, 10_000)).toBe(6_616);
+    expect(saving('Family of four, public employer', 110_000, 4_000)).toBe(616);
+    expect(saving('Family of four, private employer', 220_000, 10_000)).toBe(-1_843);
   });
 
-  it('shows the single public employee paying more without the worker credit (AFR4Fb)', () => {
-    const row = ours('Single public employee', 80_000);
-    expect(Math.round(row.now - row.models[2])).toBe(-2_757);
+  it('matches Figure TFR4Fb for the single public employee under Model 3', () => {
+    // The memo's $940 cost today; the table uses Table R13's $620.
+    expect(Math.round(940 - ours('Single public employee', 80_000).models[2])).toBe(-2_757);
+  });
+
+  // The "pays today" column must match the explainer's table (1.2.1), or the
+  // opinion page would contradict the page it links to.
+  it("uses the explainer's costs today", () => {
+    expect(HOUSEHOLD_ROWS.map((r) => r.now)).toEqual([
+      2_350, 620, 6_900, 4_700, 9_600, 10_600, 10_600, 3_800, 10_600, 23_400, 23_400, 23_400,
+    ]);
   });
 
   it('charges a self-employed family the flat Model 1 rate above the exemption', () => {
