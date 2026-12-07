@@ -312,6 +312,13 @@ a:not(.btn) {
     color: var(--text);
   }
 }
+// A card that follows a pair of panels.
+.hc-steps {
+  margin-top: 1.25rem;
+}
+.hc-steps .hc-options {
+  font-size: 0.95rem;
+}
 .hc-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -383,7 +390,81 @@ a:not(.btn) {
   line-height: 1.5;
 }
 
+// Proposals side by side; on a phone each row becomes a labeled block.
+.hc-compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+
+  th,
+  td {
+    padding: 0.65rem 0.75rem 0.65rem 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  thead th {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  tbody th {
+    font-weight: 600;
+    color: var(--text);
+
+    span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+  }
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .hc-compare-own td {
+    font-weight: 600;
+    color: var(--text);
+  }
+}
+
 @media (max-width: 767.98px) {
+  .hc-compare {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tr,
+    th,
+    td {
+      display: block;
+    }
+    tbody tr {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+    th,
+    td {
+      padding: 0.15rem 0;
+      border-bottom: 0;
+    }
+    td::before {
+      content: attr(data-label) ': ';
+      font-weight: 600;
+      color: var(--text);
+    }
+  }
   .hc-hero {
     padding: 7.5rem 0 2.5rem;
   }

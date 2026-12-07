@@ -310,7 +310,7 @@
 }
 .ideas {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   margin: 2rem 0 0;
   padding: 0;
@@ -318,6 +318,17 @@
 
   li {
     display: flex;
+  }
+}
+// Four ideas: two by two until the row is wide enough for four across.
+@media (min-width: 992px) {
+  .ideas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .ideas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 .idea {
@@ -353,6 +364,10 @@
 .idea--teal {
   --c: #1fb5a8;
   --c-text: var(--teal-text);
+}
+.idea--violet {
+  --c: #9085e9;
+  --c-text: var(--violet-text);
 }
 .idea-what {
   color: var(--text-soft);

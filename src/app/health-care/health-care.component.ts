@@ -83,6 +83,24 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <div><strong>47%</strong><span>of Colorado's marketplace chose its public option</span></div>
               </div>
             </a>
+
+            <a class="brand-card glow glow-violet glow-bl hc-idea" routerLink="/health-care/medicare-step-up">
+              <div>
+                <span class="card-eyebrow">4 &middot; Opinion &middot; Working draft</span>
+                <h2>Medicare Step-Up: a fuller Medicare anyone could choose</h2>
+                <p>
+                  A step-up Medicare with a yearly limit on costs that people not on Medicare
+                  could buy. Anyone on Medicare can join it in any year, and then Medicare
+                  Advantage is phased out.
+                </p>
+                <span class="hc-idea-go">Read the proposal <span aria-hidden="true">&rarr;</span></span>
+              </div>
+              <div class="hc-figures" aria-hidden="true">
+                <div><strong>55%</strong><span>of people eligible are in Medicare Advantage</span></div>
+                <div><strong>$76B</strong><span>projected extra Medicare spending on it in 2026</span></div>
+                <div><strong>4</strong><span>states where Medigap must take anyone 65 and over</span></div>
+              </div>
+            </a>
           </div>
           <p class="hc-next hc-wide">
             Also here: <a routerLink="/oregon-universal-health-plan/opinion">two things I would
