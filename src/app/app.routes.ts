@@ -213,5 +213,19 @@ export const routes: Routes = [
         'what Washington, Colorado and Nevada have learned. Each figure with a source.',
     } satisfies SeoData,
   },
+  {
+    // Opinion, labeled a working draft: a step-up Medicare tier people not on Medicare
+    // could buy, open to anyone on Medicare, with Medicare Advantage phased out.
+    path: 'health-care/medicare-step-up',
+    loadComponent: () =>
+      import('./health-care/medicare-step-up.component').then((m) => m.MedicareStepUpComponent),
+    title: 'Opinion: Medicare Step-Up, a fuller Medicare anyone could choose | Malcom IO',
+    data: {
+      ogTitle: 'Opinion: Medicare Step-Up, a fuller Medicare anyone could choose',
+      description:
+        "One person's proposal: a Medicare tier with a yearly limit on costs, open to people not " +
+        'on Medicare, with Medicare Advantage phased out. Each figure with a source.',
+    } satisfies SeoData,
+  },
   { path: '**', redirectTo: '' },
 ];
