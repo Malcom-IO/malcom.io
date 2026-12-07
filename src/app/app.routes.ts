@@ -227,5 +227,19 @@ export const routes: Routes = [
         'on Medicare, with Medicare Advantage phased out. Each figure with a source.',
     } satisfies SeoData,
   },
+  {
+    // Opinion, labeled a working draft: records exchange has standards, a law and a
+    // national network, but no duty to answer most requests. Three changes.
+    path: 'health-care/health-records',
+    loadComponent: () =>
+      import('./health-care/health-records.component').then((m) => m.HealthRecordsComponent),
+    title: 'Opinion: your health records should follow you | Malcom IO',
+    data: {
+      ogTitle: 'Opinion: your health records should follow you',
+      description:
+        "One person's proposal: the standards and the network for sharing health records " +
+        'exist, but most requests can go unanswered. Three changes, each figure with a source.',
+    } satisfies SeoData,
+  },
   { path: '**', redirectTo: '' },
 ];

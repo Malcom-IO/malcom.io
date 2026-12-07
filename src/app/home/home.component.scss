@@ -320,15 +320,27 @@
     display: flex;
   }
 }
-// Four ideas: two by two until the row is wide enough for four across.
+// Five ideas: two across with the fifth full width, then three over two once
+// the row is wide enough. A sixth card makes this a plain three-column grid.
 @media (min-width: 992px) {
   .ideas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    li:nth-child(5) {
+      grid-column: 1 / -1;
+    }
   }
 }
 @media (min-width: 1200px) {
   .ideas {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    li {
+      grid-column: span 2;
+    }
+    li:nth-child(n + 4) {
+      grid-column: span 3;
+    }
   }
 }
 .idea {
@@ -368,6 +380,10 @@
 .idea--violet {
   --c: #9085e9;
   --c-text: var(--violet-text);
+}
+.idea--amber {
+  --c: #e9a23b;
+  --c-text: var(--caution);
 }
 .idea-what {
   color: var(--text-soft);
