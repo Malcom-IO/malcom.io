@@ -101,6 +101,24 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <div><strong>4</strong><span>states where Medigap must take anyone 65 and over</span></div>
               </div>
             </a>
+
+            <a class="brand-card glow glow-amber glow-tl hc-idea" routerLink="/health-care/health-records">
+              <div>
+                <span class="card-eyebrow">5 &middot; Opinion &middot; Working draft</span>
+                <h2>Your health records should follow you</h2>
+                <p>
+                  The format, the law and the national network for sharing records already
+                  exist. Joining is voluntary and most requests can go unanswered. Three changes
+                  that would fix that.
+                </p>
+                <span class="hc-idea-go">Read the proposal <span aria-hidden="true">&rarr;</span></span>
+              </div>
+              <div class="hc-figures" aria-hidden="true">
+                <div><strong>48%</strong><span>of hospitals routinely exchange records in full</span></div>
+                <div><strong>2 of 6</strong><span>kinds of request must be answered</span></div>
+                <div><strong>1 in 10</strong><span>patients redid a test for lack of results</span></div>
+              </div>
+            </a>
           </div>
           <p class="hc-next hc-wide">
             Also here: <a routerLink="/oregon-universal-health-plan/opinion">two things I would
