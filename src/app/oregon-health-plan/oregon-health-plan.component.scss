@@ -41,8 +41,9 @@ app-oregon-health-plan {
 // The site's navbar is fixed; the page starts below it. In-page links are
 // offset in the component (the router ignores scroll-margin); this covers
 // the browser's own scrolling, such as find-in-page.
+// The extra 1.75rem is room for the breadcrumb (styles.scss, .crumbs).
 app-oregon-health-plan .uhp-host {
-  padding-top: 4.5rem;
+  padding-top: 6.25rem;
 }
 app-oregon-health-plan .uhp-page :is(section, h2, h3)[id] {
   scroll-margin-top: 6rem;

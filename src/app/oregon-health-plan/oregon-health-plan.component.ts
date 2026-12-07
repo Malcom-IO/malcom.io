@@ -55,6 +55,11 @@ const PAGE = '/oregon-universal-health-plan';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OregonHealthPlanComponent {
+  readonly crumbs = [
+    { label: 'Health care ideas', link: '/health-care' },
+    { label: "Oregon's Universal Health Plan" },
+  ];
+
   private readonly theme = inject(ThemeService).theme;
 
   /**

@@ -13,7 +13,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './health-care.scss',
   template: `
-    <app-quillquest-shell>
+    <app-quillquest-shell [crumbs]="[{ label: 'Health care ideas' }]">
       <section class="hc-hero">
         <div class="container">
           <div class="hc-narrow">
