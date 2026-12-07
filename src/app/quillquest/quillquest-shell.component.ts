@@ -1,55 +1,53 @@
 import { Component, input } from '@angular/core';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { LogoComponent } from '../shared/logo.component';
-import { ThemeToggleComponent } from '../shared/theme-toggle.component';
+import { SiteHeaderComponent } from '../shared/site-header.component';
+
+/** One step of a page's breadcrumb trail. The last step is the page itself and has no link. */
+export interface Crumb {
+  label: string;
+  link?: string;
+}
 
 /**
- * Chrome for the QuillQuest marketing page: the fixed navbar and the footer,
- * matching the studio pages'. Page content is projected into <main> via
- * <ng-content>.
+ * Chrome for every page but the homepage: the site's top menu, an optional
+ * breadcrumb trail, and the footer. Page content is projected into <main>.
  *
- * It wrapped three pages until 2026-08-17, when privacy / support / For Schools
- * moved to QuillQuest's own site (now quillquest.net); only the landing page uses
- * it now, but it stays a component so the chrome isn't duplicated inline.
+ * (Named for QuillQuest, the first page that used it; it now wraps the
+ * privacy policy and all the health care pages too.)
  */
 @Component({
   selector: 'app-quillquest-shell',
-  imports: [DatePipe, NgTemplateOutlet, RouterLink, RouterLinkActive, LogoComponent, ThemeToggleComponent],
+  imports: [DatePipe, NgTemplateOutlet, RouterLink, LogoComponent, SiteHeaderComponent],
   template: `
-    <header id="header">
-      <nav
-        class="navbar navbar-expand-lg fixed-top malcom-navbar"
-        aria-label="Primary"
-      >
-        <div class="container">
-          <a class="navbar-brand" routerLink="/"><app-logo></app-logo></a>
-          <ul class="navbar-nav ms-auto flex-row align-items-center gap-3 gap-sm-4">
-            <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
-            <li class="nav-item">
-              <a
-                class="nav-link"
-                routerLink="/quillquest"
-                routerLinkActive="active"
-                ariaCurrentWhenActive="page"
-                [routerLinkActiveOptions]="{ exact: false }"
-                >QuillQuest</a
-              >
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" [routerLink]="['/']" fragment="contact">Contact</a>
-            </li>
-            <li class="nav-item d-flex"><app-theme-toggle></app-theme-toggle></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
+    <app-site-header></app-site-header>
 
-    <ng-template #content><ng-content></ng-content></ng-template>
+    <ng-template #content>
+      @if (crumbs().length) {
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <div class="container">
+            <ol>
+              <li class="crumb-home"><a routerLink="/">Home</a></li>
+              @for (c of crumbs(); track c.label; let last = $last) {
+                <li [class.crumb-here]="last" [class.crumb-up]="isParent($index)">
+                  @if (c.link && !last) {
+                    <a [routerLink]="c.link">{{ c.label }}</a>
+                  } @else {
+                    <span aria-current="page">{{ c.label }}</span>
+                  }
+                </li>
+              }
+            </ol>
+          </div>
+        </nav>
+      }
+      <ng-content></ng-content>
+    </ng-template>
     @if (ownMain()) {
-      <main id="main-content"><ng-container [ngTemplateOutlet]="content" /></main>
+      <main id="main-content" class="shell-main"><ng-container [ngTemplateOutlet]="content" /></main>
     } @else {
-      <div id="main-content"><ng-container [ngTemplateOutlet]="content" /></div>
+      <div id="main-content" class="shell-main"><ng-container [ngTemplateOutlet]="content" /></div>
     }
 
     <footer class="page-footer">
@@ -76,5 +74,18 @@ export class QuillquestShellComponent {
    * wrapper keeps id="main-content" either way for the skip link.
    */
   readonly ownMain = input(true);
+
+  /**
+   * The trail from Home to this page, Home left out (it is always first).
+   * Empty: no breadcrumb. On phones only the step just above the page shows,
+   * as a back link.
+   */
+  readonly crumbs = input<Crumb[]>([]);
+
+  isParent(i: number): boolean {
+    const n = this.crumbs().length;
+    return i === n - 2;
+  }
+
   currentDate = new Date();
 }

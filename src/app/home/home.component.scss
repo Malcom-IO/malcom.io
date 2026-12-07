@@ -295,156 +295,91 @@
   }
 }
 
-// Side projects: one linked card per health care page, side by side. Each
-// takes its accent from --c (green by default) so neighbors differ; the left
-// edge and corner wash set them apart from the product cards.
-.civic-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
+// Health care ideas: a short row of linked cards, one per idea, each its own
+// accent (--c) so neighbors differ. Smaller than the product cards on purpose:
+// these are side projects, and the hub at /health-care has the full cards.
+.ideas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
 }
-.civic-card {
+.ideas-all {
+  flex: none;
+}
+.ideas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+  }
+}
+.idea {
   --c: var(--brand);
   --c-text: var(--brand-bright);
-  display: grid;
-  grid-template-rows: 1fr auto;
-  gap: 1.75rem;
-  padding: 2rem 2.25rem;
-  border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line));
-  border-left: 4px solid var(--c);
-  border-radius: 16px;
-  background:
-    radial-gradient(
-      90% 140% at 100% 0%,
-      color-mix(in srgb, var(--c) 13%, transparent),
-      transparent 65%
-    ),
-    var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1.5rem 1.5rem 1.35rem;
+  border-top: 3px solid var(--c);
   color: inherit;
   text-decoration: none;
   transition:
     border-color 0.2s ease,
     transform 0.2s ease;
+
+  .card-eyebrow {
+    color: var(--c-text);
+  }
+  strong {
+    font-size: 1.1rem;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
 }
-.civic-card--blue {
+.idea--blue {
   --c: var(--info);
   --c-text: var(--info-text);
-  background:
-    radial-gradient(
-      90% 140% at 0% 100%,
-      color-mix(in srgb, var(--c) 13%, transparent),
-      transparent 65%
-    ),
-    var(--surface);
 }
-.civic-card:hover {
+.idea--teal {
+  --c: #1fb5a8;
+  --c-text: var(--teal-text);
+}
+.idea-what {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+.idea-go {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--c-text);
+}
+.idea:hover {
   border-color: var(--c-text);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .civic-card:hover {
+  .idea:hover {
     transform: translateY(-3px);
   }
 }
-.civic-card:focus-visible {
+.idea:focus-visible {
   outline: 2px solid var(--c-text);
   outline-offset: 3px;
 }
-.civic-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  p {
-    color: var(--text-soft);
-  }
-  .btn {
-    margin-top: auto;
-  }
-}
-.civic-kind {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--c-text);
-}
-.civic-title {
-  margin: 0.5rem 0 0.75rem;
-  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-.civic-points {
-  margin: 1.25rem 0 1.75rem;
-  padding: 0;
-  list-style: none;
-  color: var(--text-soft);
-
-  li {
-    padding-left: 1.6rem;
-    position: relative;
-  }
-  li + li {
-    margin-top: 0.4rem;
-  }
-  li::before {
-    content: '\2713';
-    position: absolute;
-    left: 0;
-    color: var(--c-text);
-  }
-}
-.civic-figures {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1rem;
-  align-items: start;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-
-  div {
-    display: grid;
-    align-content: start;
-  }
-  strong {
-    font-family: var(--mono);
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: var(--c-text);
-  }
-  span {
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-}
-// The second card's button takes the card's accent, so the two differ.
-.civic-action {
-  --bs-btn-color: var(--c-text);
-  --bs-btn-border-color: var(--c);
-  --bs-btn-hover-color: var(--ground);
-  --bs-btn-hover-bg: var(--c);
-  --bs-btn-hover-border-color: var(--c);
-  --bs-btn-active-color: var(--ground);
-  --bs-btn-active-bg: var(--c);
-  --bs-btn-active-border-color: var(--c);
-}
-.civic-all {
-  margin: 1.5rem 0 0;
-}
 @media (max-width: 991.98px) {
-  .civic-grid {
+  .ideas {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .civic-card {
-    padding: 1.75rem 1.5rem;
-  }
-  .civic-figures strong {
-    font-size: 1.3rem;
   }
 }
 

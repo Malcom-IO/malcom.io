@@ -283,6 +283,105 @@ section[id] {
   color: var(--text);
 }
 
+// The menu: one row at every width. Labels shorten on phones (site-header).
+.site-nav {
+  gap: 1.25rem;
+  white-space: nowrap;
+}
+@media (max-width: 575.98px) {
+  .site-nav {
+    gap: 0.85rem;
+  }
+  .malcom-navbar .navbar-brand {
+    margin-right: 0.5rem;
+  }
+}
+// The narrowest phones: a smaller wordmark keeps the menu on one row.
+@media (max-width: 389.98px) {
+  .site-nav {
+    gap: 0.6rem;
+  }
+  .malcom-navbar .navbar-brand {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 359.98px) {
+  .malcom-navbar .navbar-brand .logo-word {
+    display: none;
+  }
+}
+
+// Breadcrumbs on the shell pages. They sit in the top padding every hero
+// already leaves for the fixed menu, so no page moves. On phones only the
+// step just above the page shows, as a back link.
+.shell-main {
+  position: relative;
+}
+.crumbs {
+  position: absolute;
+  top: 4.85rem;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    color: var(--muted);
+  }
+  li + li::before {
+    content: "/";
+    margin: 0 0.6rem;
+    color: var(--line);
+  }
+  a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .crumb-here span {
+    color: var(--text-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 767.98px) {
+  .crumbs li {
+    display: none;
+  }
+  .crumbs li.crumb-up,
+  .crumbs ol:not(:has(.crumb-up)) li.crumb-home {
+    display: flex;
+  }
+  // A thumb-sized target for the one link left.
+  .crumbs a {
+    display: inline-block;
+    padding: 0.4rem 0;
+  }
+  .crumbs li.crumb-up::before,
+  .crumbs li.crumb-home::before {
+    content: "\2190";
+    margin: 0 0.45rem 0 0;
+    color: var(--muted);
+  }
+}
+
 // Light / dark switch in the navbar. Both icons are in the markup; the theme
 // on <html> picks one, so the prerendered page needs no theme of its own.
 .theme-toggle {
@@ -427,8 +526,7 @@ section[id] {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .brand-card:hover,
-  .civic-card:hover {
+  .brand-card:hover {
     transform: none;
   }
   // never leave reveal content hidden when motion is off
@@ -446,6 +544,7 @@ section[id] {
     print-color-adjust: exact;
   }
   .malcom-navbar,
+  .crumbs,
   .skip-link,
   .toast-container,
   .page-footer {
@@ -464,8 +563,7 @@ section[id] {
   h4 {
     break-after: avoid;
   }
-  .brand-card,
-  .civic-card {
+  .brand-card {
     break-inside: avoid;
   }
 }
