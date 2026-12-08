@@ -233,9 +233,9 @@ export const routes: Routes = [
     path: 'health-care/health-records',
     loadComponent: () =>
       import('./health-care/health-records.component').then((m) => m.HealthRecordsComponent),
-    title: 'Opinion: your health records should follow you | Malcom IO',
+    title: "Opinion: getting health records out shouldn't be this hard | Malcom IO",
     data: {
-      ogTitle: 'Opinion: your health records should follow you',
+      ogTitle: "Opinion: getting health records out shouldn't be this hard",
       description:
         "One person's proposal: the standards and the network for sharing health records " +
         'exist, but most requests can go unanswered. Three changes, each figure with a source.',
