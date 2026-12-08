@@ -105,7 +105,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
             <a class="brand-card glow glow-amber glow-tl hc-idea" routerLink="/health-care/health-records">
               <div>
                 <span class="card-eyebrow">5 &middot; Opinion &middot; Working draft</span>
-                <h2>Your health records should follow you</h2>
+                <h2>Getting health records out shouldn't be this hard</h2>
                 <p>
                   The format, the law and the national network for sharing records already
                   exist. Joining is voluntary and most requests can go unanswered. Three changes
