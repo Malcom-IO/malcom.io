@@ -63,7 +63,8 @@ export class InsuranceReformsComponent {
       title: 'Cap what hospitals can charge',
       what:
         'No hospital may charge any payer more than a set multiple of what Medicare pays. ' +
-        'Oregon already does this for its public employees, at 200%. Do it for everyone.',
+        'Oregon already does this for its public employees, at 200% in network and 185% ' +
+        'out of network. Do it for everyone.',
       figure: '$107.5M',
       why: "saved in the first 27 months of Oregon's cap, about 4% of plan spending. Small rural hospitals are exempt, and a later study found hospital finances stable.",
       source: {
@@ -96,7 +97,7 @@ export class InsuranceReformsComponent {
         'Every plan answers within 72 hours, counted from the first request, or the request ' +
         'is approved. Doctors who are almost always approved skip the step automatically.',
       figure: '7.7%',
-      why: 'of 52.8 million Medicare Advantage requests were denied in 2024. The federal deadline rule that took effect in 2026 does not cover employer plans.',
+      why: 'of 52.8 million Medicare Advantage requests were denied in 2024. The federal deadline rule that took effect in 2026 does not cover employer plans, federal marketplace plans, or drugs.',
       source: {
         label: 'KFF, Medicare Advantage 2024',
         href: 'https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/',
@@ -112,7 +113,7 @@ export class InsuranceReformsComponent {
         'When a denial is overturned, it pays the appeal costs with interest and reviews ' +
         'every similar denial again. High overturn rates bring fines.',
       figure: '81%',
-      why: 'of appealed Medicare Advantage denials were overturned in full or in part in 2024. Only 11.5% were appealed at all.',
+      why: 'of appealed Medicare Advantage prior approval denials were overturned in full or in part in 2024. Only 11.5% of those denials were appealed, so this is not a rate for all denials.',
       source: {
         label: 'KFF, Medicare Advantage 2024',
         href: 'https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/',
@@ -144,7 +145,7 @@ export class InsuranceReformsComponent {
         'nothing up front, so people do not put off care they need. Tax rules block most ' +
         'of this today for plans paired with a health savings account.',
       figure: '0 to 1.5%',
-      why: 'is the estimated rise in premiums for the 14 chronic-care items the IRS already allows. A longer list would cost more.',
+      why: 'is the estimated rise in premiums for the 14 chronic-care items the IRS allowed in 2019. The IRS has added a few since. A longer list would cost more.',
       source: {
         label: 'EBRI, 2022',
         href: 'https://www.ebri.org/docs/default-source/ebri-issue-brief/ebri_ib_558_prededuct-19may22.pdf',
@@ -157,8 +158,9 @@ export class InsuranceReformsComponent {
       title: 'Make insurers nonprofit, or tighten the profit cap',
       what:
         'Either require nonprofit status, or require more than the current 80 to 85% of ' +
-        'premiums to go to care. Apply the cap to employer plans that pay their own claims, ' +
-        'which it skips today.',
+        'premiums to go to care. That rule limits administration and profit together, not ' +
+        'profit alone. Apply it to employer plans that pay their own claims, which it ' +
+        'skips today.',
       figure: '5.8%',
       why: "of all health spending in 2024, $306 billion, went to private insurers' administration, taxes and profit.",
       source: {
@@ -269,8 +271,9 @@ export class InsuranceReformsComponent {
       title: 'Open the contracts',
       what:
         'An employer or a city should be able to read what it pays, show it to anyone, and ' +
-        'compare. That means no clauses that forbid sharing prices, no blacked-out pages, ' +
-        'real prices posted instead of estimates, and audits a plan can actually run.',
+        'compare. Federal law already bars clauses that stop a plan from sharing provider ' +
+        'prices and claims data. Enforce that, and go further: no blacked-out pages, real ' +
+        'prices posted instead of estimates, and audits a plan can actually run.',
       credit:
         'This one is Mark Cuban\u2019s. He requests public contracts under open records laws. ' +
         'The Patients Deserve Price Tags Act, from Senators Roger Marshall and John ' +
@@ -280,6 +283,10 @@ export class InsuranceReformsComponent {
       why: 'is the length of the City of Dallas\u2019s contract with its benefit manager, Mark Cuban said. He says such contracts promise in one section to pass along all rebates, and in another let the company decide what counts as a rebate.',
       source: { label: 'The Weekly Show, at 17 minutes', href: EPISODE + '&t=1040s' },
       more: [
+        {
+          label: 'Medicare agency, on the gag clause ban',
+          href: 'https://www.cms.gov/marketplace/about/oversight/other-insurance-protections/gag-clause-prohibition-compliance-attestation',
+        },
         {
           label: 'Price Tags Act status',
           href: 'https://www.hfma.org/price-transparency/healthcare-price-transparency-legislation-2/',

@@ -86,7 +86,11 @@ export class DirectPrimaryCareComponent {
       what:
         'If you pay a primary care practice directly, the public plan stops covering routine ' +
         'primary care for you, and your premium drops by what that care would have cost ' +
-        'the plan. You choose once a year. Be clear about the size: the cut is smaller ' +
+        'the plan. Nobody is locked in. You can start or stop in any month. If you stop, ' +
+        'your practice closes or you move, the plan covers your primary care again right ' +
+        'away and your premium goes back up. To count for the lower premium, a membership ' +
+        'has to let you leave with a month\u2019s notice, whether you pay by the month or ' +
+        'by the year. Be clear about the size: the cut is smaller ' +
         'than the fee. It closes part of the gap, not all of it. But you stop paying for ' +
         'the same care twice.',
       credit:
@@ -147,7 +151,8 @@ export class DirectPrimaryCareComponent {
         'Today a doctor who bills Medicare cannot charge a membership fee for care Medicare ' +
         'covers. To charge one, the doctor has to opt out of Medicare for every Medicare ' +
         'patient, two years at a time. Make it the patient\u2019s choice instead. You tell ' +
-        'the plan once a year that you get your primary care by membership. The plan then ' +
+        'the plan that you get your primary care by membership, and you can change that in ' +
+        'any month. The plan then ' +
         'pays your practice nothing for that care and rejects any claim for it. The same ' +
         'practice can still bill the plan for patients who have not chosen a membership. ' +
         'So a practice can change over gradually, and nobody loses their doctor because ' +
