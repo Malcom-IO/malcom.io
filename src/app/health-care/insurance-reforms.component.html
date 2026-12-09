@@ -81,20 +81,7 @@
                 </div>
               }
               @if (r.bars; as bars) {
-                <figure class="hc-bars">
-                  <figcaption>{{ bars.caption }}</figcaption>
-                  <ul role="list">
-                    @for (b of bars.rows; track b.label) {
-                      <li class="hc-bar hc-bar--{{ b.tone }}">
-                        <span class="hc-bar-label">{{ b.label }}</span>
-                        <span class="hc-bar-track" aria-hidden="true">
-                          <span class="hc-bar-fill" [style.width.%]="b.percent"></span>
-                        </span>
-                        <strong>{{ b.value }}</strong>
-                      </li>
-                    }
-                  </ul>
-                </figure>
+                <ng-container [ngTemplateOutlet]="barChart" [ngTemplateOutletContext]="{ $implicit: bars }" />
               }
               <p class="hc-why">
                 <strong>{{ r.figure }}</strong> {{ r.why }}
@@ -108,6 +95,75 @@
           a co-founder of Cost Plus Drugs, and Wendell Potter, a former Cigna executive, on
           <a [href]="episode">The Weekly Show with Jon Stewart</a>, posted December 2, 2026,
           and the bills named on each card. I checked the numbers and added the case against.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="sickest">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">Beyond the ten: who pays for the sickest</h2>
+        <p class="hc-reform-lead">
+          A reader put it bluntly: either you stop paying for expensive care for the sick, or you
+          take that cost off the insurers' books. I think there are more than two choices.
+        </p>
+        <ul class="hc-points hc-hero-points">
+          <li><strong>Lower the price.</strong> A cap on hospital prices makes expensive care cost less without refusing any of it. That is change 1.</li>
+          <li><strong>Change who says no.</strong> Every system turns some care down, and today the insurer decides. Changes 2 to 4 move that to doctors' guidelines, a deadline and outside review.</li>
+          <li><strong>Share the largest bills.</strong> Taking the cost off the insurers' books has a working form: reinsurance, a public fund that pays part of the largest bills. It is not one of the ten, and it belongs on this page.</li>
+        </ul>
+        <ul class="hc-reforms hc-sickest" role="list">
+          <li class="brand-card glow glow-amber glow-tl edge-top hc-reform hc-reform--lead">
+            <h3>Half of all spending is on 5% of people</h3>
+            <p class="hc-reform-lead">In 2022 the costliest 5% of people accounted for about half of all health spending.</p>
+            <ul class="hc-points">
+              <li><strong>Per person.</strong> Those people averaged $67,321 each that year. The least costly half averaged $374.</li>
+              <li><strong>Why it matters.</strong> A plan's costs turn on a small number of very sick members, and none of the ten says who should carry them.</li>
+            </ul>
+            <ng-container [ngTemplateOutlet]="barChart" [ngTemplateOutletContext]="{ $implicit: tailBars }" />
+            <p class="hc-why">
+              <strong>$80,990</strong> or more in a year put a person in the top 1% in 2022. These figures leave out people in nursing homes and other institutions.
+              <a class="hc-source" href="https://meps.ahrq.gov/data_files/publications/st560/stat560.shtml">AHRQ, 2022 spending</a>
+            </p>
+          </li>
+          <li class="brand-card glow glow-teal glow-br edge-top hc-reform hc-reform--lead">
+            <h3>Reinsurance: a public fund shares the largest bills</h3>
+            <div class="hc-tags">
+              <span class="hc-tag hc-tag--who">Lowers premiums, not spending</span>
+              <span class="hc-tag hc-tag--who">Congress, or state by state</span>
+            </div>
+            <p class="hc-reform-lead">A public fund pays part of any one person's claims above a set amount, so premiums no longer have to cover the worst years.</p>
+            <ul class="hc-points">
+              <li><strong>It has been national.</strong> From 2014 to 2016 a federal program collected from nearly every plan, employer plans included, at $63 a person for 2014, but paid out only to plans people buy on their own, not through a job.</li>
+              <li><strong>Today.</strong> As of May 2026, 18 states had federal approval for a program of their own.</li>
+              <li><strong>How one works.</strong> In 2026 Oregon's pays about half of each person's claims between $108,000 and $1 million.</li>
+              <li><strong>Who it skips.</strong> Almost all of the state programs cover only plans people buy on their own. Employers that pay their workers' claims themselves mostly buy private insurance against large ones.</li>
+              <li><strong>What I would do.</strong> One national fund for every plan, job-based ones too, paid for by a small charge on all coverage.</li>
+            </ul>
+            <ng-container [ngTemplateOutlet]="barChart" [ngTemplateOutletContext]="{ $implicit: reinsuranceBars }" />
+            <p class="hc-why">
+              <strong>15.22%</strong> is how much lower the premium for the benchmark marketplace plan was in 2023, on average across the 17 states then running a program, than it would have been without one, by the federal count.
+              <a class="hc-source" href="https://www.cms.gov/files/document/cciio-data-brief-042024-508-final.pdf">Federal data brief, 2024</a><span>, </span><a class="hc-source" href="https://dfr.oregon.gov/business/reg/health/Documents/reinsurance-program/innovation-waiver-2028-2032.pdf">Oregon's 2026 waiver application</a><span>, </span><a class="hc-source" href="https://www.everycrsreport.com/files/2026-05-05_R44760_8a23bb8b13e8ffbf8cd45a180be6dafc91433712.html">Congressional Research Service, May 2026</a><span>, </span><a class="hc-source" href="https://www.kff.org/affordable-care-act/issue-brief/explaining-health-care-reform-risk-adjustment-reinsurance-and-risk-corridors/">KFF, on the 2014 program</a><span>, </span><a class="hc-source" href="https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/">KFF, 2025 employer survey</a>
+            </p>
+          </li>
+          <li class="brand-card glow glow-amber edge-top hc-reform">
+            <h3>The catch: it moves the bill, it does not shrink it</h3>
+            <ul class="hc-points">
+              <li><strong>Someone else pays.</strong> Premiums fall because taxpayers, or everyone with coverage, pay part of the claims. Total spending on care stays about the same.</li>
+              <li><strong>Who gains.</strong> Mostly people who pay full price. For people with a federal subsidy, the subsidy falls along with the premium, so what they pay changes little.</li>
+              <li><strong>A weaker reason to manage costs.</strong> Medicare used to pay 80% of drug costs above a person's yearly out-of-pocket limit. Its advisers said relying on that, as drug prices rose, weakened plans' reason to control costs. Since 2025 Medicare pays 20% for brand-name drugs and 40% for generics.</li>
+              <li><strong>So.</strong> The fund should pay part of a large claim, never all of it.</li>
+            </ul>
+            <p class="hc-why">
+              <a class="hc-source" href="https://us.milliman.com/en/insight/reinsurance-and-highrisk-pools-past-present-and-future-role-in-the-individual-health-i">Milliman, 2017</a><span>, </span><a class="hc-source" href="https://shvs.org/resources/current-considerations-for-state-reinsurance-programs/">State Health and Value Strategies, 2024</a><span>, </span><a class="hc-source" href="https://www.medpac.gov/wp-content/uploads/2025/03/Mar25_Ch12_MedPAC_Report_To_Congress_SEC.pdf">Medicare's advisers, 2025</a><span>, </span><a class="hc-source" href="https://www.kff.org/medicare/issue-brief/changes-to-medicare-part-d-in-2024-and-2025-under-the-inflation-reduction-act-and-how-enrollees-will-benefit/">KFF, on the drug benefit</a>
+            </p>
+          </li>
+        </ul>
+        <p class="hc-next">
+          The other way to carry the sickest is a public plan that covers them itself:
+          <a routerLink="/health-care/medicare-step-up">Medicare Step-Up</a> and the
+          <a routerLink="/health-care/public-option">public option</a>.
         </p>
       </div>
     </div>
@@ -163,4 +219,20 @@
       </div>
     </div>
   </section>
+  <ng-template #barChart let-bars>
+    <figure class="hc-bars">
+      <figcaption>{{ bars.caption }}</figcaption>
+      <ul role="list">
+        @for (b of bars.rows; track b.label) {
+          <li class="hc-bar hc-bar--{{ b.tone }}">
+            <span class="hc-bar-label">{{ b.label }}</span>
+            <span class="hc-bar-track" aria-hidden="true">
+              <span class="hc-bar-fill" [style.width.%]="b.percent"></span>
+            </span>
+            <strong>{{ b.value }}</strong>
+          </li>
+        }
+      </ul>
+    </figure>
+  </ng-template>
 </app-quillquest-shell>

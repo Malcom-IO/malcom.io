@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { QuillquestShellComponent } from '../quillquest/quillquest-shell.component';
@@ -77,7 +78,7 @@ const EFFECT_LABEL: Record<Effect, string> = {
  */
 @Component({
   selector: 'app-insurance-reforms',
-  imports: [RouterLink, QuillquestShellComponent],
+  imports: [NgTemplateOutlet, RouterLink, QuillquestShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './health-care.scss',
   templateUrl: './insurance-reforms.component.html',
@@ -95,29 +96,63 @@ export class InsuranceReformsComponent {
         caption: 'What a hospital is paid, as a share of Medicare',
         rows: [
           { label: 'Medicare', value: '100%', percent: 40, tone: 'plain' },
-          { label: 'Oregon’s cap for public employees', value: '200%', percent: 80, tone: 'good' },
+          { label: 'A cap at 200%', value: '200%', percent: 80, tone: 'good' },
           { label: 'Private plans today', value: 'About 250%', percent: 100, tone: 'warn' },
         ],
       },
       lead: 'No hospital may charge any payer more than a set multiple of what Medicare pays.',
       points: [
         {
-          label: 'In Oregon',
-          text: 'Oregon already does this for its public employees, at 200% in network and 185% out of network.',
+          label: 'A ceiling, not a price list',
+          text: 'Hospitals and insurers still negotiate. They cannot go above the cap.',
+        },
+        {
+          label: 'Why it reaches every plan',
+          text: 'The rule is on what a hospital may charge, not on what a plan must pay. That is how it can cover the employer plans that state insurance law cannot reach.',
+        },
+        {
+          label: 'The legal footing',
+          text: 'That reading rests on Supreme Court rulings and is untested for a cap this broad.',
+        },
+        {
+          label: 'Who has started',
+          text: 'Maryland has set hospital rates since 1974, and for every payer, Medicare included, since 1977. Medicare’s part moves back to the federal government in 2028. Vermont passed a cap in 2025 that applies whichever private plan is paying, with the cap level not yet set and a start planned for hospital budget year 2028.',
         },
         {
           label: 'What I would do',
-          text: 'Do it for everyone.',
+          text: 'One national cap. Until Congress acts, any state can pass its own.',
         },
       ],
       figure: '$107.5M',
-      why: "saved in the first 27 months of Oregon's cap, about 4% of plan spending. Small rural hospitals are exempt, and a later study found hospital finances stable.",
+      why: "saved in the first 27 months of Oregon's 200% cap for its public employees, the best-studied cap so far. That was about 4% of plan spending. Small rural hospitals are exempt, and a later study found hospital finances stable.",
       source: {
         label: 'Milbank, on the Oregon cap',
         href: 'https://milbank.org/publications/how-payment-caps-can-reduce-hospital-prices-and-spending-lessons-from-the-oregon-state-employee-plan',
       },
+      more: [
+        {
+          label: 'Milbank, on rate setting and caps, 2026',
+          href: 'https://www.milbank.org/wp-content/uploads/2026/11/CW-Rate-Settings_11.12_final.pdf',
+        },
+        {
+          label: 'State health policy academy, on the federal law question',
+          href: 'https://nashp.org/qa-on-nashps-model-act-to-limit-out-of-network-provider-rates/',
+        },
+        {
+          label: 'Maryland rate commission',
+          href: 'https://hscrc.maryland.gov/Pages/About-Us.aspx',
+        },
+        {
+          label: 'Maryland, on the 2028 change',
+          href: 'https://hscrc.maryland.gov/Documents/AHEAD/AHEAD%20Regulatory%20Working%20Group%e2%80%93Progress%20Report%20%28June%202026%29%20FINAL.pdf',
+        },
+        {
+          label: 'Vermont board, 2026 update',
+          href: 'https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Health%20Care/Reports%20and%20Resources/W~Green%20Mountain%20Care%20Board~Act%2068%20Update~2-17-2026.pdf',
+        },
+      ],
       effect: 'saves',
-      who: 'A state can do this',
+      who: 'Congress, or state by state',
       glow: 'glow-left',
     },
     {
@@ -411,6 +446,30 @@ export class InsuranceReformsComponent {
       glow: 'glow-teal glow-left',
     },
   ];
+
+  /**
+   * Who pays for the sickest: AHRQ's 2022 spending shares. Bar lengths are shares of 49.7%.
+   * The 1% are inside the 5%, and the label says so.
+   */
+  readonly tailBars: Bars = {
+    caption: 'Share of all health spending, 2022',
+    rows: [
+      { label: 'The costliest 5% of people', value: '49.7%', percent: 100, tone: 'warn' },
+      { label: 'The costliest 1%, counted within the 5%', value: '21.7%', percent: 44, tone: 'warn' },
+      { label: 'The least costly 50%', value: '2.8%', percent: 6, tone: 'plain' },
+    ],
+  };
+
+  /** State reinsurance programs, 2023, from the federal data brief. Bar lengths are shares of 38.79%. */
+  readonly reinsuranceBars: Bars = {
+    caption: 'How much lower the benchmark premium was with a state program, 2023',
+    rows: [
+      { label: 'Pennsylvania, the smallest cut', value: '4.34%', percent: 11, tone: 'plain' },
+      { label: 'Average of 17 states', value: '15.22%', percent: 39, tone: 'good' },
+      { label: 'Maryland', value: '32.56%', percent: 84, tone: 'plain' },
+      { label: 'Alaska, the largest cut', value: '38.79%', percent: 100, tone: 'plain' },
+    ],
+  };
 
   /** The case against changes 8 to 10. */
   readonly doubts: Doubt[] = [
