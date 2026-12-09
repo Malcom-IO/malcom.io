@@ -1,9 +1,9 @@
-<app-quillquest-shell [crumbs]="[{label:'Health care ideas', link:'/health-care'}, {label:'Eight changes to medical insurance'}]">
+<app-quillquest-shell [crumbs]="[{label:'Health care ideas', link:'/health-care'}, {label:'Ten changes to medical insurance'}]">
   <section class="hc-hero">
     <div class="container">
       <div class="hc-narrow">
         <p class="eyebrow eyebrow--hero">Opinion &middot; Working draft</p>
-        <h1 class="hc-title">Eight changes to medical insurance</h1>
+        <h1 class="hc-title">Ten changes to medical insurance</h1>
         <p class="hc-label">
           <strong>This is one person's opinion, and a draft.</strong> I build health care
           software; I am not a policy professional. Every figure links to its source.
@@ -30,7 +30,7 @@
         </div>
         <div class="brand-card glow glow-blue glow-br edge-top hc-fact">
           <strong>71%</strong>
-          <span>of workers with job-based coverage are in plans that most state insurance law cannot reach. That is why all eight should cover every plan. <a class="hc-source" href="https://www.kff.org/health-costs/2026-employer-health-benefits-survey/">KFF, 2026 survey</a></span>
+          <span>of workers with job-based coverage are in plans that most state insurance law cannot reach. That is why all ten should cover every plan. <a class="hc-source" href="https://www.kff.org/health-costs/2026-employer-health-benefits-survey/">KFF, 2026 survey</a></span>
           <span class="hc-meter" aria-hidden="true"><i style="width: 71%"></i></span>
         </div>
       </div>
@@ -40,7 +40,7 @@
   <section class="section" id="changes">
     <div class="container">
       <div class="hc-wide">
-        <h2 class="h-section">The eight, largest first</h2>
+        <h2 class="h-section">The ten, largest first</h2>
         <ul class="hc-key" role="list" aria-label="What each tag means">
           <li><span class="hc-tag hc-tag--saves">{{ effectLabel.saves }}</span></li>
           <li><span class="hc-tag hc-tag--harm">{{ effectLabel.harm }}</span></li>
@@ -55,13 +55,65 @@
                 <span class="hc-tag hc-tag--who">{{ r.who }}</span>
               </div>
               <p>{{ r.what }}</p>
+              @if (r.credit) {
+                <p class="hc-credit"><strong>Credit.</strong> {{ r.credit }}</p>
+              }
+              @if (r.exception) {
+                <p class="hc-credit hc-credit--mine">
+                  <strong>Exception.</strong> {{ r.exception }}
+                  @for (s of r.exceptionSources ?? []; track s.label; let last = $last) {
+                    <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {<span>, </span>}
+                  }
+                </p>
+              }
               <p class="hc-why">
                 <strong>{{ r.figure }}</strong> {{ r.why }}
-                <a class="hc-source" [href]="r.source.href">{{ r.source.label }}</a>
+                <a class="hc-source" [href]="r.source.href">{{ r.source.label }}</a>@for (s of r.more ?? []; track s.label) {<span>, </span><a class="hc-source" [href]="s.href">{{ s.label }}</a>}
               </p>
             </li>
           }
         </ol>
+        <p class="hc-credit">
+          <strong>Where changes 8 to 10 came from.</strong> A conversation between Mark Cuban,
+          a co-founder of Cost Plus Drugs, and Wendell Potter, a former Cigna executive, on
+          <a [href]="episode">The Weekly Show with Jon Stewart</a>, posted December 2, 2026,
+          and the bills named on each card. I checked the numbers and added the case against.
+        </p>
+        <div class="brand-card glow glow-amber glow-br edge-top hc-panel hc-against">
+          <span class="card-eyebrow">The case against changes 8 to 10</span>
+          <ul>
+            <li>
+              <strong>Nonprofit is not the same as cheap.</strong> Change 8 exempts true
+              nonprofits like Kaiser Permanente. But a nonprofit hospital system with its own
+              health plan can still be the only choice in a region and price like it. The
+              four conditions are my first attempt at telling the two apart, and they need
+              work. Hospital prices are change 1's job.
+            </li>
+            <li>
+              <strong>Owning the benefit manager may not raise drug costs.</strong> A May 2026
+              inspector general report found that Medicare drug plans tied to a benefit
+              manager had similar net costs for the drugs it studied. Their members had lower
+              premiums and much higher costs at the counter.
+              <a class="hc-source" href="https://oig.hhs.gov/documents/evaluation/11668/OEI-BL-24-00240_highlights.pdf">Inspector general, 2026</a>
+            </li>
+            <li>
+              <strong>Benefit managers do a real job.</strong> Someone has to process drug
+              claims and bargain with drug makers. In a 2022 working paper the economist Casey
+              Mulligan estimated their value at $145 billion a year or more beyond what they
+              cost. I am not arguing to abolish them, only to change who owns them and how
+              they are paid.
+              <a class="hc-source" href="https://www.nber.org/papers/w30231">Mulligan, 2022</a>
+            </li>
+            <li>
+              <strong>Some of this already happened, and the rest is stalled.</strong> In 2026
+              Express Scripts and Caremark settled a Federal Trade Commission case over
+              insulin prices. As of December 2026 I have found no hearing on either ownership
+              bill, and both expire when this Congress ends in January 2027.
+              <a class="hc-source" href="https://www.ftc.gov/news-events/news/press-releases/2026/02/ftc-secures-landmark-settlement-express-scripts-lower-drug-costs-american-patients">FTC, February 2026</a>,
+              <a class="hc-source" href="https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-secures-major-settlement-caremark-resolving-antitrust-case-against-second-drug-middleman">FTC, July 2026</a>
+            </li>
+          </ul>
+        </div>
         <p class="hc-next">
           A different route: <a routerLink="/health-care/medicare-step-up">Medicare Step-Up</a>, a public
           plan to choose instead of private insurance.

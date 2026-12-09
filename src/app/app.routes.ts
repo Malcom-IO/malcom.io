@@ -186,17 +186,17 @@ export const routes: Routes = [
     } satisfies SeoData,
   },
   {
-    // Opinion, and labeled a working draft: eight insurance reforms, largest first.
+    // Opinion, and labeled a working draft: ten insurance reforms, largest first.
     path: 'health-care/insurance-reforms',
     loadComponent: () =>
       import('./health-care/insurance-reforms.component').then(
         (m) => m.InsuranceReformsComponent,
       ),
-    title: 'Opinion: eight changes to medical insurance | Malcom IO',
+    title: 'Opinion: ten changes to medical insurance | Malcom IO',
     data: {
-      ogTitle: 'Opinion: eight changes to medical insurance',
+      ogTitle: 'Opinion: ten changes to medical insurance',
       description:
-        "One person's list of eight insurance reforms: cap hospital prices, let doctors define " +
+        "One person's list of ten insurance reforms: cap hospital prices, let doctors define " +
         'standard care, fix prior approval and denials. Each with a source.',
     } satisfies SeoData,
   },
@@ -239,6 +239,22 @@ export const routes: Routes = [
       description:
         "One person's proposal: the standards and the network for sharing health records " +
         'exist, but most requests can go unanswered. Three changes, each figure with a source.',
+    } satisfies SeoData,
+  },
+  {
+    // Opinion, labeled a working draft: direct primary care as a big part of the
+    // fix, with the payment kept direct and a public plan changed to make room.
+    path: 'health-care/direct-primary-care',
+    loadComponent: () =>
+      import('./health-care/direct-primary-care.component').then(
+        (m) => m.DirectPrimaryCareComponent,
+      ),
+    title: 'Opinion: direct primary care for everyone, not just people who can pay twice | Malcom IO',
+    data: {
+      ogTitle: 'Opinion: direct primary care for everyone, not just people who can pay twice',
+      description:
+        "One person's case for direct primary care: a flat monthly fee paid to your doctor, " +
+        'and five changes so a public plan makes room for it. Each figure with a source.',
     } satisfies SeoData,
   },
   { path: '**', redirectTo: '' },

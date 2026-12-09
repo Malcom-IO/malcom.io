@@ -43,6 +43,29 @@ a:not(.btn) {
   font-size: 0.95rem;
 }
 
+// Credit where it is due: whose idea, bill or point this is. Quieter than the
+// opinion note, in the brand color, so it reads as attribution and not a warning.
+.hc-credit {
+  margin: 1.25rem 0 0;
+  padding: 0.7rem 1rem;
+  border-left: 3px solid var(--brand-bright);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: color-mix(in srgb, var(--brand-bright) 7%, var(--surface));
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+.hc-reform .hc-credit {
+  margin: 0;
+}
+.hc-against {
+  margin-top: 1.25rem;
+}
+// The author's own addition to a credited idea: same shape, the info color.
+.hc-credit--mine {
+  border-left-color: var(--info-text);
+  background: color-mix(in srgb, var(--info-text) 7%, var(--surface));
+}
+
 // ------------------------------------------------------------------ hub
 .hc-ideas {
   display: grid;
