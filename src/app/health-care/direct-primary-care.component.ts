@@ -53,7 +53,7 @@ const MEDICARE_FEES: Source = {
 
 /**
  * Marcus's case that direct primary care should be a big part of the fix, and
- * how a public plan should make room for it. The money always goes from the
+ * how a public plan should make room for it, in six changes. The money always goes from the
  * patient to the practice; the plan never pays the practice. An opinion page and
  * a working draft: each card credits what it builds on, each figure carries its
  * source, and the case against is on the page.
@@ -138,6 +138,42 @@ export class DirectPrimaryCareComponent {
         OPT_OUT,
       ],
       glow: 'glow-teal glow-br',
+    },
+    {
+      title: 'The patient chooses, not the doctor',
+      what:
+        'Today a doctor who bills Medicare cannot charge a membership fee for care Medicare ' +
+        'covers. To charge one, the doctor has to opt out of Medicare for every Medicare ' +
+        'patient, two years at a time. Make it the patient\u2019s choice instead. You tell ' +
+        'the plan once a year that you get your primary care by membership. The plan then ' +
+        'pays your practice nothing for that care and rejects any claim for it. The same ' +
+        'practice can still bill the plan for patients who have not chosen a membership. ' +
+        'So a practice can change over gradually, and nobody loses their doctor because ' +
+        'they cannot pay the fee.',
+      credit:
+        'Letting a patient and a doctor make this agreement one patient at a time, without ' +
+        'the doctor opting out, was proposed by Senators Rand Paul and Lisa Murkowski in ' +
+        'the Medicare Patient Empowerment Act of 2023. Senator Paul has a related bill in ' +
+        'this Congress.',
+      figure: '2 years',
+      why: 'is how long a doctor\u2019s opt-out from Medicare lasts. It renews automatically, and during it the doctor cannot bill Medicare for any patient, except for emergency or urgent care.',
+      sources: [
+        OPT_OUT,
+        MEDICARE_FEES,
+        {
+          label: 'Opt-out rules, 42 CFR 405',
+          href: 'https://www.law.cornell.edu/cfr/text/42/part-405/subpart-D',
+        },
+        {
+          label: 'Medicare Patient Empowerment Act, 2023',
+          href: 'https://www.govinfo.gov/content/pkg/BILLS-118s3403is/html/BILLS-118s3403is.htm',
+        },
+        {
+          label: 'Senator Paul, on his 2026 bill',
+          href: 'https://www.paul.senate.gov/dr-rand-paul-introduces-the-legalizing-premium-health-care-act/',
+        },
+      ],
+      glow: 'glow-rose glow-tl',
     },
     {
       title: 'Practices stay independent',

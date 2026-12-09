@@ -254,7 +254,7 @@ export const routes: Routes = [
       ogTitle: 'Opinion: direct primary care for everyone, not just people who can pay twice',
       description:
         "One person's case for direct primary care: a flat monthly fee paid to your doctor, " +
-        'and five changes so a public plan makes room for it. Each figure with a source.',
+        'and six changes so a public plan makes room for it. Each figure with a source.',
     } satisfies SeoData,
   },
   { path: '**', redirectTo: '' },
