@@ -61,6 +61,10 @@ a:not(.btn) {
 .hc-reforms--even .hc-reform:last-child {
   grid-column: auto;
 }
+.hc-invite {
+  margin: 1rem 0 0;
+  color: var(--text-soft);
+}
 .hc-against {
   margin-top: 1.25rem;
 }
