@@ -327,7 +327,7 @@ export class InsuranceReformsComponent {
           'It publishes what it pays its own doctors and hospitals.',
           'The profit cap in change 7 still applies.',
         ],
-        note: 'The bill in Congress has no such exception.',
+        note: 'This exception is mine. The bill in Congress has no such exception.',
         sources: [
           {
             label: 'Permanente Medicine, on the model',
@@ -362,7 +362,8 @@ export class InsuranceReformsComponent {
           label: 'Patients Before Monopolies Act',
           href: 'https://www.govinfo.gov/content/pkg/BILLS-119s4509is/html/BILLS-119s4509is.htm',
         },
-        { label: 'The Weekly Show, at 11 minutes', href: EPISODE + '&t=670s' },
+        { label: 'The Weekly Show, Cuban at 11 minutes', href: EPISODE + '&t=670s' },
+        { label: 'The Weekly Show, Potter at 12 minutes', href: EPISODE + '&t=733s' },
       ],
       effect: 'saves',
       who: 'Congress',
