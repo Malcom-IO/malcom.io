@@ -10,11 +10,19 @@
         </p>
         <p class="lead-lg mb-0">
           Standard Medicare, the part the government runs itself, has no limit on what you can
-          owe in a year. Many people close that gap by buying a private Medigap policy or
-          joining a private Medicare Advantage plan. I would build the fix into Medicare itself
-          as a step-up tier, let people who are not on Medicare buy it, and then phase Medicare
-          Advantage out.
+          owe in a year.
         </p>
+        <ul class="hc-points hc-hero-points">
+          <li>
+            <strong>Today.</strong> Many people close that gap by buying a private Medigap
+            policy or joining a private Medicare Advantage plan.
+          </li>
+          <li>
+            <strong>What I would do.</strong> Build the fix into Medicare itself as a step-up
+            tier, let people who are not on Medicare buy it, and then phase Medicare Advantage
+            out.
+          </li>
+        </ul>
         <p class="text-muted-2 font-monospace small mt-3 mb-0">
           Updated {{ updated }} &middot; <a routerLink="/health-care">All health care ideas</a>
         </p>
@@ -45,16 +53,24 @@
         <h2 class="h-section">What Medicare Step-Up would be</h2>
         <p class="hc-intro">
           This is a public option, plus a new tier for people on Medicare and an end to Medicare
-          Advantage. Standard Medicare stays as it is, and so does Medigap. Medicare Step-Up is a second tier beside them, run by
-          Medicare, in five parts. It is my answer to the
+          Advantage. It is my answer to the
           <a routerLink="/health-care/public-option">seven decisions any public option has to make</a>,
           as far as I have answered them.
+        </p>
+        <p class="hc-credit hc-rule">
+          <strong>Standard Medicare stays as it is, and so does Medigap.</strong> Medicare
+          Step-Up is a second tier beside them, run by Medicare, in five parts.
         </p>
         <ol class="hc-reforms" role="list">
           @for (p of parts; track p.title; let i = $index) {
             <li class="brand-card glow edge-top hc-reform {{ p.glow }}">
               <h3><span class="hc-num" aria-hidden="true">{{ i + 1 }}</span>{{ p.title }}</h3>
-              <p>{{ p.what }}</p>
+              <p class="hc-reform-lead">{{ p.lead }}</p>
+              <ul class="hc-points">
+                @for (pt of p.points; track pt.label) {
+                  <li><strong>{{ pt.label }}.</strong> {{ pt.text }}</li>
+                }
+              </ul>
               <p class="hc-why">
                 <strong>{{ p.figure }}</strong> {{ p.why }}
                 @for (s of p.sources; track s.href; let last = $last) {
@@ -76,34 +92,62 @@
           Medicare Advantage, also called Part C, is private insurance that Medicare pays for.
           55% of the people eligible are in it: 35.2 million in 2026.
           <a class="hc-source" href="https://www.kff.org/medicare/medicare-advantage-enrollment-update-and-key-trends/">KFF, 2026</a>
-          Once Medicare Step-Up is open, I would close Medicare Advantage. My complaint is with the program, not with
-          anyone who picked it.
+        </p>
+        <p class="hc-credit hc-rule">
+          <strong>Once Medicare Step-Up is open, I would close Medicare Advantage.</strong> My
+          complaint is with the program, not with anyone who picked it.
         </p>
         <div class="hc-pair">
           <div class="brand-card glow glow-rose glow-left edge-top hc-panel">
             <span class="card-eyebrow">Why close it</span>
             <ul>
               <li>
-                <strong>It costs Medicare more.</strong> Most of the projected 14% extra in 2026
-                comes from plans enrolling people whose care costs less than Medicare's payment
-                assumes. The rest comes from plans recording more diagnoses, which
-                raises what they are paid. The commission that advises Congress says this is not
-                a measure of plan profits.
+                <strong>It costs Medicare more.</strong>
+                <ul class="hc-points mt-1">
+                  <li>
+                    Most of the projected 14% extra in 2026 comes from plans enrolling people
+                    whose care costs less than Medicare's payment assumes.
+                  </li>
+                  <li>
+                    The rest comes from plans recording more diagnoses, which raises what they
+                    are paid.
+                  </li>
+                  <li>
+                    The commission that advises Congress says this is not a measure of plan
+                    profits.
+                  </li>
+                </ul>
                 <a class="hc-source" href="https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch12_MedPAC_Report_To_Congress_SEC.pdf">MedPAC, 2026</a>
               </li>
               <li>
-                <strong>Leaving is hardest for the sick.</strong> Anyone can go back to
-                standard Medicare during the yearly open enrollment period. What is not
-                guaranteed, in most states, is a Medigap policy to cover its gaps. Medicare
-                Step-Up ends that trap.
+                <strong>Leaving is hardest for the sick.</strong>
+                <ul class="hc-points mt-1">
+                  <li>
+                    Anyone can go back to standard Medicare during the yearly open enrollment
+                    period.
+                  </li>
+                  <li>
+                    What is not guaranteed, in most states, is a Medigap policy to cover its
+                    gaps.
+                  </li>
+                  <li>Medicare Step-Up ends that trap.</li>
+                </ul>
                 <a class="hc-source" href="https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan">Medicare.gov, switching</a>,
                 <a class="hc-source" href="https://www.kff.org/medicare/medigap-guaranteed-issue-requirements-an-overview-of-federal-and-state-rules/">KFF, Medigap rules</a>
               </li>
               <li>
-                <strong>Care waits on approval.</strong> Plans require approval in advance for
-                many kinds of care. Medicare Advantage insurers denied 7.7% of 52.8 million such
-                requests in 2024. Only 11.5% of denials were appealed; of those, 81% were
-                overturned in full or in part.
+                <strong>Care waits on approval.</strong>
+                <ul class="hc-points mt-1">
+                  <li>Plans require approval in advance for many kinds of care.</li>
+                  <li>
+                    Medicare Advantage insurers denied 7.7% of 52.8 million such requests in
+                    2024.
+                  </li>
+                  <li>
+                    Only 11.5% of denials were appealed; of those, 81% were overturned in full
+                    or in part.
+                  </li>
+                </ul>
                 <a class="hc-source" href="https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/">KFF, 2024 data</a>
               </li>
             </ul>
@@ -218,72 +262,30 @@
     <div class="container">
       <div class="hc-wide">
         <h2 class="h-section">What I have not worked out</h2>
-        <div class="brand-card glow glow-amber glow-br edge-top hc-panel">
-          <ul>
-            <li>
-              <strong>The limit and the premium.</strong> I have not picked the yearly limit or
-              the size of the added premium for people on Medicare. Most Medicare Advantage
-              members pay no extra premium today, so any new bill is the hardest part. In 2019
-              the Congressional Budget Office put adding dental, vision and hearing to Medicare
-              at $358 billion over ten years.
-              <a class="hc-source" href="https://www.kff.org/health-costs/dental-hearing-and-vision-costs-and-coverage-among-medicare-beneficiaries-in-traditional-medicare-and-medicare-advantage/">KFF, citing CBO</a>
+        <ul class="hc-reforms hc-reforms--even" role="list">
+          @for (o of open; track o.title) {
+            <li class="brand-card glow glow-amber edge-top hc-reform">
+              <h3>{{ o.title }}</h3>
+              <ul class="hc-points">
+                @for (pt of o.points; track pt) {
+                  <li>{{ pt }}</li>
+                }
+              </ul>
+              @if (o.link; as link) {
+                <p>
+                  {{ link.lead }} <a [routerLink]="link.route">{{ link.label }}</a>.
+                </p>
+              }
+              @if (o.sources.length) {
+                <p class="hc-why">
+                  @for (s of o.sources; track s.label; let last = $last) {
+                    <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {<span>, </span>}
+                  }
+                </p>
+              }
             </li>
-            <li>
-              <strong>Whether the savings cover it.</strong> The extra spending on Medicare
-              Advantage helps fund the extras Medicare Step-Up would have to match, so closing it is
-              not automatically a saving. I have not run the numbers.
-            </li>
-            <li>
-              <strong>Signing up only when sick.</strong> If anyone can join in any year, people
-              could wait until they need it. That takes a late-joiner charge or automatic
-              sign-up.
-            </li>
-            <li>
-              <strong>Drugs, and members who buy in.</strong> I have not said whether Medicare Step-Up
-              includes drug coverage or leaves it separate (Part D), or how it adds the
-              maternity and children's care that marketplace plans must cover.
-            </li>
-            <li>
-              <strong>Whether it is cheaper.</strong> I have not picked what it pays hospitals
-              under the 200% cap, and near the cap its premium may not beat private plans'.
-              Washington's public option is capped at 160% of Medicare overall, and its average
-              premiums were not lower than other plans' until 2023, its third year.
-              <a class="hc-source" href="https://app.leg.wa.gov/ReportsToTheLegislature/Home/GetPDF?fileName=HCCTB+Cascade+Select+Public+Option+Report_cc9df888-ee2a-4d92-9dfd-6030a5f2b9ea.pdf">Washington cost board, 2023</a>
-            </li>
-            <li>
-              <strong>Medigap beside Medicare Step-Up.</strong> Some Medigap policies leave their
-              holders owing almost nothing, and insurers can still turn sick people down. So
-              healthier people may keep buying Medigap while sicker people join Medicare
-              Step-Up, which would raise its cost. I have not worked out how to balance that.
-              <a class="hc-source" href="https://www.kff.org/medicare/medigap-guaranteed-issue-requirements-an-overview-of-federal-and-state-rules/">KFF, Medigap rules</a>,
-              <a class="hc-source" href="https://www.kff.org/medicare/issue-brief/key-facts-about-medigap-enrollment-and-premiums-for-medicare-beneficiaries/">KFF, Medigap plans</a>
-            </li>
-            <li>
-              <strong>What it does to hospitals.</strong> In 2024 hospitals lost 12.1% on
-              standard Medicare patients, and those rated relatively efficient lost a median
-              of 1%. Across all payers, hospitals' operating margin was 6.5%. A plan that pays less
-              than private plans, and draws members from them, would cut hospital revenue.
-              <a class="hc-source" href="https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch3_MedPAC_Report_To_Congress_SEC.pdf">MedPAC, 2026</a>
-            </li>
-            <li>
-              <strong>Two groups that need their own path.</strong> Nearly 8.2 million people
-              are in special needs plans, many of them also on Medicaid, and about 5.7 million
-              are in plans from a former employer or union.
-              <a class="hc-source" href="https://www.kff.org/medicare/medicare-advantage-enrollment-update-and-key-trends/">KFF, 2026</a>
-            </li>
-            <li>
-              <strong>Doctors, and who has to take it.</strong> I have not said what Medicare Step-Up
-              pays doctors, or whether those who take Medicare must take members who buy in. The
-              Choose Medicare Act says they must.
-              <a class="hc-source" href="https://www.govinfo.gov/content/pkg/BILLS-119s2032is/html/BILLS-119s2032is.htm">Choose Medicare Act</a>
-            </li>
-            <li>
-              <strong>Marketplace subsidies.</strong> A cheaper public plan can shrink the
-              subsidy for people who stay in private plans: decision 7 on the
-              <a routerLink="/health-care/public-option">public option page</a>.
-            </li>
-          </ul>
-        </div>
+          }
+        </ul>
         <p class="hc-next">
           For rules that would fix private insurance instead, see my
           <a routerLink="/health-care/insurance-reforms">ten changes to medical insurance</a>.

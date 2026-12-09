@@ -13,9 +13,39 @@ interface Source {
 /** The Weekly Show with Jon Stewart, December 2, 2026: Mark Cuban and Wendell Potter. */
 const EPISODE = 'https://www.youtube.com/watch?v=U8VpE4A6E0w';
 
+interface Point {
+  label: string;
+  text: string;
+}
+
+/** One objection, as short points. */
+interface Doubt {
+  title: string;
+  points: string[];
+  sources: Source[];
+}
+
+/** Who a rule does not apply to: the model, the conditions as a numbered list, and a closing note. */
+interface Exception {
+  intro: string;
+  conditionsLead: string;
+  conditions: string[];
+  note: string;
+  sources: Source[];
+}
+
+/** A small bar chart: each bar is its value as a share of the longest. */
+interface Bars {
+  caption: string;
+  rows: { label: string; value: string; percent: number; tone: 'good' | 'warn' | 'plain' }[];
+}
+
 interface Reform {
   title: string;
-  what: string;
+  bars?: Bars;
+  /** One sentence, then the details as short labeled points. */
+  lead: string;
+  points: Point[];
   /** The figure that makes the case, then the sentence it sits in. */
   figure: string;
   why: string;
@@ -25,8 +55,7 @@ interface Reform {
   /** Whose bill or idea this is, when it is not Marcus's own. */
   credit?: string;
   /** Who the rule does not apply to, and on what conditions. */
-  exception?: string;
-  exceptionSources?: Source[];
+  exception?: Exception;
   effect: Effect;
   /** Who would have to pass it. */
   who: string;
@@ -44,7 +73,7 @@ const EFFECT_LABEL: Record<Effect, string> = {
  * Marcus's ten insurance reforms, in order of size. Changes 8 to 10 draw on a
  * Weekly Show episode and on bills in Congress, and each says so on its card. An opinion page and a
  * working draft: every figure carries its source, and the page asks readers to
- * correct it. Keep each card to a rule, one figure and one link.
+ * correct it. Keep each card to a one-sentence rule, a few short labeled points, one figure and one link.
  */
 @Component({
   selector: 'app-insurance-reforms',
@@ -61,10 +90,26 @@ export class InsuranceReformsComponent {
   readonly reforms: Reform[] = [
     {
       title: 'Cap what hospitals can charge',
-      what:
-        'No hospital may charge any payer more than a set multiple of what Medicare pays. ' +
-        'Oregon already does this for its public employees, at 200% in network and 185% ' +
-        'out of network. Do it for everyone.',
+      // Bar lengths are shares of 250%.
+      bars: {
+        caption: 'What a hospital is paid, as a share of Medicare',
+        rows: [
+          { label: 'Medicare', value: '100%', percent: 40, tone: 'plain' },
+          { label: 'Oregon’s cap for public employees', value: '200%', percent: 80, tone: 'good' },
+          { label: 'Private plans today', value: 'About 250%', percent: 100, tone: 'warn' },
+        ],
+      },
+      lead: 'No hospital may charge any payer more than a set multiple of what Medicare pays.',
+      points: [
+        {
+          label: 'In Oregon',
+          text: 'Oregon already does this for its public employees, at 200% in network and 185% out of network.',
+        },
+        {
+          label: 'What I would do',
+          text: 'Do it for everyone.',
+        },
+      ],
       figure: '$107.5M',
       why: "saved in the first 27 months of Oregon's cap, about 4% of plan spending. Small rural hospitals are exempt, and a later study found hospital finances stable.",
       source: {
@@ -77,10 +122,13 @@ export class InsuranceReformsComponent {
     },
     {
       title: 'Doctors define standard care, not insurers',
-      what:
-        "Whether treatment is medically necessary is judged by independent specialty-society " +
-        "guidelines, not the insurer's own criteria. Disputes go to outside review, and the " +
-        'result is binding.',
+      lead: "Whether treatment is medically necessary is judged by independent specialty-society guidelines, not the insurer's own criteria.",
+      points: [
+        {
+          label: 'Disputes',
+          text: 'Disputes go to outside review, and the result is binding.',
+        },
+      ],
       figure: 'California',
       why: 'requires this already, but only for mental health and addiction care.',
       source: {
@@ -93,9 +141,17 @@ export class InsuranceReformsComponent {
     },
     {
       title: 'Make prior approval fast and rare',
-      what:
-        'Every plan answers within 72 hours, counted from the first request, or the request ' +
-        'is approved. Doctors who are almost always approved skip the step automatically.',
+      lead: 'Every plan answers within 72 hours, or the request is approved.',
+      points: [
+        {
+          label: 'The clock',
+          text: 'The 72 hours are counted from the first request.',
+        },
+        {
+          label: 'Fewer requests',
+          text: 'Doctors who are almost always approved skip the step automatically.',
+        },
+      ],
       figure: '7.7%',
       why: 'of 52.8 million Medicare Advantage requests were denied in 2024. The federal deadline rule that took effect in 2026 does not cover employer plans, federal marketplace plans, or drugs.',
       source: {
@@ -108,10 +164,17 @@ export class InsuranceReformsComponent {
     },
     {
       title: 'Publish denial rates, and penalize the pattern',
-      what:
-        'Every insurer reports how often it denies claims and how often it loses on appeal. ' +
-        'When a denial is overturned, it pays the appeal costs with interest and reviews ' +
-        'every similar denial again. High overturn rates bring fines.',
+      lead: 'Every insurer reports how often it denies claims and how often it loses on appeal.',
+      points: [
+        {
+          label: 'An overturned denial',
+          text: 'When a denial is overturned, the insurer pays the appeal costs with interest and reviews every similar denial again.',
+        },
+        {
+          label: 'The pattern',
+          text: 'High overturn rates bring fines.',
+        },
+      ],
       figure: '81%',
       why: 'of appealed Medicare Advantage prior approval denials were overturned in full or in part in 2024. Only 11.5% of those denials were appealed, so this is not a rate for all denials.',
       source: {
@@ -124,10 +187,17 @@ export class InsuranceReformsComponent {
     },
     {
       title: 'One rulebook, not just one format',
-      what:
-        'Medical claims already travel in one national format. Each insurer then adds its own ' +
-        'requirements on top. Ban the add-ons and publish coverage rules where software can ' +
-        'read them.',
+      lead: 'Medical claims already travel in one national format.',
+      points: [
+        {
+          label: 'The problem',
+          text: 'Each insurer then adds its own requirements on top.',
+        },
+        {
+          label: 'The rule',
+          text: 'Ban the add-ons and publish coverage rules where software can read them.',
+        },
+      ],
       figure: '40%',
       why: 'of medical prior approvals were fully electronic in the 2025 industry index.',
       source: {
@@ -140,10 +210,17 @@ export class InsuranceReformsComponent {
     },
     {
       title: 'Routine care before the deductible',
-      what:
-        'Primary care visits, generic drugs and care for chronic conditions cost little or ' +
-        'nothing up front, so people do not put off care they need. Tax rules block most ' +
-        'of this today for plans paired with a health savings account.',
+      lead: 'Primary care visits, generic drugs and care for chronic conditions cost little or nothing up front.',
+      points: [
+        {
+          label: 'Why',
+          text: 'So people do not put off care they need.',
+        },
+        {
+          label: 'What blocks it',
+          text: 'Tax rules block most of this today for plans paired with a health savings account.',
+        },
+      ],
       figure: '0 to 1.5%',
       why: 'is the estimated rise in premiums for the 14 chronic-care items the IRS allowed in 2019. The IRS has added a few since. A longer list would cost more.',
       source: {
@@ -156,11 +233,17 @@ export class InsuranceReformsComponent {
     },
     {
       title: 'Make insurers nonprofit, or tighten the profit cap',
-      what:
-        'Either require nonprofit status, or require more than the current 80 to 85% of ' +
-        'premiums to go to care. That rule limits administration and profit together, not ' +
-        'profit alone. Apply it to employer plans that pay their own claims, which it ' +
-        'skips today.',
+      lead: 'Either require nonprofit status, or require more than the current 80 to 85% of premiums to go to care.',
+      points: [
+        {
+          label: 'What it limits',
+          text: 'That rule limits administration and profit together, not profit alone.',
+        },
+        {
+          label: 'Who it skips',
+          text: 'Apply it to employer plans that pay their own claims, which it skips today.',
+        },
+      ],
       figure: '5.8%',
       why: "of all health spending in 2024, $306 billion, went to private insurers' administration, taxes and profit.",
       source: {
@@ -173,40 +256,54 @@ export class InsuranceReformsComponent {
     },
     {
       title: 'Insurers cannot own the doctors and pharmacies they pay',
-      what:
-        'A company could not own or manage both an insurer or pharmacy benefit manager and ' +
-        'the clinics, doctor groups or pharmacies that bill it. A pharmacy benefit manager ' +
-        'is the company that runs a plan\u2019s drug coverage. It would choose which to keep ' +
-        'and sell the other. ' +
-        'Until that passes, a smaller step: when an insurer pays a business it owns more ' +
-        'than the market rate, the extra counts as profit under the cap in change 7.',
+      lead: 'A company could not own or manage both an insurer or pharmacy benefit manager and the clinics, doctor groups or pharmacies that bill it.',
+      points: [
+        {
+          label: 'Pharmacy benefit manager',
+          text: 'The company that runs a plan\u2019s drug coverage.',
+        },
+        {
+          label: 'What happens',
+          text: 'The owner would choose which to keep and sell the other.',
+        },
+        {
+          label: 'Until that passes',
+          text: 'A smaller step: when an insurer pays a business it owns more than the market rate, the extra counts as profit under the cap in change 7.',
+        },
+      ],
       credit:
         'The ownership rule is two bills from Senators Elizabeth Warren and Josh Hawley: ' +
         'the Break Up Big Medicine Act and, for pharmacies, the Patients Before Monopolies ' +
         'Act with Representatives Diana Harshbarger and Jake Auchincloss. Wendell Potter ' +
         'and Mark Cuban made the case for it on The Weekly Show.',
-      exception:
-        'True nonprofits get a pass. This is the Kaiser Permanente model: a nonprofit health ' +
-        'plan and nonprofit hospitals, working with medical groups owned by their own ' +
-        'doctors. A system could keep its plan and its doctors together if it meets four ' +
-        'conditions. The plan and hospitals are nonprofit, with no shareholders. The ' +
-        'doctors are employed by the system or own their group themselves, with no outside ' +
-        'investors. It publishes what it pays its own doctors and hospitals. And the ' +
-        'profit cap in change 7 still applies. The bill in Congress has no such exception.',
-      exceptionSources: [
-        {
-          label: 'Permanente Medicine, on the model',
-          href: 'https://permanente.org/about-us/',
-        },
-        {
-          label: 'Kaiser Permanente, fast facts',
-          href: 'https://about.kaiserpermanente.org/who-we-are/fast-facts',
-        },
-        {
-          label: 'Jones Day, on the bill\u2019s reach',
-          href: 'https://www.jonesday.com/en/insights/2026/02/caught-in-the-crossfire-bigmedicine-breakup-bill-imperils-longestablished-integrated-health-systems',
-        },
-      ],
+      exception: {
+        intro:
+          'True nonprofits get a pass. This is the Kaiser Permanente model: a nonprofit health ' +
+          'plan and nonprofit hospitals, working with medical groups owned by their own doctors.',
+        conditionsLead:
+          'A system could keep its plan and its doctors together if it meets four conditions.',
+        conditions: [
+          'The plan and hospitals are nonprofit, with no shareholders.',
+          'The doctors are employed by the system or own their group themselves, with no outside investors.',
+          'It publishes what it pays its own doctors and hospitals.',
+          'The profit cap in change 7 still applies.',
+        ],
+        note: 'The bill in Congress has no such exception.',
+        sources: [
+          {
+            label: 'Permanente Medicine, on the model',
+            href: 'https://permanente.org/about-us/',
+          },
+          {
+            label: 'Kaiser Permanente, fast facts',
+            href: 'https://about.kaiserpermanente.org/who-we-are/fast-facts',
+          },
+          {
+            label: 'Jones Day, on the bill\u2019s reach',
+            href: 'https://www.jonesday.com/en/insights/2026/02/caught-in-the-crossfire-bigmedicine-breakup-bill-imperils-longestablished-integrated-health-systems',
+          },
+        ],
+      },
       figure: '17%',
       why: 'more is what UnitedHealthcare paid practices its parent company owns than other practices, in a 2025 study by Daniel Arnold and Brent Fulton. The sample was small and the company disputes it. UnitedHealth Group\u2019s businesses billed each other $168 billion in 2025.',
       source: {
@@ -234,14 +331,25 @@ export class InsuranceReformsComponent {
     },
     {
       title: 'Pay drug benefit managers a flat fee',
-      what:
-        'A pharmacy benefit manager paid a share of a drug\u2019s list price earns more when ' +
-        'the list price is higher. A rebate is a discount the drug maker pays back after ' +
-        'the sale. A 2026 law ends that in Medicare drug plans from 2028 ' +
-        'and requires that private employer plans receive the full rebate. Apply the flat ' +
-        'fee to every plan, and have the rebate lower what the patient pays at the ' +
-        'counter. That last part would raise premiums somewhat: rebates hold them down ' +
-        'today.',
+      lead: 'A pharmacy benefit manager paid a share of a drug\u2019s list price earns more when the list price is higher.',
+      points: [
+        {
+          label: 'A rebate',
+          text: 'A discount the drug maker pays back after the sale.',
+        },
+        {
+          label: 'Already law',
+          text: 'A 2026 law ends pay by share of list price in Medicare drug plans from 2028 and requires that private employer plans receive the full rebate.',
+        },
+        {
+          label: 'What I would do',
+          text: 'Apply the flat fee to every plan, and have the rebate lower what the patient pays at the counter.',
+        },
+        {
+          label: 'The cost',
+          text: 'That last part would raise premiums somewhat: rebates hold them down today.',
+        },
+      ],
       credit:
         'Congress did the Medicare and employer plan parts. Mark Cuban made the point about patients on The ' +
         'Weekly Show: a rebate collected while you are still paying your deductible goes ' +
@@ -269,11 +377,17 @@ export class InsuranceReformsComponent {
     },
     {
       title: 'Open the contracts',
-      what:
-        'An employer or a city should be able to read what it pays, show it to anyone, and ' +
-        'compare. Federal law already bars clauses that stop a plan from sharing provider ' +
-        'prices and claims data. Enforce that, and go further: no blacked-out pages, real ' +
-        'prices posted instead of estimates, and audits a plan can actually run.',
+      lead: 'An employer or a city should be able to read what it pays, show it to anyone, and compare.',
+      points: [
+        {
+          label: 'Already law',
+          text: 'Federal law already bars clauses that stop a plan from sharing provider prices and claims data.',
+        },
+        {
+          label: 'What I would do',
+          text: 'Enforce that, and go further: no blacked-out pages, real prices posted instead of estimates, and audits a plan can actually run.',
+        },
+      ],
       credit:
         'This one is Mark Cuban\u2019s. He requests public contracts under open records laws. ' +
         'The Patients Deserve Price Tags Act, from Senators Roger Marshall and John ' +
@@ -295,6 +409,60 @@ export class InsuranceReformsComponent {
       effect: 'saves',
       who: 'Congress',
       glow: 'glow-teal glow-left',
+    },
+  ];
+
+  /** The case against changes 8 to 10. */
+  readonly doubts: Doubt[] = [
+    {
+      title: 'Nonprofit is not the same as cheap',
+      points: [
+        'Change 8 exempts true nonprofits like Kaiser Permanente.',
+        'But a nonprofit hospital system with its own health plan can still be the only choice in a region and price like it.',
+        'The four conditions are my first attempt at telling the two apart, and they need work.',
+        "Hospital prices are change 1's job.",
+      ],
+      sources: [],
+    },
+    {
+      title: 'Owning the benefit manager may not raise drug costs',
+      points: [
+        'A May 2026 inspector general report found that Medicare drug plans tied to a benefit manager had similar net costs for the drugs it studied.',
+        'Their members had lower premiums and much higher costs at the counter.',
+      ],
+      sources: [
+        {
+          label: 'Inspector general, 2026',
+          href: 'https://oig.hhs.gov/documents/evaluation/11668/OEI-BL-24-00240_highlights.pdf',
+        },
+      ],
+    },
+    {
+      title: 'Benefit managers do a real job',
+      points: [
+        'Someone has to process drug claims and bargain with drug makers.',
+        'In a 2022 working paper the economist Casey Mulligan estimated their value at $145 billion a year or more beyond what they cost.',
+        'I am not arguing to abolish them, only to change who owns them and how they are paid.',
+      ],
+      sources: [{ label: 'Mulligan, 2022', href: 'https://www.nber.org/papers/w30231' }],
+    },
+    {
+      title: 'Some of this already happened, and the rest is stalled',
+      points: [
+        'In 2026 Express Scripts and Caremark settled a Federal Trade Commission case over insulin prices.',
+        'As of December 2026 I have found no hearing on either ownership bill.',
+        'Both bills expire when this Congress ends in January 2027.',
+      ],
+      sources: [
+        {
+          label: 'FTC, February 2026',
+          href: 'https://www.ftc.gov/news-events/news/press-releases/2026/02/ftc-secures-landmark-settlement-express-scripts-lower-drug-costs-american-patients',
+        },
+        {
+          label: 'FTC, July 2026',
+          href: 'https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-secures-major-settlement-caremark-resolving-antitrust-case-against-second-drug-middleman',
+        },
+      ],
     },
   ];
 }

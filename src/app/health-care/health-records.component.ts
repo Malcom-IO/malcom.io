@@ -7,9 +7,30 @@ interface Source {
   href: string;
 }
 
+interface Point {
+  label: string;
+  text: string;
+}
+
+/** A small bar chart: each bar is its value as a share of the longest. */
+interface Bars {
+  caption: string;
+  rows: { label: string; value: string; percent: number; tone: 'good' | 'warn' | 'plain' }[];
+}
+
+/** A gap or an open question, as short points. */
+interface Topic {
+  title: string;
+  bars?: Bars;
+  points: string[];
+  sources: Source[];
+}
+
 interface Part {
   title: string;
-  what: string;
+  /** One sentence, then the details as short labeled points. */
+  lead: string;
+  points: Point[];
   /** The figure that shows what rides on it, then the sentence it sits in. */
   figure: string;
   why: string;
@@ -47,16 +68,25 @@ export class HealthRecordsComponent {
   readonly parts: Part[] = [
     {
       title: 'A valid request gets an answer',
-      what:
-        'If you provide health care in the United States, you join the national network and ' +
-        'you answer every approved kind of request. That means every hospital, clinic, ' +
-        'practice and nursing home, not only the ones that choose to. Today joining is ' +
-        'voluntary and only two kinds must be answered. The rules say members MAY answer an insurer asking ' +
-        'about a claim, and SHOULD answer requests for care coordination, public health and ' +
-        'benefit decisions. For insurers, the answer should be limited to what the claim ' +
-        'needs. This would take an act of Congress. The law behind the network does not ' +
-        'require anyone to adopt it, and a Medicare rule would reach only the providers that ' +
-        'take Medicare.',
+      lead: 'If you provide health care in the United States, you join the national network and you answer every approved kind of request.',
+      points: [
+        {
+          label: 'Who',
+          text: 'That means every hospital, clinic, practice and nursing home, not only the ones that choose to.',
+        },
+        {
+          label: 'Today',
+          text: 'Joining is voluntary and only two kinds must be answered. The rules say members MAY answer an insurer asking about a claim, and SHOULD answer requests for care coordination, public health and benefit decisions.',
+        },
+        {
+          label: 'Insurers',
+          text: 'For insurers, the answer should be limited to what the claim needs.',
+        },
+        {
+          label: 'What it takes',
+          text: 'This would take an act of Congress. The law behind the network does not require anyone to adopt it, and a Medicare rule would reach only the providers that take Medicare.',
+        },
+      ],
       figure: '$38.4 billion',
       why: 'is what Medicare and Medicaid paid hospitals and clinicians from 2011 through September 2018 to adopt electronic records. The public helped pay for these systems. Answering a valid request is a fair condition.',
       sources: [
@@ -75,14 +105,25 @@ export class HealthRecordsComponent {
     },
     {
       title: 'An independent body decides who is valid, and fees stay at cost',
-      what:
-        'Pass a test run by an independent body, show you are a real institution with a valid ' +
-        'reason, and you get the data. Today a dispute over whether a requester is legitimate ' +
-        'goes to a council chosen from the members themselves. The network revised its ' +
-        'process for vetting requesters in August 2026, and rules for investigations and a list of ' +
-        'restricted participants are on its to-do list. I would have a body that sells no ' +
-        'record system vet requesters before they connect. Answers to treatment and patient ' +
-        'requests are already free. I would hold fees for the other kinds to cost.',
+      lead: 'Pass a test run by an independent body, show you are a real institution with a valid reason, and you get the data.',
+      points: [
+        {
+          label: 'Today',
+          text: 'A dispute over whether a requester is legitimate goes to a council chosen from the members themselves.',
+        },
+        {
+          label: 'The network’s steps',
+          text: 'The network revised its process for vetting requesters in August 2026, and rules for investigations and a list of restricted participants are on its to-do list.',
+        },
+        {
+          label: 'Instead',
+          text: 'I would have a body that sells no record system vet requesters before they connect.',
+        },
+        {
+          label: 'Fees',
+          text: 'Answers to treatment and patient requests are already free. I would hold fees for the other kinds to cost.',
+        },
+      ],
       figure: '43.7%',
       why: "of acute care hospitals used Epic's record system in 2025, and 21.9% used Oracle Health's. Both companies run networks on the national network, and both have seats on the committee that governs an older network, Carequality. Epic says about half of its record exchanges are with organizations that do not use Epic.",
       sources: [
@@ -106,14 +147,25 @@ export class HealthRecordsComponent {
     },
     {
       title: 'One reliable way to match a patient',
-      what:
-        'A record is no use if it cannot be tied to the right person. The United States has ' +
-        'no national patient number. Since 1998 Congress has barred the federal health ' +
-        'department from spending money to adopt one, and the 2026 spending law repeats the ' +
-        'ban. I would lift it so the work can start; lifting it creates no number, it only ' +
-        'lets the department work on one. Meanwhile I would test every record system against ' +
-        'one matching standard. A 2025 House bill, the MATCH IT Act, would standardize the ' +
-        'patient details that systems record and define how a match rate is measured.',
+      lead: 'A record is no use if it cannot be tied to the right person.',
+      points: [
+        {
+          label: 'Today',
+          text: 'The United States has no national patient number. Since 1998 Congress has barred the federal health department from spending money to adopt one, and the 2026 spending law repeats the ban.',
+        },
+        {
+          label: 'Lift the ban',
+          text: 'I would lift it so the work can start. Lifting it creates no number. It only lets the department work on one.',
+        },
+        {
+          label: 'Meanwhile',
+          text: 'I would test every record system against one matching standard.',
+        },
+        {
+          label: 'A House bill',
+          text: 'A 2025 House bill, the MATCH IT Act, would standardize the patient details that systems record and define how a match rate is measured.',
+        },
+      ],
       figure: '50%',
       why: 'of records, at the low end, were matched to the right person when organizations exchanged them, a 2014 study found; the Government Accountability Office cited it in 2019. That figure is old. In 2025 hospitals still listed matching patients among their common barriers to exchange.',
       sources: [
@@ -129,6 +181,202 @@ export class HealthRecordsComponent {
         },
       ],
       glow: 'glow-teal glow-br',
+    },
+  ];
+
+  readonly gaps: Topic[] = [
+    {
+      title: 'Images',
+      points: [
+        'The required data includes the written report on a scan, not the scan itself.',
+        'A federal notice in January 2026 said patients "are left to carry around physical media (e.g., CDs and DVDs)" from provider to provider.',
+      ],
+      sources: [
+        {
+          label: 'Federal notice, 2026',
+          href: 'https://www.govinfo.gov/content/pkg/FR-2026-01-30/pdf/2026-01866.pdf',
+        },
+        { label: 'Required data set', href: 'https://healthit.gov/wp-content/uploads/2025/03/USCDI-Version-3-October-2022-Errata-Final.pdf' },
+      ],
+    },
+    {
+      title: 'Claims and prices',
+      points: [
+        'The required data names your insurance coverage, but not what was billed or paid.',
+        'A separate rule makes many insurers open their own connections, mostly by January 2027.',
+      ],
+      sources: [
+        { label: 'Required data set', href: 'https://healthit.gov/wp-content/uploads/2025/03/USCDI-Version-3-October-2022-Errata-Final.pdf' },
+        {
+          label: 'Medicare, insurer rule',
+          href: 'https://www.cms.gov/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f',
+        },
+      ],
+    },
+    {
+      title: 'The whole record',
+      points: [
+        'Certified systems must be able to export all of one patient’s records.',
+        'But each maker picks its own format for that file.',
+      ],
+      sources: [
+        {
+          label: 'Federal health IT office, 2026',
+          href: 'https://www.healthit.gov/test-method/electronic-health-information-export',
+        },
+      ],
+    },
+    {
+      title: 'The places that were left out',
+      // Bar lengths are the percentages themselves.
+      bars: {
+        caption: 'Hospitals that routinely did all four parts of exchange, 2025',
+        rows: [
+          { label: 'Rural', value: '40%', percent: 40, tone: 'warn' },
+          { label: 'All hospitals', value: '48%', percent: 48, tone: 'plain' },
+          { label: 'Urban', value: '54%', percent: 54, tone: 'good' },
+        ],
+      },
+      points: [
+        'Nursing homes and psychiatric hospitals were not eligible for the federal payments that moved hospitals to electronic records.',
+        'In 2024, 19% of mental health and substance use treatment centers took part in a health information exchange.',
+        'Among hospitals, 40% of rural ones routinely did all four parts of exchange in 2025, against 54% of urban ones.',
+      ],
+      sources: [
+        {
+          label: 'Federal health IT office, 2017',
+          href: 'https://www.healthit.gov/sites/default/files/electronic-health-record-adoption-and-interoperability-among-u.s.-skilled-nursing-facilities-in-2016.pdf',
+        },
+        {
+          label: 'MACPAC, 2022',
+          href: 'https://www.macpac.gov/wp-content/uploads/2022/06/Chapter-4-Encouraging-Health-Information-Technology-Adoption-in-Behavioral-Health.pdf',
+        },
+        {
+          label: '2024 survey',
+          href: 'https://healthit.gov/data/data-briefs/electronic-health-record-adoption-and-exchange-capabilities-among-substance-use-and-mental-health-treatment-facilities-2024/',
+        },
+        { label: 'hospitals, 2025', href: 'https://healthit.gov/data/data-briefs/interoperable-exchange-of-patient-health-information-among-u-s-hospitals-2025/' },
+      ],
+    },
+  ];
+
+  readonly open: Topic[] = [
+    {
+      title: 'Both sides of the gate have a case',
+      points: [
+        'In 2024 Epic stopped answering requests from some customers of a startup, Particle Health.',
+        'An older network, Carequality, reviewed the dispute and put obligations on both sides.',
+        'It suspended two of those customers for requests that were not for treatment, at least in some cases, and Epic agreed to write clear, objective criteria for when it refuses.',
+        'Particle sued Epic. In September 2025 a judge dismissed five of its nine claims and let its monopoly claims go forward.',
+        'An independent body would have to make these calls, and I have not said how.',
+      ],
+      sources: [
+        {
+          label: 'Carequality, 2024',
+          href: 'https://carequality.org/statement-regarding-conclusion-of-implementer-disputes/',
+        },
+        {
+          label: 'Healthcare Dive, 2025',
+          href: 'https://www.healthcaredive.com/news/epic-particle-health-antitrust-suit-moves-forward/759518/',
+        },
+      ],
+    },
+    {
+      title: 'Abuse',
+      points: [
+        'Checking who is asking has a real reason.',
+        'In January 2026 Epic, the health IT provider OCHIN and three health systems sued a network, Health Gorilla, and several companies that connected through it.',
+        'They say nearly 300,000 records were taken under false claims of treatment and marketed to lawyers.',
+        'One company admitted requesting records as treatment and passing them to law firms, and agreed to a permanent ban from requesting records on both networks. It neither admitted nor denied the rest.',
+        'Health Gorilla calls the suit "an attack on interoperability," the trade’s word for record sharing. I have found no ruling on its request to end the case.',
+        'More kinds of request that must be answered means more to abuse, so this plan needs audits and penalties I have not designed.',
+      ],
+      sources: [
+        {
+          label: 'TechTarget, 2026',
+          href: 'https://www.techtarget.com/searchhealthit/feature/Epic-v-Health-Gorilla-The-legal-battle-and-its-implications-explained',
+        },
+        {
+          label: 'Court filing, 2026',
+          href: 'https://storage.courtlistener.com/recap/gov.uscourts.cacd.1002323/gov.uscourts.cacd.1002323.75.0.pdf',
+        },
+        {
+          label: 'Health Gorilla’s filing',
+          href: 'https://storage.courtlistener.com/recap/gov.uscourts.cacd.1002323/gov.uscourts.cacd.1002323.56.1.pdf',
+        },
+      ],
+    },
+    {
+      title: 'Insurers',
+      points: [
+        'Requiring an answer to payment requests gives insurers more of your record than they can demand on the network today.',
+        'I say the answer should be limited to what the claim needs.',
+        'I have not said who checks that, or what stops an insurer from using it to deny care.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'Liability and opting out',
+      points: [
+        'I have not said who is liable when a required answer is misused.',
+        'I have not said whether a patient can opt out of sharing.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'Privacy laws that hold data back on purpose',
+      points: [
+        'Substance use treatment records need the patient’s consent before they are shared, even for treatment.',
+        'Some states add their own rules, as New York does for HIV records.',
+        'A duty to answer has to leave room for these.',
+      ],
+      sources: [
+        { label: 'Federal rule on consent', href: 'https://www.law.cornell.edu/cfr/text/42/2.31' },
+        { label: 'New York law', href: 'https://www.nysenate.gov/legislation/laws/PBH/2782' },
+      ],
+    },
+    {
+      title: 'Who the independent body is, and who pays for it',
+      points: [
+        'The network is run today by a group called The Sequoia Project under a federal contract.',
+        'I have not said whether the body is that group, a federal office or something new.',
+        'And a body that approves a bad actor shares the blame for what follows.',
+      ],
+      sources: [{ label: 'Federal health IT office', href: 'https://healthit.gov/policy/tefca/' }],
+    },
+    {
+      title: 'The cost to small providers',
+      points: [
+        'Rural and small hospitals already trail on exchange.',
+        'A requirement on every provider lands hardest on them, and on the nursing homes and mental health centers that never got federal money for record systems.',
+        'They would need money or time, and I have not said how much.',
+      ],
+      sources: [HOSPITALS_2025],
+    },
+    {
+      title: 'A patient number',
+      points: [
+        'The ban on a national patient number has stood since 1998, so lifting it is a fight I have not thought through.',
+        'A matching standard may be the realistic path.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'Washington is heading the other way',
+      points: [
+        'Medicare’s own plan for record sharing is "a voluntary blueprint" and "not intended to create new regulatory burdens."',
+        'An October 2026 rule removed 14 of the 60 requirements for certifying a record system and left changes to the blocking rules undecided.',
+      ],
+      sources: [
+        {
+          label: 'Medicare, 2026',
+          href: 'https://www.cms.gov/initiatives/health-technology-ecosystem/overview/interoperability-framework',
+        },
+        {
+          label: 'Federal health IT office, October 2026',
+          href: 'https://healthit.gov/wp-content/uploads/2026/10/HTI-5_Final_Rule_info-session_10_29-2026_508.pdf',
+        },
+      ],
     },
   ];
 }

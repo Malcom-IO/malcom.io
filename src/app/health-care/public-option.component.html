@@ -10,9 +10,15 @@
         </p>
         <p class="lead-lg mb-0">
           A public option is a government-backed health plan you could choose instead of a private
-          one, sold alongside them. No national one exists. Here is what building one involves, the
-          choices that decide whether it saves money, and what three states have learned.
+          one, sold alongside them.
         </p>
+        <ul class="hc-points hc-hero-points">
+          <li><strong>Today.</strong> No national one exists.</li>
+          <li>
+            <strong>On this page.</strong> What building one involves, the choices that decide
+            whether it saves money, and what three states have learned.
+          </li>
+        </ul>
         <p class="text-muted-2 font-monospace small mt-3 mb-0">
           Updated {{ updated }} &middot; <a routerLink="/health-care">All health care ideas</a>
         </p>
@@ -48,7 +54,7 @@
           @for (d of decisions; track d.title; let i = $index) {
             <li class="brand-card glow edge-top hc-reform {{ d.glow }}">
               <h3><span class="hc-num" aria-hidden="true">{{ i + 1 }}</span>{{ d.title }}</h3>
-              <p>{{ d.what }}</p>
+              <p class="hc-reform-lead">{{ d.lead }}</p>
               @if (d.options; as options) {
                 <ol class="hc-options">
                   @for (o of options; track o.name) {
@@ -56,12 +62,65 @@
                   }
                 </ol>
               }
-              <p class="hc-why">
-                <strong>{{ d.figure }}</strong> {{ d.why }}
-                @for (s of d.sources; track s.href; let last = $last) {
-                  <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {<span>, </span>}
+              @if (d.points; as points) {
+                <ul class="hc-points">
+                  @for (pt of points; track pt.label) {
+                    <li><strong>{{ pt.label }}.</strong> {{ pt.text }}</li>
+                  }
+                </ul>
+              }
+              @if (d.notes; as notes) {
+                @if (d.bars; as bars) {
+                  <figure class="hc-bars">
+                    <figcaption>{{ bars.caption }}</figcaption>
+                    <ul role="list">
+                      @for (b of bars.rows; track b.label) {
+                        <li class="hc-bar hc-bar--{{ b.tone }}">
+                          <span class="hc-bar-label">{{ b.label }}</span>
+                          <span class="hc-bar-track" aria-hidden="true">
+                            <span class="hc-bar-fill" [style.width.%]="b.percent"></span>
+                          </span>
+                          <strong>{{ b.value }}</strong>
+                        </li>
+                      }
+                    </ul>
+                  </figure>
                 }
-              </p>
+                <p class="hc-why"><strong>{{ d.figure }}</strong> {{ d.why }}</p>
+                <ul class="hc-points hc-prices-note">
+                  @for (n of notes; track n.label) {
+                    <li><strong>{{ n.label }}.</strong> {{ n.text }}</li>
+                  }
+                </ul>
+                <p class="hc-prices-note">
+                  @for (s of d.sources; track s.href; let last = $last) {
+                    <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {<span>, </span>}
+                  }
+                </p>
+              } @else {
+                @if (d.bars; as bars) {
+                  <figure class="hc-bars">
+                    <figcaption>{{ bars.caption }}</figcaption>
+                    <ul role="list">
+                      @for (b of bars.rows; track b.label) {
+                        <li class="hc-bar hc-bar--{{ b.tone }}">
+                          <span class="hc-bar-label">{{ b.label }}</span>
+                          <span class="hc-bar-track" aria-hidden="true">
+                            <span class="hc-bar-fill" [style.width.%]="b.percent"></span>
+                          </span>
+                          <strong>{{ b.value }}</strong>
+                        </li>
+                      }
+                    </ul>
+                  </figure>
+                }
+                <p class="hc-why">
+                  <strong>{{ d.figure }}</strong> {{ d.why }}
+                  @for (s of d.sources; track s.href; let last = $last) {
+                    <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {<span>, </span>}
+                  }
+                </p>
+              }
             </li>
           }
         </ol>
@@ -152,15 +211,27 @@
     <div class="container">
       <div class="hc-wide">
         <h2 class="h-section">What three states have learned</h2>
-        <p class="hc-label hc-label--info">
-          <strong>None of the three is run by a government, and none is part of Medicare.</strong>
-          Each is a private insurer's plan that follows state rules on price. Medicare is only the
-          yardstick for what the plans pay doctors and hospitals: no Medicare enrollment, network
-          or money is involved. One report calls them "private-public partnerships"; one researcher
-          calls the model a "redefined public option."
-          <a class="hc-source" href="https://www.npr.org/2026/02/18/nx-s1-5717181/nevada-public-option-health-plan-aca">KFF Health News, 2026</a>,
-          <a class="hc-source" href="https://www.milbank.org/quarterly/articles/redefining-the-public-option-lessons-from-washington-state-and-new-mexico/">Milbank, 2020</a>
-        </p>
+        <div class="hc-label hc-label--info">
+          <p class="mb-0">
+            <strong>None of the three is run by a government, and none is part of Medicare.</strong>
+          </p>
+          <ul class="hc-points mt-3">
+            <li>
+              <strong>What each is.</strong> A private insurer's plan that follows state rules on
+              price.
+            </li>
+            <li>
+              <strong>Medicare's part.</strong> Medicare is only the yardstick for what the plans
+              pay doctors and hospitals: no Medicare enrollment, network or money is involved.
+            </li>
+            <li>
+              <strong>What others call them.</strong> One report calls them "private-public
+              partnerships"; one researcher calls the model a "redefined public option."
+              <a class="hc-source" href="https://www.npr.org/2026/02/18/nx-s1-5717181/nevada-public-option-health-plan-aca">KFF Health News, 2026</a>,
+              <a class="hc-source" href="https://www.milbank.org/quarterly/articles/redefining-the-public-option-lessons-from-washington-state-and-new-mexico/">Milbank, 2020</a>
+            </li>
+          </ul>
+        </div>
         <div class="hc-states">
           @for (s of states; track s.state) {
             <div class="brand-card glow edge-top hc-panel hc-state {{ s.glow }}">
@@ -206,16 +277,26 @@
     <div class="container">
       <div class="hc-wide">
         <h2 class="h-section">What decides whether it saves money</h2>
-        <p class="hc-intro hc-intro--flush">
-          Most of the machinery exists. What decides it is what the plan pays doctors and
-          hospitals, and whether they have to take it. Near Medicare rates, its premiums could be
-          substantially lower than private plans', CBO says, and some private insurers would
-          probably leave the market. At private insurers' rates, its premiums would be about the
-          same as theirs, or higher. Either way, the savings and the lost revenue are the same
-          dollars: most of what members and taxpayers save is what doctors, hospitals and drug
-          makers no longer receive.
-          <a class="hc-source" href="https://www.cbo.gov/publication/57020">CBO, 2021</a>
+        <p class="hc-credit hc-rule hc-narrow">
+          <strong>Most of the machinery exists.</strong> What decides it is what the plan pays
+          doctors and hospitals, and whether they have to take it.
         </p>
+        <ul class="hc-points hc-narrow">
+          <li>
+            <strong>Near Medicare rates.</strong> Its premiums could be substantially lower than
+            private plans', CBO says, and some private insurers would probably leave the market.
+          </li>
+          <li>
+            <strong>At private insurers' rates.</strong> Its premiums would be about the same as
+            theirs, or higher.
+          </li>
+          <li>
+            <strong>Either way.</strong> The savings and the lost revenue are the same dollars:
+            most of what members and taxpayers save is what doctors, hospitals and drug makers no
+            longer receive.
+            <a class="hc-source" href="https://www.cbo.gov/publication/57020">CBO, 2021</a>
+          </li>
+        </ul>
         <p class="hc-next">
           This page takes no side. My own answer is
           <a routerLink="/health-care/medicare-step-up">Medicare Step-Up</a>, and it is an opinion.

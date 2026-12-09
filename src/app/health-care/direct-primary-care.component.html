@@ -9,14 +9,25 @@
           software; I am not a policy professional. Every figure links to its source.
         </p>
         <p class="lead-lg mb-0">
-          I have been telling friends for a while that direct primary care is a big part of
-          the fix. You pay a primary care practice a flat monthly fee, like a membership.
-          You get a doctor who has time for you, with no bill per visit and no insurer in
-          the room. Today it works mostly for people who can afford to pay for it on top of
-          insurance, and the proof that it saves money is thin. I would keep the payment
-          direct, from you to your doctor. Then I would change the rules of a public health
-          plan, one anyone could join, so that everyone can have a doctor like this.
+          A doctor who knows you and has time for you should not be something you buy on
+          top of insurance.
         </p>
+        <ul class="hc-points hc-hero-points">
+          <li>
+            <strong>What it is.</strong> You pay a primary care practice a flat monthly fee,
+            like a membership. You get a doctor who has time for you, with no bill per visit
+            and no insurer in the room.
+          </li>
+          <li>
+            <strong>The problem.</strong> Today it works mostly for people who can afford to
+            pay for it on top of insurance, and the proof that it saves money is thin.
+          </li>
+          <li>
+            <strong>What I would do.</strong> Keep the payment direct, from you to your
+            doctor. Then change the rules of a public health plan, one anyone could join, so
+            that everyone can have a doctor like this.
+          </li>
+        </ul>
         <p class="text-muted-2 font-monospace small mt-3 mb-0">
           Updated {{ updated }} &middot; <a routerLink="/health-care">All health care ideas</a>
         </p>
@@ -119,21 +130,81 @@
   <section class="section pt-0" id="changes">
     <div class="container">
       <div class="hc-wide">
-        <h2 class="h-section">Six changes</h2>
+        <h2 class="h-section">Seven changes</h2>
+        <p class="hc-credit hc-rule">
+          <strong>One rule: the money goes from you to your doctor.</strong> The public plan
+          never pays the practice, with one exception for health centers that I explain
+          below. If it did, it would bring back the billing and the rules that make visits
+          short.
+        </p>
         <p class="hc-intro">
-          One rule: the money goes from you to your doctor. The public plan never pays the
-          practice, with one exception for health centers that I explain below. If it did, it would bring back the billing and the rules that make
-          visits short. The six changes are what the plan does around that rule. By "the
-          public plan" I mean a plan like
+          The seven changes are what the plan does around that rule. By "the public plan" I
+          mean a plan like
           <a routerLink="/health-care/medicare-step-up">Medicare Step-Up</a> or a
           <a routerLink="/health-care/public-option">public option</a>: public coverage
           anyone could choose, paying for the hospital, the specialist and the drugs.
         </p>
-        <ol class="hc-reforms hc-reforms--even" role="list">
+        <ol class="hc-reforms" role="list">
           @for (p of parts; track p.title; let i = $index) {
             <li class="brand-card glow edge-top hc-reform {{ p.glow }}">
               <h3><span class="hc-num" aria-hidden="true">{{ i + 1 }}</span>{{ p.title }}</h3>
-              <p>{{ p.what }}</p>
+              <p class="hc-reform-lead">{{ p.lead }}</p>
+              <ul class="hc-points">
+                @for (pt of p.points; track pt.label) {
+                  <li><strong>{{ pt.label }}.</strong> {{ pt.text }}</li>
+                }
+              </ul>
+              @if (p.prices; as prices) {
+                <figure class="hc-bars">
+                  <figcaption>One MRI, three prices</figcaption>
+                  <ul role="list">
+                    @for (b of prices.bars; track b.label) {
+                      <li class="hc-bar hc-bar--{{ b.tone }}">
+                        <span class="hc-bar-label">{{ b.label }}</span>
+                        <span class="hc-bar-track" aria-hidden="true">
+                          <span class="hc-bar-fill" [style.width.%]="b.percent"></span>
+                        </span>
+                        <strong>{{ b.value }}</strong>
+                      </li>
+                    }
+                  </ul>
+                </figure>
+                <table class="hc-compare hc-prices">
+                  <caption>
+                    Three scans, three prices
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Scan</th>
+                      <th scope="col">Through a membership practice</th>
+                      <th scope="col">Private insurance, to a hospital</th>
+                      <th scope="col">Medicare, to a hospital</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of prices.rows; track row.item) {
+                      <tr>
+                        <th scope="row">
+                          {{ row.item }}<span>{{ row.detail }}</span>
+                        </th>
+                        <td data-label="Membership practice">{{ row.practice }}</td>
+                        <td data-label="Private insurance">{{ row.insurer }}</td>
+                        <td data-label="Medicare">{{ row.medicare }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+                <ul class="hc-points hc-prices-note">
+                  @for (n of prices.notes; track n.label) {
+                    <li><strong>{{ n.label }}.</strong> {{ n.text }}</li>
+                  }
+                </ul>
+                <p class="hc-prices-note">
+                  @for (s of prices.sources; track s.label; let last = $last) {
+                    <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {<span>, </span>}
+                  }
+                </p>
+              }
               @if (p.credit) {
                 <p class="hc-credit"><strong>Credit.</strong> {{ p.credit }}</p>
               }
@@ -154,91 +225,25 @@
     <div class="container">
       <div class="hc-wide">
         <h2 class="h-section">The case against, and what I have not worked out</h2>
-        <div class="brand-card glow glow-amber glow-br edge-top hc-panel">
-          <ul>
-            <li>
-              <strong>The evidence is thin.</strong> The best study covers one employer for
-              two years. Members used the emergency room 41% less. Hospital admissions were
-              20% lower, but that could have been chance. And in the study's middle estimate the
-              employer's plan cost rose 1.3%, counting the fees and the deductible it waived
-              for members. Its estimates ran from 7.8% higher to 5.2% lower. I have found no controlled study since. I
-              believe in this model more than the evidence yet supports, and a public plan
-              that makes room for it should measure the results and publish them.
-              <a class="hc-source" [href]="milliman.href">{{ milliman.label }}</a>
+        <ul class="hc-reforms" role="list">
+          @for (d of doubts; track d.title) {
+            <li class="brand-card glow glow-amber edge-top hc-reform">
+              <h3>{{ d.title }}</h3>
+              <ul class="hc-points">
+                @for (pt of d.points; track pt) {
+                  <li>{{ pt }}</li>
+                }
+              </ul>
+              @if (d.sources.length) {
+                <p class="hc-why">
+                  @for (s of d.sources; track s.label; let last = $last) {
+                    <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {<span>, </span>}
+                  }
+                </p>
+              }
             </li>
-            <li>
-              <strong>It costs more up front, and the premium cut does not cover it.</strong>
-              $99 a month is about $1,200 a year for one person. Counting only primary care
-              doctors' services, the country spends roughly $300 to $700 per person a year,
-              depending on the measure. So the cut would cover about a quarter to 60% of the
-              fee. The bet is
-              that more primary care means fewer emergency visits and hospital stays. The
-              one good study did not show that paying for itself.
-              <a class="hc-source" [href]="hint.href">{{ hint.label }}</a>,
-              <a class="hc-source" [href]="meps.href">{{ meps.label }}</a>,
-              <a class="hc-source" [href]="nhe.href">{{ nhe.label }}</a>
-            </li>
-            <li>
-              <strong>The premium cut can be gamed.</strong> Healthy people could take the
-              membership and the cut, leaving the plan with sicker members and higher costs.
-              The usual fix is to set the cut by age group, from the plan's average primary
-              care cost for that group, not person by person. That still favors the healthy
-              a little. Letting people start and stop in any month makes gaming easier too. I
-              would still not lock anyone in.
-            </li>
-            <li>
-              <strong>An allowance means public rules.</strong> A practice could turn
-              patients away or charge more than the allowance. So a practice that takes it
-              would have to take anyone who comes and accept it as full payment. That is the
-              public setting terms. I accept that for the allowance, not for the visit. It
-              is still public money, and someone has to decide who qualifies.
-            </li>
-            <li>
-              <strong>There are not enough doctors.</strong> If every practice switched
-              tomorrow, most people would have no doctor. Change 6 is a direction, not a
-              plan. I have not said how many training places, who pays for them, or how long
-              it takes.
-            </li>
-            <li>
-              <strong>Two kinds of patient in one waiting room.</strong> Change 4 lets a
-              practice have members and patients it bills the plan for. Members could get
-              the long visits and everyone else what is left. A practice could also push
-              people to join: pay the fee, or wait three weeks. So a practice could not drop
-              a patient, or make them wait longer, for saying no to a membership. That is a
-              public rule, but only on the side of the practice the plan pays for. The
-              cleaner choice is all members and no plan billing, which is today's opt-out. I
-              did not pick it because it leaves the most people without a doctor.
-            </li>
-            <li>
-              <strong>Health centers could lose money on the allowance.</strong> Community
-              health centers cared for 32.7 million people in 2025, most with low incomes,
-              and kept about 1 cent of each dollar they took in. Medicaid is their largest
-              source of money and pays them per visit, at a rate set under federal law. They
-              also do more for each patient than a membership practice does, so an allowance
-              set at a typical fee may fall short. Federal law already says a center can be
-              paid another way only if it agrees, and it must get at least what per-visit
-              payment would have given it. I
-              would keep that floor. It means the public tops up a practice, which bends my
-              one rule. I accept that for health centers, because they must take everyone,
-              whatever they can pay. Oregon has paid some of its health centers a monthly
-              amount per patient since 2013. A study from Oregon Health &amp; Science University
-              found those centers provided 42% fewer traditional services than comparison
-              centers, all of it from less imaging. A companion study found more phone and
-              electronic visits. I have found none showing what it did to patients' health
-              or to total cost.
-              <a class="hc-source" href="https://www.kff.org/medicaid/issue-brief/community-health-center-patients-financing-and-services">KFF, 2026</a>,
-              <a class="hc-source" href="https://www.gao.gov/assets/d24106815.pdf">Government Accountability Office, 2024</a>,
-              <a class="hc-source" href="https://www.oregon.gov/oha/HSD/OHP/Tools/APM%20FAQs.pdf">Oregon Health Authority, on its payment model</a>,
-              <a class="hc-source" href="https://www.eurekalert.org/news-releases/474159">Oregon Health &amp; Science University, on its study</a>,
-              <a class="hc-source" href="https://www.nachc.org/wp-content/uploads/2023/03/Oregon-FQHC-APM-December-2017.pdf">National Association of Community Health Centers, 2017</a>
-            </li>
-            <li>
-              <strong>It needs a public plan to exist.</strong> Changes 1, 3 and 4 are rules for a
-              plan that is not law. Until one is, the same rules could be asked of private
-              insurers, and I expect they would resist.
-            </li>
-          </ul>
-        </div>
+          }
+        </ul>
         <p class="hc-next">
           The rule against insurers owning doctors is change 8 in my
           <a routerLink="/health-care/insurance-reforms">ten changes to medical insurance</a>.
