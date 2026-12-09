@@ -34,7 +34,30 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
 
       <section class="section">
         <div class="container">
-          <div class="hc-ideas hc-wide">
+          <nav class="hc-index" aria-label="The six ideas">
+            <h2>Six ideas, in short</h2>
+            <ol>
+              <li>
+                <a routerLink="/oregon-universal-health-plan"><span aria-hidden="true">1</span><span>Oregon’s Universal Health Plan, explained <small>One public plan for the whole state, paid for with taxes</small></span></a>
+              </li>
+              <li>
+                <a routerLink="/health-care/insurance-reforms"><span aria-hidden="true">2</span><span>Ten changes to medical insurance <small>Rules that help whoever ends up paying</small></span></a>
+              </li>
+              <li>
+                <a routerLink="/health-care/public-option"><span aria-hidden="true">3</span><span>What a public option would actually take <small>A government-backed plan sold next to private ones</small></span></a>
+              </li>
+              <li>
+                <a routerLink="/health-care/medicare-step-up"><span aria-hidden="true">4</span><span>Medicare Step-Up <small>A fuller Medicare anyone could choose</small></span></a>
+              </li>
+              <li>
+                <a routerLink="/health-care/health-records"><span aria-hidden="true">5</span><span>Getting health records out <small>Three changes so records move on request</small></span></a>
+              </li>
+              <li>
+                <a routerLink="/health-care/direct-primary-care"><span aria-hidden="true">6</span><span>Direct primary care for everyone <small>A doctor with time for you, without paying twice</small></span></a>
+              </li>
+            </ol>
+          </nav>
+          <div class="hc-ideas">
             <a class="brand-card glow glow-left hc-idea" routerLink="/oregon-universal-health-plan">
               <div>
                 <span class="card-eyebrow">1 &middot; Explainer &middot; Takes no position</span>
@@ -91,7 +114,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
             <a class="brand-card glow glow-violet glow-bl hc-idea" routerLink="/health-care/medicare-step-up">
               <div>
                 <span class="card-eyebrow">4 &middot; Opinion &middot; Working draft</span>
-                <h2>Medicare Step-Up: a fuller Medicare anyone could choose</h2>
+                <h2>Medicare Step&#8209;Up: a fuller Medicare anyone could choose</h2>
                 <p>
                   A step-up Medicare with a yearly limit on costs that people not on Medicare
                   could buy. Anyone on Medicare can join it in any year, and then Medicare
@@ -130,7 +153,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <h2>Direct primary care for everyone, not just people who can pay twice</h2>
                 <p>
                   Direct primary care is a flat monthly fee paid to a doctor who has time for
-                  you. Six changes so a public plan makes room for it and everyone can have
+                  you. Seven changes so a public plan makes room for it and everyone can have
                   one.
                 </p>
                 <span class="hc-idea-go">Read the proposal <span aria-hidden="true">&rarr;</span></span>
@@ -142,7 +165,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
               </div>
             </a>
           </div>
-          <p class="hc-next hc-wide">
+          <p class="hc-next">
             Also here: <a routerLink="/oregon-universal-health-plan/opinion">two things I would
             change in Oregon's plan</a>.
           </p>

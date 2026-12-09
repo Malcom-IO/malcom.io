@@ -7,11 +7,44 @@ interface Source {
   href: string;
 }
 
+interface Point {
+  label: string;
+  text: string;
+}
+
+/** One objection or open question, as short points. */
+interface Doubt {
+  title: string;
+  points: string[];
+  sources: Source[];
+}
+
+/** One bar in a small chart: the label, the printed value and its share of the longest bar. */
+interface Bar {
+  label: string;
+  value: string;
+  percent: number;
+  tone: 'good' | 'warn' | 'plain';
+}
+
+interface PriceRow {
+  item: string;
+  /** What the hospital price is for, when it is narrower than the item. */
+  detail: string;
+  practice: string;
+  insurer: string;
+  medicare: string;
+}
+
 interface Part {
   title: string;
-  what: string;
+  /** One sentence, then the details as short labeled points. */
+  lead: string;
+  points: Point[];
   /** Whose idea, law or finding this builds on, when there is one. */
   credit?: string;
+  /** A few prices side by side, with the caveats that go with them. */
+  prices?: { bars: Bar[]; rows: PriceRow[]; notes: Point[]; sources: Source[] };
   /** The figure that shows what rides on it, then the sentence it sits in. */
   figure: string;
   why: string;
@@ -53,7 +86,7 @@ const MEDICARE_FEES: Source = {
 
 /**
  * Marcus's case that direct primary care should be a big part of the fix, and
- * how a public plan should make room for it, in six changes. The money always goes from the
+ * how a public plan should make room for it, in seven changes. The money always goes from the
  * patient to the practice; the plan never pays the practice. An opinion page and
  * a working draft: each card credits what it builds on, each figure carries its
  * source, and the case against is on the page.
@@ -83,16 +116,25 @@ export class DirectPrimaryCareComponent {
   readonly parts: Part[] = [
     {
       title: 'A lower premium if you have a membership',
-      what:
-        'If you pay a primary care practice directly, the public plan stops covering routine ' +
-        'primary care for you, and your premium drops by what that care would have cost ' +
-        'the plan. Nobody is locked in. You can start or stop in any month. If you stop, ' +
-        'your practice closes or you move, the plan covers your primary care again right ' +
-        'away and your premium goes back up. To count for the lower premium, a membership ' +
-        'has to let you leave with a month\u2019s notice, whether you pay by the month or ' +
-        'by the year. Be clear about the size: the cut is smaller ' +
-        'than the fee. It closes part of the gap, not all of it. But you stop paying for ' +
-        'the same care twice.',
+      lead: 'If you pay a primary care practice directly, you should not also pay the public plan for the same care.',
+      points: [
+        {
+          label: 'What changes',
+          text: 'The plan stops covering routine primary care for you, and your premium drops by what that care would have cost the plan.',
+        },
+        {
+          label: 'Nobody is locked in',
+          text: 'You can start or stop in any month. If you stop, your practice closes or you move, the plan covers your primary care again right away and your premium goes back up.',
+        },
+        {
+          label: 'What counts',
+          text: 'To get the lower premium, a membership has to let you leave with a month’s notice, whether you pay by the month or by the year.',
+        },
+        {
+          label: 'The size',
+          text: 'The cut is smaller than the fee. It closes part of the gap, not all of it. But you stop paying for the same care twice.',
+        },
+      ],
       credit:
         'Since January 2026, federal law lets you pair a membership of up to $150 a month ' +
         'with a health savings account, a tax-free account for medical costs. That ended a ' +
@@ -105,14 +147,25 @@ export class DirectPrimaryCareComponent {
     },
     {
       title: 'An allowance for people with low incomes, in an account they control',
-      what:
-        'Someone who cannot afford a membership gets a primary care allowance from the ' +
-        'public. It sits in an account in their name and can only pay a membership fee. ' +
-        'They pick the practice and can move to another one any month. The practice still ' +
-        'has one relationship, with its patient, and sends no claim to anyone. A community ' +
-        'health center can offer a membership and take the allowance too. For that patient ' +
-        'it stops billing per visit. Its federal grant, which helps pay for people with no ' +
-        'coverage, stays separate.',
+      lead: 'Someone who cannot afford a membership gets a primary care allowance from the public.',
+      points: [
+        {
+          label: 'In their name',
+          text: 'It sits in an account in their name and can only pay a membership fee.',
+        },
+        {
+          label: 'Their choice',
+          text: 'They pick the practice and can move to another one any month.',
+        },
+        {
+          label: 'No claims',
+          text: 'The practice still has one relationship, with its patient, and sends no claim to anyone.',
+        },
+        {
+          label: 'Health centers',
+          text: 'A community health center can offer a membership and take the allowance too. For that patient it stops billing per visit. Its federal grant, which helps pay for people with no coverage, stays separate.',
+        },
+      ],
       credit:
         'A bill from Senator Marsha Blackburn would say plainly that Medicaid, the public ' +
         'program for people with low incomes, may use direct primary care. Today the law ' +
@@ -130,13 +183,21 @@ export class DirectPrimaryCareComponent {
     },
     {
       title: 'The plan treats your doctor’s orders like any other doctor’s',
-      what:
-        'A test, a scan, a prescription or a referral from a membership doctor is covered ' +
-        'by the public plan. No second doctor has to sign off. Standard Medicare already ' +
-        'works this way: a doctor who has formally opted out of Medicare can still order ' +
-        'and certify tests and services for Medicare patients. Plans with a network often do not. The public plan ' +
-        'should copy Medicare’s rule. Its drug list and approval rules still apply, the ' +
-        'same as for any other doctor.',
+      lead: 'A test, a scan, a prescription or a referral from a membership doctor is covered by the public plan.',
+      points: [
+        {
+          label: 'No second sign-off',
+          text: 'No second doctor has to approve the order.',
+        },
+        {
+          label: 'Medicare already does this',
+          text: 'A doctor who has formally opted out of Medicare can still order and certify tests and services for Medicare patients. Plans with a network often do not. The public plan should copy Medicare’s rule.',
+        },
+        {
+          label: 'Same limits',
+          text: 'The plan’s drug list and approval rules still apply, the same as for any other doctor.',
+        },
+      ],
       figure: '32',
       why: 'states had passed a direct primary care law by 2024, by the count of a site that tracks them. As I read those laws, they say a membership is not insurance, which is what lets these practices exist. They do not make an insurer accept a membership doctor’s referral.',
       sources: [
@@ -147,16 +208,25 @@ export class DirectPrimaryCareComponent {
     },
     {
       title: 'The patient chooses, not the doctor',
-      what:
-        'Today a doctor who bills Medicare cannot charge a membership fee for care Medicare ' +
-        'covers. To charge one, the doctor has to opt out of Medicare for every Medicare ' +
-        'patient, two years at a time. Make it the patient\u2019s choice instead. You tell ' +
-        'the plan that you get your primary care by membership, and you can change that in ' +
-        'any month. The plan then ' +
-        'pays your practice nothing for that care and rejects any claim for it. The same ' +
-        'practice can still bill the plan for patients who have not chosen a membership. ' +
-        'So a practice can change over gradually, and nobody loses their doctor because ' +
-        'they cannot pay the fee.',
+      lead: 'Whether your primary care is paid by membership should be your choice, one patient at a time.',
+      points: [
+        {
+          label: 'Today',
+          text: 'A doctor who bills Medicare cannot charge a membership fee for care Medicare covers. To charge one, the doctor has to opt out of Medicare for every Medicare patient, two years at a time.',
+        },
+        {
+          label: 'Instead',
+          text: 'You tell the plan that you get your primary care by membership, and you can change that in any month.',
+        },
+        {
+          label: 'What the plan does',
+          text: 'It pays your practice nothing for that care and rejects any claim for it.',
+        },
+        {
+          label: 'Everyone else',
+          text: 'The same practice can still bill the plan for patients who have not chosen a membership. So a practice can change over gradually, and nobody loses their doctor because they cannot pay the fee.',
+        },
+      ],
       credit:
         'Letting a patient and a doctor make this agreement one patient at a time, without ' +
         'the doctor opting out, was proposed by Senators Rand Paul and Lisa Murkowski in ' +
@@ -184,10 +254,17 @@ export class DirectPrimaryCareComponent {
     },
     {
       title: 'Practices stay independent',
-      what:
-        'A membership practice works because the doctor answers to the patient. That ends ' +
-        'when an insurer or an investor buys the practice. The rule that an insurer cannot ' +
-        'own the doctors it pays should cover membership practices too.',
+      lead: 'A membership practice works because the doctor answers to the patient.',
+      points: [
+        {
+          label: 'The risk',
+          text: 'That ends when an insurer or an investor buys the practice.',
+        },
+        {
+          label: 'The rule',
+          text: 'An insurer cannot own the doctors it pays. That rule should cover membership practices too.',
+        },
+      ],
       credit:
         'The ownership rule comes from bills by Senators Elizabeth Warren and Josh Hawley. ' +
         'It is change 8 in my list of changes to medical insurance.',
@@ -203,13 +280,21 @@ export class DirectPrimaryCareComponent {
     },
     {
       title: 'More people to do the work',
-      what:
-        'This is the hard limit. A membership doctor sees far fewer patients, which is why ' +
-        'visits are long. Every doctor who moves from 2,000 patients to 500 leaves 1,500 ' +
-        'people looking for a new one. So: more training places for primary care, and ' +
-        'practices built as teams. A doctor and two nurse practitioners might care for ' +
-        '1,500 to 2,000 people. That is about 600 each, not 500 per doctor, and it still ' +
-        'takes many more clinicians than the country has.',
+      lead: 'This is the hard limit.',
+      points: [
+        {
+          label: 'The math',
+          text: 'A membership doctor sees far fewer patients, which is why visits are long. Every doctor who moves from 2,000 patients to 500 leaves 1,500 people looking for a new one.',
+        },
+        {
+          label: 'What to do',
+          text: 'More training places for primary care, and practices built as teams.',
+        },
+        {
+          label: 'A team',
+          text: 'A doctor and two nurse practitioners might care for 1,500 to 2,000 people. That is about 600 each, not 500 per doctor, and it still takes many more clinicians than the country has.',
+        },
+      ],
       figure: '500',
       why: 'patients per doctor, about, is what family physicians reported in a 2026 survey about this model. About half of them were in membership practices. Conventional doctors often carry 2,000 or more. One federal projection puts the country about 109,000 primary care doctors short by 2039.',
       sources: [
@@ -221,6 +306,236 @@ export class DirectPrimaryCareComponent {
         },
       ],
       glow: 'glow-amber glow-bl',
+    },
+    {
+      title: 'Let practices pass on wholesale prices, and make them count',
+      lead: 'Some membership practices already get their patients low prices. Let every practice do it.',
+      points: [
+        {
+          label: 'What they do now',
+          text: 'They buy common generic medicines wholesale and hand them out at close to cost. They get routine lab tests at the rate a lab charges a doctor’s office, and make cash deals for X-rays and scans.',
+        },
+        {
+          label: 'Medicines',
+          text: 'Allow practices to dispense generic medicines in every state, at cost plus a small posted fee, so nobody profits from what they prescribe.',
+        },
+        {
+          label: 'Posted prices',
+          text: 'You pay whichever is lower: the practice’s price, or what you would owe under the plan.',
+        },
+        {
+          label: 'It counts',
+          text: 'Either way it counts toward your yearly limit. The practice reports the purchase, and the plan still pays the practice nothing.',
+        },
+        {
+          label: 'The plan learns',
+          text: 'The plan should not pay more for a test than a small practice can get it for.',
+        },
+      ],
+      credit:
+        'Membership practices worked this out themselves. Mark Cuban\u2019s Cost Plus Drugs ' +
+        'does the same for pharmacy: the cost of the drug, a 15% markup, a pharmacy fee and ' +
+        'shipping, all posted.',
+      prices: {
+        // Bar lengths are each price as a share of the highest, $1,276.
+        bars: [
+          { label: 'Medicare, to a hospital', value: '$267', percent: 21, tone: 'plain' },
+          { label: 'Through a membership practice', value: 'About $400', percent: 31, tone: 'good' },
+          { label: 'Private insurance, to a hospital', value: '$1,276', percent: 100, tone: 'warn' },
+        ],
+        rows: [
+          {
+            item: 'MRI',
+            detail: 'Hospital price is for a leg joint',
+            practice: 'About $400',
+            insurer: '$1,276',
+            medicare: '$267',
+          },
+          {
+            item: 'CT scan',
+            detail: 'Hospital price is for the head',
+            practice: 'About $200',
+            insurer: '$813',
+            medicare: '$137',
+          },
+          {
+            item: 'Mammogram',
+            detail: 'Both breasts',
+            practice: '$80',
+            insurer: '$289',
+            medicare: '$129',
+          },
+        ],
+        notes: [
+          {
+            label: 'Not like for like',
+            text: 'The practice prices are what two doctors in the model reported, in sources from 2019 and 2020. The others are the typical price hospitals had negotiated with private insurers in 2021, and Medicare’s rate for the same scan.',
+          },
+          {
+            label: 'Medicare',
+            text: 'It already pays less than the practices do for the MRI and the CT scan, though not for the mammogram. The gap to close is with private insurance.',
+          },
+          {
+            label: 'X-ray',
+            text: 'One of those doctors put a plain X-ray at about $45. I found no sourced insurance price to set beside it.',
+          },
+          {
+            label: 'Medicines',
+            text: 'In a 2026 study of people with job insurance, when a generic cost the patient more than $15, Cost Plus Drugs was cheaper nearly 80% of the time. Where the patient paid more than $100, the typical bill was about $140 through the plan and about $25 at Cost Plus.',
+          },
+        ],
+        sources: [
+          {
+            label: 'Johns Hopkins, on its 2021 hospital price study',
+            href: 'https://carey.jhu.edu/articles/hospital-prices-radiology-services-higher-medicare-rates-study',
+          },
+          {
+            label: 'University of Pennsylvania, on the 2026 medicines study',
+            href: 'https://ldi.upenn.edu/our-work/research-updates/cost-plus-drugs-beats-health-insurance-for-high-cost-generics/',
+          },
+        ],
+      },
+      figure: '$400',
+      why: 'is about what an MRI costs through a membership practice, and about $45 for an X-ray, one practice founder told a Senate committee in 2019. In a 2020 survey, 57% of doctors in the model dispensed medicines. Figures like these come from the practices themselves. I have found no independent study of what patients save.',
+      sources: [
+        {
+          label: 'Dr. Josh Umbehr, Senate testimony, 2019',
+          href: 'https://www.help.senate.gov/imo/media/doc/Umbehr.pdf',
+        },
+        MILLIMAN,
+        {
+          label: 'DPC Frontier, on dispensing by state',
+          href: 'https://dpcfrontier.com/dispensing-medications',
+        },
+        { label: 'Cost Plus Drugs, on its prices', href: 'https://costplusdrugs.com/faq/' },
+      ],
+      glow: 'glow-teal glow-tl',
+    },
+  ];
+
+  readonly doubts: Doubt[] = [
+    {
+      title: 'The evidence is thin',
+      points: [
+        'The best study covers one employer for two years.',
+        'Members used the emergency room 41% less. Hospital admissions were 20% lower, but that could have been chance.',
+        'In the study’s middle estimate the employer’s plan cost rose 1.3%, counting the fees and the deductible it waived for members. Its estimates ran from 7.8% higher to 5.2% lower.',
+        'I have found no controlled study since.',
+        'I believe in this model more than the evidence yet supports. A public plan that makes room for it should measure the results and publish them.',
+      ],
+      sources: [
+        MILLIMAN,
+      ],
+    },
+    {
+      title: 'It costs more up front, and the premium cut does not cover it',
+      points: [
+        '$99 a month is about $1,200 a year for one person.',
+        'Counting only primary care doctors’ services, the country spends roughly $300 to $700 per person a year, depending on the measure. So the cut would cover about a quarter to 60% of the fee.',
+        'The bet is that more primary care means fewer emergency visits and hospital stays. The one good study did not show that paying for itself.',
+      ],
+      sources: [
+        HINT,
+        MEPS,
+        NHE,
+      ],
+    },
+    {
+      title: 'The premium cut can be gamed',
+      points: [
+        'Healthy people could take the membership and the cut, leaving the plan with sicker members and higher costs.',
+        'The usual fix is to set the cut by age group, from the plan’s average primary care cost for that group, not person by person. That still favors the healthy a little.',
+        'Letting people start and stop in any month makes gaming easier too. I would still not lock anyone in.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'An allowance means public rules',
+      points: [
+        'A practice could turn patients away or charge more than the allowance.',
+        'So a practice that takes it would have to take anyone who comes and accept it as full payment.',
+        'That is the public setting terms. I accept that for the allowance, not for the visit.',
+        'It is still public money, and someone has to decide who qualifies.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'There are not enough doctors',
+      points: [
+        'If every practice switched tomorrow, most people would have no doctor.',
+        'Change 6 is a direction, not a plan. I have not said how many training places, who pays for them, or how long it takes.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'The low prices are for the cheap things',
+      points: [
+        'Wholesale deals cover generic medicines, routine lab tests and basic scans.',
+        'They do little for brand-name drugs, which were 80% of drug spending in a 2022 federal report.',
+        'A handful of states bar or tightly limit doctors from dispensing medicines, and others add permits or conditions. The usual worry, as I understand it, is that a doctor who sells what they prescribe has a reason to prescribe more.',
+        'Under a public plan with low costs at the counter, these deals matter less. They help most where deductibles are high, as they are today.',
+      ],
+      sources: [
+        {
+          label: 'Federal health department, 2022',
+          href: 'https://aspe.hhs.gov/sites/default/files/documents/88c547c976e915fc31fe2c6903ac0bc9/sdp-trends-prescription-drug-spending.pdf',
+        },
+        {
+          label: 'DPC Frontier, on dispensing by state',
+          href: 'https://dpcfrontier.com/dispensing-medications',
+        },
+      ],
+    },
+    {
+      title: 'Two kinds of patient in one waiting room',
+      points: [
+        'Change 4 lets a practice have members and patients it bills the plan for. Members could get the long visits and everyone else what is left.',
+        'A practice could also push people to join: pay the fee, or wait three weeks.',
+        'So a practice could not drop a patient, or make them wait longer, for saying no to a membership. That is a public rule, but only on the side of the practice the plan pays for.',
+        'The cleaner choice is all members and no plan billing, which is today’s opt-out. I did not pick it because it leaves the most people without a doctor.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'It needs a public plan to exist',
+      points: [
+        'Changes 1, 3, 4 and 7 are rules for a plan that is not law.',
+        'Until one is, the same rules could be asked of private insurers, and I expect they would resist.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'Health centers could lose money on the allowance',
+      points: [
+        'Community health centers cared for 32.7 million people in 2025, most with low incomes, and kept about 1 cent of each dollar they took in.',
+        'Medicaid is their largest source of money and pays them per visit, at a rate set under federal law. They also do more for each patient than a membership practice does, so an allowance set at a typical fee may fall short.',
+        'Federal law already says a center can be paid another way only if it agrees, and it must get at least what per-visit payment would have given it. I would keep that floor.',
+        'It means the public tops up a practice, which bends my one rule. I accept that for health centers, because they must take everyone, whatever they can pay.',
+        'Oregon has paid some of its health centers a monthly amount per patient since 2013. A study from Oregon Health & Science University found those centers provided 42% fewer traditional services than comparison centers, all of it from less imaging. A companion study found more phone and electronic visits.',
+        'I have found none showing what it did to patients’ health or to total cost.',
+      ],
+      sources: [
+        {
+          label: 'KFF, 2026',
+          href: 'https://www.kff.org/medicaid/issue-brief/community-health-center-patients-financing-and-services',
+        },
+        {
+          label: 'Government Accountability Office, 2024',
+          href: 'https://www.gao.gov/assets/d24106815.pdf',
+        },
+        {
+          label: 'Oregon Health Authority, on its payment model',
+          href: 'https://www.oregon.gov/oha/HSD/OHP/Tools/APM%20FAQs.pdf',
+        },
+        {
+          label: 'Oregon Health & Science University, on its study',
+          href: 'https://www.eurekalert.org/news-releases/474159',
+        },
+        {
+          label: 'National Association of Community Health Centers, 2017',
+          href: 'https://www.nachc.org/wp-content/uploads/2023/03/Oregon-FQHC-APM-December-2017.pdf',
+        },
+      ],
     },
   ];
 }

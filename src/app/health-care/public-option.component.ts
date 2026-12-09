@@ -7,14 +7,31 @@ interface Source {
   href: string;
 }
 
+interface Point {
+  label: string;
+  text: string;
+}
+
+/** A small bar chart: each bar is its value as a share of the longest. */
+interface Bars {
+  caption: string;
+  rows: { label: string; value: string; percent: number; tone: 'good' | 'warn' | 'plain' }[];
+}
+
 interface Decision {
   title: string;
-  what: string;
+  bars?: Bars;
+  /** One or two short sentences, then the details as lists. */
+  lead: string;
   /** When the choice is between named models, each gets its own line. */
   options?: { name: string; text: string }[];
+  /** The rest of the decision, as short labeled points. */
+  points?: Point[];
   /** The figure that shows what rides on the choice, then the sentence it sits in. */
   figure: string;
   why: string;
+  /** What else the figure's source says, as short labeled points under it. */
+  notes?: Point[];
   sources: Source[];
   /** Glow classes, varied card to card. */
   glow: string;
@@ -52,7 +69,7 @@ export class PublicOptionComponent {
   readonly decisions: Decision[] = [
     {
       title: 'Who runs it',
-      what: 'There are three models.',
+      lead: 'There are three models.',
       options: [
         {
           name: 'A federal plan.',
@@ -83,7 +100,7 @@ export class PublicOptionComponent {
     },
     {
       title: 'What it pays doctors and hospitals',
-      what: 'There are three choices, and this one drives almost everything else.',
+      lead: 'There are three choices, and this one drives almost everything else.',
       options: [
         { name: "Medicare's rates.", text: 'What Medicare pays today.' },
         {
@@ -96,7 +113,14 @@ export class PublicOptionComponent {
         },
       ],
       figure: 'About double',
-      why: "Medicare's rates: what commercial plans paid hospitals in 2020. They paid doctors about 25% more than Medicare. In 2009 CBO estimated that a plan paying hospitals Medicare rates, and doctors 5% more, would be about 10% cheaper than a typical private plan.",
+      why: "Medicare's rates: what commercial plans paid hospitals in 2020.",
+      notes: [
+        { label: 'Doctors', text: 'They paid doctors about 25% more than Medicare.' },
+        {
+          label: 'In 2009',
+          text: 'CBO estimated that a plan paying hospitals Medicare rates, and doctors 5% more, would be about 10% cheaper than a typical private plan.',
+        },
+      ],
       sources: [
         CBO_2021,
         {
@@ -108,7 +132,7 @@ export class PublicOptionComponent {
     },
     {
       title: 'Whether doctors and hospitals have to take it',
-      what:
+      lead:
         'Low rates with voluntary participation can leave a plan with no network. There are ' +
         'three ways to fill it.',
       options: [
@@ -120,7 +144,13 @@ export class PublicOptionComponent {
         { name: 'Pay enough.', text: 'Set rates high enough that they sign up on their own.' },
       ],
       figure: 'Under 2,000',
-      why: "people joined Washington's public option in its first year, when it was sold in 19 of 39 counties. A 2021 law then said that where a county had no public option plan, hospitals paid by the state's employee plans or Medicaid had to contract with one.",
+      why: "people joined Washington's public option in its first year, when it was sold in 19 of 39 counties.",
+      notes: [
+        {
+          label: 'What followed',
+          text: "A 2021 law then said that where a county had no public option plan, hospitals paid by the state's employee plans or Medicaid had to contract with one.",
+        },
+      ],
       sources: [
         {
           label: 'Georgetown CHIR, 2021',
@@ -131,7 +161,7 @@ export class PublicOptionComponent {
     },
     {
       title: 'Who can buy it',
-      what: 'The wider the door, the bigger the effect, in both directions.',
+      lead: 'The wider the door, the bigger the effect, in both directions.',
       options: [
         {
           name: 'Marketplace buyers.',
@@ -141,13 +171,23 @@ export class PublicOptionComponent {
         { name: 'Employers too.', text: 'Any employer could offer it to its workers.' },
       ],
       figure: '$155 billion',
-      why: "in added federal deficits over 2026 to 2031, CBO estimated, to lower Medicare's age to 60. Medicare would gain 7.3 million people, but only 0.4 million fewer would be uninsured: most would switch from other coverage. That is not a buy-in. The new members would get Medicare's usual subsidies instead of paying the full cost.",
+      why: "in added federal deficits over 2026 to 2031, CBO estimated, to lower Medicare's age to 60.",
+      notes: [
+        {
+          label: 'Who joins',
+          text: 'Medicare would gain 7.3 million people, but only 0.4 million fewer would be uninsured: most would switch from other coverage.',
+        },
+        {
+          label: 'Not a buy-in',
+          text: "The new members would get Medicare's usual subsidies instead of paying the full cost.",
+        },
+      ],
       sources: [{ label: 'CBO, 2022', href: 'https://www.cbo.gov/publication/57918' }],
       glow: 'glow-amber glow-tl',
     },
     {
       title: 'Whether it pays its own way',
-      what:
+      lead:
         "Most designs make premiums cover the plan's costs, after a start-up loan. Two things " +
         'then need rules.',
       options: [
@@ -158,7 +198,14 @@ export class PublicOptionComponent {
         },
       ],
       figure: 'Somewhat higher',
-      why: 'premiums than the average private plan, CBO expected in 2009, for a plan that negotiated its rates: it would do less to limit the care members use, and would draw sicker members. CBO projected about 6 million members.',
+      why: 'premiums than the average private plan, CBO expected in 2009, for a plan that negotiated its rates.',
+      notes: [
+        {
+          label: 'Why',
+          text: 'It would do less to limit the care members use, and would draw sicker members.',
+        },
+        { label: 'Size', text: 'CBO projected about 6 million members.' },
+      ],
       sources: [
         {
           label: 'CBO, October 2009',
@@ -170,10 +217,22 @@ export class PublicOptionComponent {
     },
     {
       title: 'What it costs to run',
-      what:
-        'It would be smaller than Medicare, so CBO expects it to cost more to run than ' +
-        'traditional Medicare, the part the government runs itself. If it negotiated rates, ' +
-        "built networks and advertised like an insurer, its costs could be similar to private plans'.",
+      lead: 'CBO expects it to cost more to run than traditional Medicare, the part the government runs itself.',
+      points: [
+        { label: 'Why', text: 'It would be smaller than Medicare.' },
+        {
+          label: 'Like an insurer',
+          text: "If it negotiated rates, built networks and advertised like an insurer, its costs could be similar to private plans'.",
+        },
+      ],
+      // Bar lengths are shares of 12%.
+      bars: {
+        caption: 'Share of spending that went to administration, 2020',
+        rows: [
+          { label: 'Traditional Medicare', value: '2%', percent: 17, tone: 'good' },
+          { label: 'Private plans, profit included', value: '12%', percent: 100, tone: 'warn' },
+        ],
+      },
       figure: '2% vs 12%',
       why: 'of spending went to administration in 2020: 2% in traditional Medicare, 12% in private plans, where the figure includes profit.',
       sources: [CBO_2021],
@@ -181,11 +240,21 @@ export class PublicOptionComponent {
     },
     {
       title: 'Who keeps the savings',
-      what:
-        'Most people who buy on the marketplace get a federal subsidy tied to the price of a ' +
-        'benchmark plan. A cheaper public option lowers that benchmark, so much of the saving ' +
-        'goes to the federal budget, and subsidized people who stay in a private plan can end ' +
-        'up paying more. A state needs a federal waiver to get that money back.',
+      lead: 'Most people who buy on the marketplace get a federal subsidy tied to the price of a benchmark plan.',
+      points: [
+        {
+          label: 'The federal budget',
+          text: 'A cheaper public option lowers that benchmark, so much of the saving goes to the federal budget.',
+        },
+        {
+          label: 'People in private plans',
+          text: 'And subsidized people who stay in a private plan can end up paying more.',
+        },
+        {
+          label: 'Getting it back',
+          text: 'A state needs a federal waiver to get that money back.',
+        },
+      ],
       figure: '$307 million',
       why: 'is what the federal government passed back to Colorado for 2026 under its waiver, for the Colorado Option and a state fund that covers insurers\' largest claims, together.',
       sources: [

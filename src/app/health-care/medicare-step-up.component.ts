@@ -18,9 +18,25 @@ interface Comparison {
   advantage: string;
 }
 
+interface Point {
+  label: string;
+  text: string;
+}
+
+/** One open question, as short points. */
+interface OpenItem {
+  title: string;
+  points: string[];
+  sources: Source[];
+  /** A closing line that ends in a link to another page on this site. */
+  link?: { lead: string; label: string; route: string };
+}
+
 interface Part {
   title: string;
-  what: string;
+  /** One sentence, then the details as short labeled points. */
+  lead: string;
+  points: Point[];
   /** The figure that shows what rides on it, then the sentence it sits in. */
   figure: string;
   why: string;
@@ -116,10 +132,14 @@ export class MedicareStepUpComponent {
   readonly parts: Part[] = [
     {
       title: 'A yearly limit, and the extras Medicare Advantage plans have',
-      what:
-        'Medicare Step-Up sets a limit, in law, on what a member pays in a year. It also covers ' +
-        'dental, vision and hearing care. Standard Medicare has no such limit, and it does ' +
-        'not cover most dental care, routine eye exams or hearing aids.',
+      lead: 'Medicare Step-Up sets a limit, in law, on what a member pays in a year.',
+      points: [
+        { label: 'Also covered', text: 'It also covers dental, vision and hearing care.' },
+        {
+          label: 'Standard Medicare',
+          text: 'It has no such limit, and it does not cover most dental care, routine eye exams or hearing aids.',
+        },
+      ],
       figure: '$9,250',
       why: "is the most a Medicare Advantage plan may leave a member owing for in-network care in 2026. The average plan's limit is $5,421. A Senate bill would set $6,700 for standard Medicare.",
       sources: [
@@ -134,11 +154,18 @@ export class MedicareStepUpComponent {
     },
     {
       title: 'Open to anyone on Medicare, with no health questions',
-      what:
-        'Anyone on Medicare can move to Medicare Step-Up in any year, whatever their health. ' +
-        "Medigap, the private policies people buy to cover standard Medicare's gaps, stays " +
-        'for those who want it. But in most states a Medigap insurer can turn you down for ' +
-        'being sick, outside a few sign-up windows. Medicare Step-Up cannot.',
+      lead: 'Anyone on Medicare can move to Medicare Step-Up in any year, whatever their health.',
+      points: [
+        {
+          label: 'Medigap stays',
+          text: 'Medigap, the private policies people buy to cover standard Medicare’s gaps, stays for those who want it.',
+        },
+        {
+          label: 'Today',
+          text: 'In most states a Medigap insurer can turn you down for being sick, outside a few sign-up windows.',
+        },
+        { label: 'The difference', text: 'Medicare Step-Up cannot.' },
+      ],
       figure: '4 states',
       why: 'make Medigap insurers sell to everyone 65 and over, all year or once a year: Connecticut, Maine, Massachusetts and New York. The average Medigap policy cost $244 a month in 2025.',
       sources: [
@@ -159,11 +186,18 @@ export class MedicareStepUpComponent {
     },
     {
       title: 'People not on Medicare can buy it',
-      what:
-        'Medicare Step-Up is sold on the Affordable Care Act marketplaces, such as ' +
-        'HealthCare.gov, next to private plans, and employers can offer it. Standard Medicare ' +
-        'is not sold this way: it has no yearly limit, and marketplace plans must have one. ' +
-        'People on Medicare keep standard Medicare or choose Medicare Step-Up.',
+      lead: 'Medicare Step-Up is sold on the Affordable Care Act marketplaces, such as HealthCare.gov, next to private plans.',
+      points: [
+        { label: 'Employers', text: 'They can offer it.' },
+        {
+          label: 'Standard Medicare',
+          text: 'It is not sold this way: it has no yearly limit, and marketplace plans must have one.',
+        },
+        {
+          label: 'People on Medicare',
+          text: 'They keep standard Medicare or choose Medicare Step-Up.',
+        },
+      ],
       figure: '$10,000',
       why: 'a year is what one study estimated a Medicare buy-in would cost people aged 50 to 64 in 2022: about $8,000 less than a high-coverage (gold) marketplace plan for a 60-year-old. It also found premiums would rise 3% to 9% for people who stayed in individual-market plans. That estimate counted on Medicare paying less than private plans do; a plan paying hospitals more, as this one could, would cost more.',
       sources: [
@@ -177,12 +211,22 @@ export class MedicareStepUpComponent {
     },
     {
       title: 'What people pay',
-      what:
-        "Members who buy in pay a premium set to cover that group's full cost, kept in a fund " +
-        "separate from Medicare's. The usual marketplace subsidies apply, as they do to any " +
-        'plan sold there. People on Medicare who step up pay a small added premium ' +
-        'built like the one for doctor and outpatient coverage (Part B): members pay about a ' +
-        'quarter of the added cost, with help for low incomes.',
+      lead: 'Members who buy in pay a premium set to cover that group’s full cost.',
+      points: [
+        { label: 'A separate fund', text: 'That premium is kept in a fund separate from Medicare’s.' },
+        {
+          label: 'Subsidies',
+          text: 'The usual marketplace subsidies apply, as they do to any plan sold there.',
+        },
+        {
+          label: 'People on Medicare',
+          text: 'Those who step up pay a small added premium, built like the one for doctor and outpatient coverage (Part B).',
+        },
+        {
+          label: 'Their share',
+          text: 'They pay about a quarter of the added cost, with help for low incomes.',
+        },
+      ],
       figure: '$202.90',
       why: 'a month is the standard Part B premium in 2026, about a quarter of what that coverage costs for people 65 and over. Taxes pay the rest. Three Senate bills that would let people buy into a Medicare-based plan each set the buy-in premium to cover its full cost.',
       sources: [
@@ -204,11 +248,18 @@ export class MedicareStepUpComponent {
     },
     {
       title: 'Hospitals paid no more than 200% of Medicare',
-      what:
-        "For members who buy in, Medicare Step-Up pays hospitals a set percentage of Medicare's " +
-        'rate, no higher than 200%: the cap that leads my ten changes to medical insurance. ' +
-        'I have not picked the percentage. For members on Medicare it pays what Medicare ' +
-        'pays now.',
+      lead: 'For members who buy in, Medicare Step-Up pays hospitals a set percentage of Medicare’s rate, no higher than 200%.',
+      points: [
+        {
+          label: 'The cap',
+          text: 'The 200% is the cap that leads my ten changes to medical insurance.',
+        },
+        { label: 'Not picked', text: 'I have not picked the percentage.' },
+        {
+          label: 'Members on Medicare',
+          text: 'For them it pays what Medicare pays now.',
+        },
+      ],
       figure: '44%',
       why: "of the hospitals in one 2021 projection would be affected by a 200% cap on all private plans' prices, with an average revenue cut of 25% for those hospitals. Rural and critical access hospitals were exempt. In 2022, one study found, private plans paid hospitals 254% of Medicare on average. So a cap on every plan would mostly hit the hospitals that charge the most. One plan paying less moves far less money.",
       sources: [
@@ -216,6 +267,127 @@ export class MedicareStepUpComponent {
         { label: 'RAND, 2022 data', href: 'https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html' },
       ],
       glow: 'glow-amber glow-bl',
+    },
+  ];
+  /** What is not worked out yet, one card each. */
+  readonly open: OpenItem[] = [
+    {
+      title: 'The limit and the premium',
+      points: [
+        'I have not picked the yearly limit or the size of the added premium for people on Medicare.',
+        'Most Medicare Advantage members pay no extra premium today, so any new bill is the hardest part.',
+        'In 2019 the Congressional Budget Office put adding dental, vision and hearing to Medicare at $358 billion over ten years.',
+      ],
+      sources: [
+        {
+          label: 'KFF, citing CBO',
+          href: 'https://www.kff.org/health-costs/dental-hearing-and-vision-costs-and-coverage-among-medicare-beneficiaries-in-traditional-medicare-and-medicare-advantage/',
+        },
+      ],
+    },
+    {
+      title: 'Whether the savings cover it',
+      points: [
+        'The extra spending on Medicare Advantage helps fund the extras Medicare Step-Up would have to match.',
+        'So closing it is not automatically a saving.',
+        'I have not run the numbers.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'Signing up only when sick',
+      points: [
+        'If anyone can join in any year, people could wait until they need it.',
+        'That takes a late-joiner charge or automatic sign-up.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'Drugs, and members who buy in',
+      points: [
+        'I have not said whether Medicare Step-Up includes drug coverage or leaves it separate (Part D).',
+        'I have not said how it adds the maternity and children’s care that marketplace plans must cover.',
+      ],
+      sources: [],
+    },
+    {
+      title: 'Whether it is cheaper',
+      points: [
+        'I have not picked what it pays hospitals under the 200% cap.',
+        'Near the cap its premium may not beat private plans’.',
+        'Washington’s public option is capped at 160% of Medicare overall. Its average premiums were not lower than other plans’ until 2023, its third year.',
+      ],
+      sources: [
+        {
+          label: 'Washington cost board, 2023',
+          href: 'https://app.leg.wa.gov/ReportsToTheLegislature/Home/GetPDF?fileName=HCCTB+Cascade+Select+Public+Option+Report_cc9df888-ee2a-4d92-9dfd-6030a5f2b9ea.pdf',
+        },
+      ],
+    },
+    {
+      title: 'Medigap beside Medicare Step-Up',
+      points: [
+        'Some Medigap policies leave their holders owing almost nothing, and insurers can still turn sick people down.',
+        'So healthier people may keep buying Medigap while sicker people join Medicare Step-Up, which would raise its cost.',
+        'I have not worked out how to balance that.',
+      ],
+      sources: [
+        {
+          label: 'KFF, Medigap rules',
+          href: 'https://www.kff.org/medicare/medigap-guaranteed-issue-requirements-an-overview-of-federal-and-state-rules/',
+        },
+        {
+          label: 'KFF, Medigap plans',
+          href: 'https://www.kff.org/medicare/issue-brief/key-facts-about-medigap-enrollment-and-premiums-for-medicare-beneficiaries/',
+        },
+      ],
+    },
+    {
+      title: 'What it does to hospitals',
+      points: [
+        'In 2024 hospitals lost 12.1% on standard Medicare patients, and those rated relatively efficient lost a median of 1%.',
+        'Across all payers, hospitals’ operating margin was 6.5%.',
+        'A plan that pays less than private plans, and draws members from them, would cut hospital revenue.',
+      ],
+      sources: [
+        {
+          label: 'MedPAC, 2026',
+          href: 'https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch3_MedPAC_Report_To_Congress_SEC.pdf',
+        },
+      ],
+    },
+    {
+      title: 'Two groups that need their own path',
+      points: [
+        'Nearly 8.2 million people are in special needs plans, many of them also on Medicaid.',
+        'About 5.7 million are in plans from a former employer or union.',
+      ],
+      sources: [
+        {
+          label: 'KFF, 2026',
+          href: 'https://www.kff.org/medicare/medicare-advantage-enrollment-update-and-key-trends/',
+        },
+      ],
+    },
+    {
+      title: 'Doctors, and who has to take it',
+      points: [
+        'I have not said what Medicare Step-Up pays doctors.',
+        'I have not said whether doctors who take Medicare must take members who buy in. The Choose Medicare Act says they must.',
+      ],
+      sources: [CHOOSE_MEDICARE],
+    },
+    {
+      title: 'Marketplace subsidies',
+      points: [
+        'A cheaper public plan can shrink the subsidy for people who stay in private plans.',
+      ],
+      sources: [],
+      link: {
+        lead: 'That is decision 7 on the',
+        label: 'public option page',
+        route: '/health-care/public-option',
+      },
     },
   ];
 }
