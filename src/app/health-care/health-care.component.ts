@@ -52,15 +52,15 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
             <a class="brand-card glow glow-blue glow-tl hc-idea" routerLink="/health-care/insurance-reforms">
               <div>
                 <span class="card-eyebrow">2 &middot; Opinion &middot; Working draft</span>
-                <h2>Eight changes to medical insurance</h2>
+                <h2>Ten changes to medical insurance</h2>
                 <p>
                   Rules that would make insurance work better whoever ends up paying for it, from
                   capping hospital prices to ending slow approvals and wrongful denials.
                 </p>
-                <span class="hc-idea-go">Read the eight <span aria-hidden="true">&rarr;</span></span>
+                <span class="hc-idea-go">Read the ten <span aria-hidden="true">&rarr;</span></span>
               </div>
               <div class="hc-figures" aria-hidden="true">
-                <div><strong>8</strong><span>changes, in order of size</span></div>
+                <div><strong>10</strong><span>changes, in order of size</span></div>
                 <div><strong>2.5&times;</strong><span>what private plans pay hospitals vs. Medicare</span></div>
                 <div><strong>&lt;1%</strong><span>of denied marketplace claims are appealed</span></div>
               </div>
@@ -117,6 +117,24 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <div><strong>48%</strong><span>of hospitals routinely exchange records in full</span></div>
                 <div><strong>2 of 6</strong><span>kinds of request must be answered</span></div>
                 <div><strong>1 in 10</strong><span>patients redid a test for lack of results</span></div>
+              </div>
+            </a>
+
+            <a class="brand-card glow glow-bl hc-idea" routerLink="/health-care/direct-primary-care">
+              <div>
+                <span class="card-eyebrow">6 &middot; Opinion &middot; Working draft</span>
+                <h2>Direct primary care for everyone, not just people who can pay twice</h2>
+                <p>
+                  Direct primary care is a flat monthly fee paid to a doctor who has time for
+                  you. Five changes so a public plan makes room for it and everyone can have
+                  one.
+                </p>
+                <span class="hc-idea-go">Read the proposal <span aria-hidden="true">&rarr;</span></span>
+              </div>
+              <div class="hc-figures" aria-hidden="true">
+                <div><strong>40 min</strong><span>a typical visit, against 13 to 16</span></div>
+                <div><strong>$99</strong><span>a month, the median fee people pay on their own</span></div>
+                <div><strong>3 in 10</strong><span>adults have no usual place to go for care</span></div>
               </div>
             </a>
           </div>

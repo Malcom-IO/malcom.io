@@ -320,26 +320,23 @@
     display: flex;
   }
 }
-// Five ideas: two across with the fifth full width, then three over two once
-// the row is wide enough. A sixth card makes this a plain three-column grid.
-@media (min-width: 992px) {
+// Two across, then three across once the row is wide enough. A last card left
+// alone on its row takes the full width, so any count fills the grid.
+@media (min-width: 992px) and (max-width: 1199.98px) {
   .ideas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    li:nth-child(5) {
+    li:last-child:nth-child(odd) {
       grid-column: 1 / -1;
     }
   }
 }
 @media (min-width: 1200px) {
   .ideas {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    li {
-      grid-column: span 2;
-    }
-    li:nth-child(n + 4) {
-      grid-column: span 3;
+    li:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
     }
   }
 }

@@ -5,13 +5,28 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
 /** What a change mostly does. Drives the colored tag on each card. */
 type Effect = 'saves' | 'harm' | 'costs';
 
+interface Source {
+  label: string;
+  href: string;
+}
+
+/** The Weekly Show with Jon Stewart, December 2, 2026: Mark Cuban and Wendell Potter. */
+const EPISODE = 'https://www.youtube.com/watch?v=U8VpE4A6E0w';
+
 interface Reform {
   title: string;
   what: string;
   /** The figure that makes the case, then the sentence it sits in. */
   figure: string;
   why: string;
-  source: { label: string; href: string };
+  source: Source;
+  /** Further sources, after the main one. */
+  more?: Source[];
+  /** Whose bill or idea this is, when it is not Marcus's own. */
+  credit?: string;
+  /** Who the rule does not apply to, and on what conditions. */
+  exception?: string;
+  exceptionSources?: Source[];
   effect: Effect;
   /** Who would have to pass it. */
   who: string;
@@ -26,7 +41,8 @@ const EFFECT_LABEL: Record<Effect, string> = {
 };
 
 /**
- * Marcus's eight insurance reforms, in order of size. An opinion page and a
+ * Marcus's ten insurance reforms, in order of size. Changes 8 to 10 draw on a
+ * Weekly Show episode and on bills in Congress, and each says so on its card. An opinion page and a
  * working draft: every figure carries its source, and the page asks readers to
  * correct it. Keep each card to a rule, one figure and one link.
  */
@@ -38,7 +54,8 @@ const EFFECT_LABEL: Record<Effect, string> = {
   templateUrl: './insurance-reforms.component.html',
 })
 export class InsuranceReformsComponent {
-  readonly updated = 'December 1, 2026';
+  readonly updated = 'December 9, 2026';
+  readonly episode = EPISODE;
   readonly effectLabel = EFFECT_LABEL;
 
   readonly reforms: Reform[] = [
@@ -153,19 +170,124 @@ export class InsuranceReformsComponent {
       glow: 'glow-violet glow-tl',
     },
     {
-      title: 'No paying yourself and calling it care',
+      title: 'Insurers cannot own the doctors and pharmacies they pay',
       what:
-        'When an insurer pays a clinic, pharmacy manager or doctor group it owns more than ' +
-        'the market rate, the extra counts as profit under that cap, not as care.',
+        'A company could not own or manage both an insurer or pharmacy benefit manager and ' +
+        'the clinics, doctor groups or pharmacies that bill it. A pharmacy benefit manager ' +
+        'is the company that runs a plan\u2019s drug coverage. It would choose which to keep ' +
+        'and sell the other. ' +
+        'Until that passes, a smaller step: when an insurer pays a business it owns more ' +
+        'than the market rate, the extra counts as profit under the cap in change 7.',
+      credit:
+        'The ownership rule is two bills from Senators Elizabeth Warren and Josh Hawley: ' +
+        'the Break Up Big Medicine Act and, for pharmacies, the Patients Before Monopolies ' +
+        'Act with Representatives Diana Harshbarger and Jake Auchincloss. Wendell Potter ' +
+        'and Mark Cuban made the case for it on The Weekly Show.',
+      exception:
+        'True nonprofits get a pass. This is the Kaiser Permanente model: a nonprofit health ' +
+        'plan and nonprofit hospitals, working with medical groups owned by their own ' +
+        'doctors. A system could keep its plan and its doctors together if it meets four ' +
+        'conditions. The plan and hospitals are nonprofit, with no shareholders. The ' +
+        'doctors are employed by the system or own their group themselves, with no outside ' +
+        'investors. It publishes what it pays its own doctors and hospitals. And the ' +
+        'profit cap in change 7 still applies. The bill in Congress has no such exception.',
+      exceptionSources: [
+        {
+          label: 'Permanente Medicine, on the model',
+          href: 'https://permanente.org/about-us/',
+        },
+        {
+          label: 'Kaiser Permanente, fast facts',
+          href: 'https://about.kaiserpermanente.org/who-we-are/fast-facts',
+        },
+        {
+          label: 'Jones Day, on the bill\u2019s reach',
+          href: 'https://www.jonesday.com/en/insights/2026/02/caught-in-the-crossfire-bigmedicine-breakup-bill-imperils-longestablished-integrated-health-systems',
+        },
+      ],
       figure: '17%',
-      why: 'more is what UnitedHealthcare pays practices its parent company owns than other practices in the same region, in one study. The company disputes it.',
+      why: 'more is what UnitedHealthcare paid practices its parent company owns than other practices, in a 2025 study by Daniel Arnold and Brent Fulton. The sample was small and the company disputes it. UnitedHealth Group\u2019s businesses billed each other $168 billion in 2025.',
       source: {
-        label: 'Brown University, on its 2025 study',
+        label: 'Brown University, on the study',
         href: 'https://sph.brown.edu/news/2025-11-10/unitedhealthcare-optum-payments',
       },
+      more: [
+        {
+          label: 'UnitedHealth annual report, 2025',
+          href: 'https://www.unitedhealthgroup.com/content/dam/UHG/PDF/investors/2025/UNH-Q4-2025-Form-10-K.pdf',
+        },
+        {
+          label: 'Break Up Big Medicine Act',
+          href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3822is/html/BILLS-119s3822is.htm',
+        },
+        {
+          label: 'Patients Before Monopolies Act',
+          href: 'https://www.govinfo.gov/content/pkg/BILLS-119s4509is/html/BILLS-119s4509is.htm',
+        },
+        { label: 'The Weekly Show, at 11 minutes', href: EPISODE + '&t=670s' },
+      ],
       effect: 'saves',
       who: 'Congress',
       glow: 'glow-blue glow-br',
+    },
+    {
+      title: 'Pay drug benefit managers a flat fee',
+      what:
+        'A pharmacy benefit manager paid a share of a drug\u2019s list price earns more when ' +
+        'the list price is higher. A rebate is a discount the drug maker pays back after ' +
+        'the sale. A 2026 law ends that in Medicare drug plans from 2028 ' +
+        'and requires that private employer plans receive the full rebate. Apply the flat ' +
+        'fee to every plan, and have the rebate lower what the patient pays at the ' +
+        'counter. That last part would raise premiums somewhat: rebates hold them down ' +
+        'today.',
+      credit:
+        'Congress did the Medicare and employer plan parts. Mark Cuban made the point about patients on The ' +
+        'Weekly Show: a rebate collected while you are still paying your deductible goes ' +
+        'to your employer, not to you.',
+      figure: '80%',
+      why: 'of prescription claims in 2025 went through three benefit managers: CVS Caremark, Express Scripts and Optum Rx. Each is owned by a company that also owns an insurer, which is why change 8 comes first.',
+      source: {
+        label: 'Drug Channels, on the largest benefit managers',
+        href: 'https://www.drugchannels.net/2026/03/the-top-pharmacy-benefit-managers-of.html',
+      },
+      more: [
+        {
+          label: 'KFF, on the 2026 law',
+          href: 'https://www.kff.org/medicare/issue-brief/what-to-know-about-pharmacy-benefit-managers-pbms-and-federal-efforts-at-regulation/',
+        },
+        {
+          label: 'Budget office on rebates, via Fierce Healthcare',
+          href: 'https://fiercehealthcare.com/payer/cbo-hhs-rebate-rule-would-boost-federal-spending-by-177b-lead-to-higher-part-d-premiums',
+        },
+        { label: 'The Weekly Show, at 1 hour 9 minutes', href: EPISODE + '&t=4150s' },
+      ],
+      effect: 'saves',
+      who: 'Congress',
+      glow: 'glow-rose glow-tl',
+    },
+    {
+      title: 'Open the contracts',
+      what:
+        'An employer or a city should be able to read what it pays, show it to anyone, and ' +
+        'compare. That means no clauses that forbid sharing prices, no blacked-out pages, ' +
+        'real prices posted instead of estimates, and audits a plan can actually run.',
+      credit:
+        'This one is Mark Cuban\u2019s. He requests public contracts under open records laws. ' +
+        'The Patients Deserve Price Tags Act, from Senators Roger Marshall and John ' +
+        'Hickenlooper, would require actual prices. A Senate committee approved it 21 to 1 ' +
+        'in July 2026.',
+      figure: 'More than 1,300 pages',
+      why: 'is the length of the City of Dallas\u2019s contract with its benefit manager, Mark Cuban said. He says such contracts promise in one section to pass along all rebates, and in another let the company decide what counts as a rebate.',
+      source: { label: 'The Weekly Show, at 17 minutes', href: EPISODE + '&t=1040s' },
+      more: [
+        {
+          label: 'Price Tags Act status',
+          href: 'https://www.hfma.org/price-transparency/healthcare-price-transparency-legislation-2/',
+        },
+      ],
+      effect: 'saves',
+      who: 'Congress',
+      glow: 'glow-teal glow-left',
     },
   ];
 }

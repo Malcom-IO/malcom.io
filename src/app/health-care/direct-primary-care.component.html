@@ -1,0 +1,249 @@
+<app-quillquest-shell [crumbs]="[{label:'Health care ideas', link:'/health-care'}, {label:'Direct primary care'}]">
+  <section class="hc-hero">
+    <div class="container">
+      <div class="hc-narrow">
+        <p class="eyebrow eyebrow--hero">Opinion &middot; Working draft</p>
+        <h1 class="hc-title">Direct primary care for everyone, not just people who can pay twice</h1>
+        <p class="hc-label">
+          <strong>This is one person's opinion, and a draft.</strong> I build health care
+          software; I am not a policy professional. Every figure links to its source.
+        </p>
+        <p class="lead-lg mb-0">
+          I have been telling friends for a while that direct primary care is a big part of
+          the fix. You pay a primary care practice a flat monthly fee, like a membership.
+          You get a doctor who has time for you, with no bill per visit and no insurer in
+          the room. Today it works mostly for people who can afford to pay for it on top of
+          insurance, and the proof that it saves money is thin. I would keep the payment
+          direct, from you to your doctor. Then I would change the rules of a public health
+          plan, one anyone could join, so that everyone can have a doctor like this.
+        </p>
+        <p class="text-muted-2 font-monospace small mt-3 mb-0">
+          Updated {{ updated }} &middot; <a routerLink="/health-care">All health care ideas</a>
+        </p>
+      </div>
+
+      <p class="hc-facts-lead hc-wide">Three numbers behind this:</p>
+      <div class="hc-facts hc-wide">
+        <div class="brand-card glow edge-top hc-fact">
+          <strong>3 in 10</strong>
+          <span>adults had no usual place to go for care in 2023. Primary care doctors' services got just 4.5% of health spending. <a class="hc-source" href="https://www.milbank.org/2026/02/2026-primary-care-scorecard-shows-continued-underinvestment-workforce-strain/">Milbank primary care scorecard, 2026</a></span>
+        </div>
+        <div class="brand-card glow glow-blue glow-tl edge-top hc-fact">
+          <strong>40 minutes</strong>
+          <span>is about how long membership practices say a visit runs, against 13 to 16 minutes in a conventional one. <a class="hc-source" [href]="milliman.href">{{ milliman.label }}</a></span>
+        </div>
+        <div class="brand-card glow glow-amber glow-br edge-top hc-fact">
+          <strong>1.3%</strong>
+          <span>is how much one employer's total cost rose in the best study so far, once the membership fees were counted. Emergency room visits fell 41%. <a class="hc-source" [href]="milliman.href">{{ milliman.label }}</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="today">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">What it is, and where it stops today</h2>
+        <p class="hc-intro">
+          I am not the only one saying this. On The Weekly Show with Jon Stewart in December
+          2026, Mark Cuban, the investor and a co-founder of Cost Plus Drugs, said he would
+          require $150 a month of the health plan he proposes to go to direct primary care.
+          Wendell Potter, a former Cigna executive, said he agreed "100%."
+          <a class="hc-source" [href]="at(3090)">The Weekly Show, Cuban at 51 minutes</a>,
+          <a class="hc-source" [href]="at(3180)">The Weekly Show, Potter at 53 minutes</a>
+        </p>
+        <div class="hc-pair">
+          <div class="brand-card glow glow-tl edge-top hc-panel">
+            <span class="card-eyebrow">What it is</span>
+            <ul>
+              <li>
+                <strong>Not insurance.</strong> It does not cover a hospital stay, surgery, a
+                specialist or a costly drug. Everything on this page assumes something else
+                covers those.
+              </li>
+              <li>
+                <strong>A flat monthly fee.</strong> It covers visits, calls and messages, with
+                no charge per visit. The practice does not bill an insurer for them. I call
+                these membership practices on this page.
+                <a class="hc-source" [href]="milliman.href">{{ milliman.label }}</a>
+              </li>
+              <li>
+                <strong>Time.</strong> With far fewer patients per doctor, practices say a
+                visit runs about 40 minutes. Nearly every doctor surveyed in the model said
+                they were more satisfied with their work.
+                <a class="hc-source" [href]="milliman.href">{{ milliman.label }}</a>
+              </li>
+              <li>
+                <strong>Growing fast, from a small base.</strong> In one large set of practice
+                data, people with a membership rose from 44 to 409 per 100,000 between 2017
+                and 2025. Employers pay the fee for more than half of them.
+                <a class="hc-source" [href]="hint.href">{{ hint.label }}</a>
+              </li>
+            </ul>
+          </div>
+          <div class="brand-card glow glow-rose glow-br edge-top hc-panel">
+            <span class="card-eyebrow">Where it stops today</span>
+            <ul>
+              <li>
+                <strong>You pay twice.</strong> The membership comes on top of a full
+                insurance premium. In a high-deductible plan, the fee does not count toward
+                the deductible, the amount you pay before insurance starts.
+                <a class="hc-source" [href]="irs.href">{{ irs.label }}</a>
+              </li>
+              <li>
+                <strong>It reaches people who are already better off.</strong> In a 2026
+                survey about this model, family physicians, about half of them in membership
+                practices, said about 80% of their patients had private insurance. Members in the best study were healthier
+                than their coworkers to begin with.
+                <a class="hc-source" [href]="aafp.href">{{ aafp.label }}</a>,
+                <a class="hc-source" [href]="milliman.href">{{ milliman.label }}</a>
+              </li>
+              <li>
+                <strong>Public programs mostly stay out.</strong> Medicare does not pay
+                membership fees. The law does not clearly let Medicaid, the public program
+                for people with low incomes, use the model.
+                <a class="hc-source" [href]="medicareFees.href">{{ medicareFees.label }}</a>,
+                <a class="hc-source" href="https://www.govinfo.gov/content/pkg/BILLS-119s3298is/html/BILLS-119s3298is.htm">Medicaid bill, S. 3298</a>
+              </li>
+              <li>
+                <strong>The proof is thin.</strong> The best study covers one employer for two
+                years. More on that below.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="changes">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">Five changes</h2>
+        <p class="hc-intro">
+          One rule: the money goes from you to your doctor. The public plan never pays the
+          practice. If it did, it would bring back the billing and the rules that make
+          visits short. The five changes are what the plan does around that rule. By "the
+          public plan" I mean a plan like
+          <a routerLink="/health-care/medicare-step-up">Medicare Step-Up</a> or a
+          <a routerLink="/health-care/public-option">public option</a>: public coverage
+          anyone could choose, paying for the hospital, the specialist and the drugs.
+        </p>
+        <ol class="hc-reforms" role="list">
+          @for (p of parts; track p.title; let i = $index) {
+            <li class="brand-card glow edge-top hc-reform {{ p.glow }}">
+              <h3><span class="hc-num" aria-hidden="true">{{ i + 1 }}</span>{{ p.title }}</h3>
+              <p>{{ p.what }}</p>
+              @if (p.credit) {
+                <p class="hc-credit"><strong>Credit.</strong> {{ p.credit }}</p>
+              }
+              <p class="hc-why">
+                <strong>{{ p.figure }}</strong> {{ p.why }}
+                @for (s of p.sources; track s.label; let last = $last) {
+                  <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {<span>, </span>}
+                }
+              </p>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="against">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">The case against, and what I have not worked out</h2>
+        <div class="brand-card glow glow-amber glow-br edge-top hc-panel">
+          <ul>
+            <li>
+              <strong>The evidence is thin.</strong> The best study covers one employer for
+              two years. Members used the emergency room 41% less. Hospital admissions were
+              20% lower, but that could have been chance. And the employer's total cost rose
+              1.3% once the fees were counted. I have found no controlled study since. I
+              believe in this model more than the evidence yet supports, and a public plan
+              that makes room for it should measure the results and publish them.
+              <a class="hc-source" [href]="milliman.href">{{ milliman.label }}</a>
+            </li>
+            <li>
+              <strong>It costs more up front, and the premium cut does not cover it.</strong>
+              $99 a month is about $1,200 a year for one person. Counting only primary care
+              doctors' services, the country spends roughly $300 to $700 per person a year,
+              depending on the measure. So the cut would cover about a quarter to 60% of the
+              fee. The bet is
+              that more primary care means fewer emergency visits and hospital stays. The
+              one good study did not show that paying for itself.
+              <a class="hc-source" [href]="hint.href">{{ hint.label }}</a>,
+              <a class="hc-source" [href]="meps.href">{{ meps.label }}</a>,
+              <a class="hc-source" [href]="nhe.href">{{ nhe.label }}</a>
+            </li>
+            <li>
+              <strong>The premium cut can be gamed.</strong> Healthy people could take the
+              membership and the cut, leaving the plan with sicker members and higher costs.
+              The usual fix is to set the cut by age group, from the plan's average primary
+              care cost for that group, not person by person. That still favors the healthy
+              a little.
+            </li>
+            <li>
+              <strong>An allowance means public rules.</strong> A practice could turn
+              patients away or charge more than the allowance. So a practice that takes it
+              would have to take anyone who comes and accept it as full payment. That is the
+              public setting terms. I accept that for the allowance, not for the visit. It
+              is still public money, and someone has to decide who qualifies.
+            </li>
+            <li>
+              <strong>There are not enough doctors.</strong> If every practice switched
+              tomorrow, most people would have no doctor. Change 5 is a direction, not a
+              plan. I have not said how many training places, who pays for them, or how long
+              it takes.
+            </li>
+            <li>
+              <strong>Medicare doctors cannot simply add a membership.</strong> A doctor who
+              bills Medicare cannot charge a membership fee for care Medicare covers. To
+              run a membership practice for Medicare patients, the doctor has to opt out of
+              Medicare, for two years at a time, renewed automatically. Medicare Step-Up would
+              have to deal with that.
+              <a class="hc-source" [href]="medicareFees.href">{{ medicareFees.label }}</a>,
+              <a class="hc-source" [href]="optOut.href">{{ optOut.label }}</a>
+            </li>
+            <li>
+              <strong>Community health centers already serve many of these patients.</strong>
+              They cared for 32.7 million people in 2025, most with low incomes, and kept
+              about 1 cent of each dollar they took in. I have not said how an allowance and
+              health centers fit together.
+              <a class="hc-source" href="https://www.kff.org/medicaid/issue-brief/community-health-center-patients-financing-and-services">KFF, 2026</a>
+            </li>
+            <li>
+              <strong>It needs a public plan to exist.</strong> Changes 1 and 3 are rules for a
+              plan that is not law. Until one is, the same rules could be asked of private
+              insurers, and I expect they would resist.
+            </li>
+          </ul>
+        </div>
+        <p class="hc-next">
+          The rule against insurers owning doctors is change 8 in my
+          <a routerLink="/health-care/insurance-reforms">ten changes to medical insurance</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="help">
+    <div class="container">
+      <div class="brand-card glow glow-left hc-help hc-wide">
+        <h2 class="h-section">Tell me what I got wrong</h2>
+        <p>
+          If you run a membership practice, belong to one, or have seen one fail, I
+          especially want to hear from you.
+        </p>
+        <div class="hc-help-actions">
+          <a [routerLink]="['/']" fragment="contact" class="btn btn-primary">Send a correction</a>
+          <a href="https://github.com/Malcom-IO/malcom.io/issues/new?template=correction.yml" class="btn btn-primary">Open a GitHub issue</a>
+        </div>
+        <p class="hc-help-alt">
+          The form reaches me privately. GitHub issues are public, and so are the fixes.
+        </p>
+      </div>
+    </div>
+  </section>
+</app-quillquest-shell>

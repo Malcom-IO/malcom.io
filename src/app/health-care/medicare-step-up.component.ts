@@ -206,7 +206,7 @@ export class MedicareStepUpComponent {
       title: 'Hospitals paid no more than 200% of Medicare',
       what:
         "For members who buy in, Medicare Step-Up pays hospitals a set percentage of Medicare's " +
-        'rate, no higher than 200%: the cap that leads my eight changes to medical insurance. ' +
+        'rate, no higher than 200%: the cap that leads my ten changes to medical insurance. ' +
         'I have not picked the percentage. For members on Medicare it pays what Medicare ' +
         'pays now.',
       figure: '44%',
