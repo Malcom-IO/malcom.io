@@ -116,20 +116,24 @@ export class InsuranceReformsComponent {
         },
         {
           label: 'Who has started',
-          text: 'Maryland has set hospital rates since 1974, and for every payer, Medicare included, since 1977. Medicare’s part moves back to the federal government in 2028. Vermont passed a cap in 2025 that applies whichever private plan is paying, with the cap level not yet set and a start planned for hospital budget year 2028.',
+          text: 'Maryland has set hospital rates since 1974, and for every payer, Medicare included, since 1977. Medicare’s part starts moving to the federal government in 2028. Vermont passed a cap in 2025 that applies whichever private plan is paying, with the cap level not yet set and a start planned for hospital budget year 2028.',
         },
         {
           label: 'What I would do',
           text: 'One national cap. Until Congress acts, any state can pass its own.',
         },
       ],
-      figure: '$107.5M',
-      why: "saved in the first 27 months of Oregon's 200% cap for its public employees, the best-studied cap so far. That was about 4% of plan spending. Small rural hospitals are exempt, and a later study found hospital finances stable.",
+      figure: '$61.9B to $236.6B',
+      why: 'a year is what RAND estimated the country would save on hospital care if every private plan paid between 150% and 100% of Medicare. That is 1.7% to 6.5% of national health spending. A higher cap saves less: the best-studied one so far, Oregon’s 200% cap for its public employees, saved about 4% of plan spending in its first 27 months, with small rural hospitals exempt, and a later study found hospital finances stable.',
       source: {
-        label: 'Milbank, on the Oregon cap',
-        href: 'https://milbank.org/publications/how-payment-caps-can-reduce-hospital-prices-and-spending-lessons-from-the-oregon-state-employee-plan',
+        label: 'RAND, 2021',
+        href: 'https://www.rand.org/pubs/research_reports/RRA805-1.html',
       },
       more: [
+        {
+          label: 'Milbank, on the Oregon cap',
+          href: 'https://milbank.org/publications/how-payment-caps-can-reduce-hospital-prices-and-spending-lessons-from-the-oregon-state-employee-plan',
+        },
         {
           label: 'Milbank, on rate setting and caps, 2026',
           href: 'https://www.milbank.org/wp-content/uploads/2026/11/CW-Rate-Settings_11.12_final.pdf',
