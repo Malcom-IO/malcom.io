@@ -7,6 +7,10 @@ import { SeoData } from './shared/seo-title-strategy';
 // Purpose-built 1200×630 share card (twitter:card is summary_large_image, so a
 // square icon would get cropped). Regenerate with scripts/make-og-card.mjs if edited.
 const QQ_OG_IMAGE = 'https://www.malcom.io/assets/quillquest/og-card.png';
+// Health care share cards, so a shared health care link doesn't show the studio card.
+// Regenerate with scripts/make-health-og-cards.mjs if edited.
+const HEALTH_OG_IMAGE = 'https://www.malcom.io/assets/img/og-health-care.png';
+const UHP_OG_IMAGE = 'https://www.malcom.io/assets/img/og-oregon-uhp.png';
 
 // ------------------------------------------------------------------ JSON-LD
 // The founder, linked both ways with ORG. `sameAs` names the canonical profiles so
@@ -134,6 +138,8 @@ export const routes: Routes = [
     title: 'Oregon Universal Health Plan, explained: coverage, taxes, costs | Malcom IO',
     data: {
       ogTitle: "Oregon's proposed Universal Health Plan, explained (unofficial)",
+      ogImage: UHP_OG_IMAGE,
+      ogImageAlt: "Oregon's Universal Health Plan, explained: who is covered, the five tax models, and what you would pay",
       // Kept under ~155 chars so search results don't truncate it.
       description:
         "Oregon's proposed Universal Health Plan in plain language: who is covered, the five " +
@@ -151,6 +157,8 @@ export const routes: Routes = [
     title: "Opinion: two things I would change in Oregon's Universal Health Plan | Malcom IO",
     data: {
       ogTitle: "Opinion: two things I would change in Oregon's Universal Health Plan",
+      ogImage: HEALTH_OG_IMAGE,
+      ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         "One person's view of two parts of Oregon's proposed Universal Health Plan: pay for it " +
         "with the board's third model, changed three ways, and ask for proof at sign-up.",
@@ -165,6 +173,8 @@ export const routes: Routes = [
     title: 'Floor and top-up: an idea I ran the numbers on, and why I would not do it | Malcom IO',
     data: {
       ogTitle: 'Floor and top-up: an idea I ran the numbers on, and why I would not do it',
+      ogImage: HEALTH_OG_IMAGE,
+      ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         "An idea I looked at, not a recommendation: a thinner public plan for Oregon's " +
         'Universal Health Plan with a private top-up, roughly priced, and why it falls short.',
@@ -180,9 +190,11 @@ export const routes: Routes = [
     title: 'Health care ideas | Malcom IO',
     data: {
       ogTitle: 'Health care is a mess. Here are some ideas.',
+      ogImage: HEALTH_OG_IMAGE,
+      ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
-        "Side projects from a health care software engineer: Oregon's Universal Health Plan " +
-        'explained without taking a side, and an opinion on medical insurance, with sources.',
+        "Ideas from a health care software engineer: insurance, a public option, Medicare, " +
+        "health records, direct primary care and Oregon's plan. Each with sources.",
     } satisfies SeoData,
   },
   {
@@ -195,6 +207,8 @@ export const routes: Routes = [
     title: 'Opinion: ten changes to medical insurance | Malcom IO',
     data: {
       ogTitle: 'Opinion: ten changes to medical insurance',
+      ogImage: HEALTH_OG_IMAGE,
+      ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         "One person's list of ten insurance reforms: cap hospital prices, let doctors define " +
         'standard care, fix prior approval and denials. Each with a source.',
@@ -208,6 +222,8 @@ export const routes: Routes = [
     title: 'What a public option would actually take | Malcom IO',
     data: {
       ogTitle: 'What a public option would actually take',
+      ogImage: HEALTH_OG_IMAGE,
+      ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         'The seven decisions that shape a public health plan, what Medicare already has, and ' +
         'what Washington, Colorado and Nevada have learned. Each figure with a source.',
@@ -222,6 +238,8 @@ export const routes: Routes = [
     title: 'Opinion: Medicare Step-Up, a fuller Medicare anyone could choose | Malcom IO',
     data: {
       ogTitle: 'Opinion: Medicare Step-Up, a fuller Medicare anyone could choose',
+      ogImage: HEALTH_OG_IMAGE,
+      ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         "One person's proposal: a Medicare tier with a yearly limit on costs, open to people not " +
         'on Medicare, with Medicare Advantage phased out. Each figure with a source.',
@@ -236,6 +254,8 @@ export const routes: Routes = [
     title: "Opinion: getting health records out shouldn't be this hard | Malcom IO",
     data: {
       ogTitle: "Opinion: getting health records out shouldn't be this hard",
+      ogImage: HEALTH_OG_IMAGE,
+      ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         "One person's proposal: the standards and the network for sharing health records " +
         'exist, but most requests can go unanswered. Three changes, each figure with a source.',
@@ -252,6 +272,8 @@ export const routes: Routes = [
     title: 'Opinion: direct primary care for everyone, not just people who can pay twice | Malcom IO',
     data: {
       ogTitle: 'Opinion: direct primary care for everyone, not just people who can pay twice',
+      ogImage: HEALTH_OG_IMAGE,
+      ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         "One person's case for direct primary care: a flat monthly fee paid to your doctor, " +
         'and seven changes so a public plan makes room for it. Each figure with a source.',
