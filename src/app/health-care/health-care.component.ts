@@ -24,6 +24,10 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
               building health care software. Some pages take no position. Some are my opinion
               and say so.
             </p>
+            <p class="hc-invite">
+              Everything here is open to correction. If you know this better than I do,
+              <a [routerLink]="[]" fragment="help">show me where I am wrong</a>.
+            </p>
           </div>
         </div>
       </section>
@@ -142,6 +146,34 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
             Also here: <a routerLink="/oregon-universal-health-plan/opinion">two things I would
             change in Oregon's plan</a>.
           </p>
+        </div>
+      </section>
+
+      <section class="section pt-0" id="help">
+        <div class="container">
+          <div class="brand-card glow glow-left hc-help hc-wide">
+            <h2 class="h-section">Help me get this right</h2>
+            <p>
+              I am one person with a point of view and a lot of sources. If you run a
+              practice, a hospital, a health plan or a public program, or you write the laws,
+              you know things I do not. Tell me what is wrong and what is missing.
+            </p>
+            <p>
+              And if one of these ideas is close to something you are working on, I would
+              like to help.
+            </p>
+            <div class="hc-help-actions">
+              <a [routerLink]="['/']" fragment="contact" class="btn btn-primary">Send me a note</a>
+              <a
+                href="https://github.com/Malcom-IO/malcom.io/issues/new?template=correction.yml"
+                class="btn btn-primary"
+                >Open a GitHub issue</a
+              >
+            </div>
+            <p class="hc-help-alt">
+              The note reaches me privately. GitHub issues are public, and so are the fixes.
+            </p>
+          </div>
         </div>
       </section>
     </app-quillquest-shell>
