@@ -57,6 +57,10 @@ a:not(.btn) {
 .hc-reform .hc-credit {
   margin: 0;
 }
+// An even number of cards fills the rows on its own.
+.hc-reforms--even .hc-reform:last-child {
+  grid-column: auto;
+}
 .hc-against {
   margin-top: 1.25rem;
 }
