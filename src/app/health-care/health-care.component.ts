@@ -44,7 +44,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
               </div>
               <div class="hc-figures" aria-hidden="true">
                 <div><strong>5</strong><span>tax models, none chosen yet</span></div>
-                <div><strong>$30&ndash;39B</strong><span>in new state taxes a year</span></div>
+                <div><strong>$30&ndash;39B</strong><span>a year in taxes to replace premiums, 2032 estimate</span></div>
                 <div><strong>2032</strong><span>earliest it could be running</span></div>
               </div>
             </a>
@@ -80,7 +80,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
               <div class="hc-figures" aria-hidden="true">
                 <div><strong>7</strong><span>decisions that shape one</span></div>
                 <div><strong>~10%</strong><span>cheaper, paying near Medicare rates</span></div>
-                <div><strong>47%</strong><span>of Colorado's marketplace chose its public option</span></div>
+                <div><strong>47%</strong><span>of Colorado's 2025 marketplace sign-ups chose its public option</span></div>
               </div>
             </a>
 
@@ -114,7 +114,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <span class="hc-idea-go">Read the proposal <span aria-hidden="true">&rarr;</span></span>
               </div>
               <div class="hc-figures" aria-hidden="true">
-                <div><strong>48%</strong><span>of hospitals routinely exchange records in full</span></div>
+                <div><strong>48%</strong><span>of hospitals routinely find, send, receive and use outside records</span></div>
                 <div><strong>2 of 6</strong><span>kinds of request must be answered</span></div>
                 <div><strong>1 in 10</strong><span>patients redid a test for lack of results</span></div>
               </div>
@@ -132,7 +132,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <span class="hc-idea-go">Read the proposal <span aria-hidden="true">&rarr;</span></span>
               </div>
               <div class="hc-figures" aria-hidden="true">
-                <div><strong>40 min</strong><span>a typical visit, against 13 to 16</span></div>
+                <div><strong>40 min</strong><span>a visit, practices say, against 13 to 16</span></div>
                 <div><strong>$99</strong><span>a month, the median fee people pay on their own</span></div>
                 <div><strong>3 in 10</strong><span>adults have no usual place to go for care</span></div>
               </div>
