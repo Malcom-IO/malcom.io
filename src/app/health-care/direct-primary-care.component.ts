@@ -74,7 +74,6 @@ export class DirectPrimaryCareComponent {
   readonly meps = MEPS;
   readonly nhe = NHE;
   readonly medicareFees = MEDICARE_FEES;
-  readonly optOut = OPT_OUT;
 
   /** The Weekly Show episode, opened at a given second. */
   at(seconds: number): string {
@@ -106,7 +105,10 @@ export class DirectPrimaryCareComponent {
         'Someone who cannot afford a membership gets a primary care allowance from the ' +
         'public. It sits in an account in their name and can only pay a membership fee. ' +
         'They pick the practice and can move to another one any month. The practice still ' +
-        'has one relationship, with its patient, and sends no claim to anyone.',
+        'has one relationship, with its patient, and sends no claim to anyone. A community ' +
+        'health center can offer a membership and take the allowance too. For that patient ' +
+        'it stops billing per visit. Its federal grant, which helps pay for people with no ' +
+        'coverage, stays separate.',
       credit:
         'A bill from Senator Marsha Blackburn would say plainly that Medicaid, the public ' +
         'program for people with low incomes, may use direct primary care. Today the law ' +
