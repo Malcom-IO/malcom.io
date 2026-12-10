@@ -32,7 +32,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
         </div>
       </section>
 
-      <section class="section">
+      <section class="section hc-index-section">
         <div class="container">
           <nav class="hc-index" aria-label="The six ideas">
             <h2>Six ideas, in short</h2>

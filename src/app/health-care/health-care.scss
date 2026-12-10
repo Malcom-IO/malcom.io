@@ -624,6 +624,11 @@ a:not(.btn) {
   .hc-ideas {
     grid-template-columns: minmax(0, 1fr);
   }
+  // The short index opens the page on phones: it sits right under the hero,
+  // not a full section gap below it.
+  .hc-index-section {
+    padding-top: 1.25rem;
+  }
   .hc-index {
     display: block;
     margin: 0 0 1.5rem;
