@@ -9,13 +9,6 @@
   padding: 6rem 0 4.5rem;
   border-bottom: 1px solid var(--line-soft);
 }
-// Tablet widths: extra room under the fixed bar. Same top padding as .qq-hero.
-// Phones have their own padding below.
-@media (max-width: 991.98px) {
-  .hero {
-    padding-top: 8rem;
-  }
-}
 // Phones: the menu is one row again (a menu button), so less room above, and
 // no tall minimum that left an empty band under the buttons.
 @media (max-width: 767.98px) {
@@ -265,11 +258,17 @@
   display: flex;
   flex-direction: column;
 }
+// In a narrow card (two across on tablets) the price pill drops under the
+// label instead of both breaking mid-phrase.
 .product-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
+}
+.product-head > * {
+  white-space: nowrap;
 }
 .product-status {
   font-family: var(--mono);

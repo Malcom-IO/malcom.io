@@ -55,3 +55,11 @@
     margin-top: 0.35rem;
   }
 }
+
+// Phones: the four figure cards sit two across, and a range such as
+// "$1.4–3.2 billion" is wider than its card, so it may break there.
+@media (max-width: 575.98px) {
+  .op-rate .op-nowrap {
+    white-space: normal;
+  }
+}

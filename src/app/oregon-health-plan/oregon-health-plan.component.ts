@@ -91,7 +91,7 @@ export class OregonHealthPlanComponent {
 
     // The router's anchor scrolling ignores CSS scroll-margin, and the
     // explainer's sections have less top padding than the site's, so without
-    // an offset a heading lands under the fixed navbar (two rows on phones).
+    // an offset a heading lands under the fixed navbar.
     // Set for this page only; the site default is put back on leaving.
     // A section link (#calculator) would otherwise land the section's own top
     // padding below the navbar too, so its heading sits ~90px down; the offset

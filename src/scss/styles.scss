@@ -115,10 +115,17 @@ body {
 .eyebrow--hero::before {
   width: 2.2rem;
 }
-// Phones: without the dash the tagline fits on one line.
+// Phones: without the dash the tagline fits on one line; the narrowest
+// phones also need it a little smaller.
 @media (max-width: 575.98px) {
   .eyebrow--hero::before {
     display: none;
+  }
+}
+@media (max-width: 389.98px) {
+  .eyebrow--hero {
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
   }
 }
 
@@ -135,7 +142,13 @@ body {
 .section {
   padding: 6rem 0;
 }
-// Phones: half the space between sections, or a quarter of every screen is gap.
+// Tablets: a step down from the desktop gap. Phones: about half of it, or a
+// quarter of every screen is gap.
+@media (max-width: 991.98px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+}
 @media (max-width: 767.98px) {
   .section {
     padding: 3.5rem 0;
