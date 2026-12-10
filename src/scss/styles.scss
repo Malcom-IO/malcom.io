@@ -115,6 +115,12 @@ body {
 .eyebrow--hero::before {
   width: 2.2rem;
 }
+// Phones: without the dash the tagline fits on one line.
+@media (max-width: 575.98px) {
+  .eyebrow--hero::before {
+    display: none;
+  }
+}
 
 .text-muted-2 {
   color: var(--muted) !important;
@@ -129,6 +135,12 @@ body {
 .section {
   padding: 6rem 0;
 }
+// Phones: half the space between sections, or a quarter of every screen is gap.
+@media (max-width: 767.98px) {
+  .section {
+    padding: 3.5rem 0;
+  }
+}
 .section-line {
   border-top: 1px solid var(--line-soft);
 }
@@ -136,7 +148,8 @@ body {
 section[id] {
   scroll-margin-top: 5rem;
 }
-// the fixed navbar wraps to two rows below lg, so anchored headings need more offset
+// below lg anchored headings get more offset (sized when the bar wrapped to two
+// rows; it is one row now, so this leaves extra room rather than too little)
 @media (max-width: 991.98px) {
   section[id] {
     scroll-margin-top: 7rem;
@@ -283,34 +296,135 @@ section[id] {
   color: var(--text);
 }
 
-// The menu: one row at every width. Labels shorten on phones (site-header).
+// Phones: the wordmark sat a few pixels above the two square buttons; center
+// it, at the brand's usual height so the bar keeps its height.
+@media (max-width: 767.98px) {
+  .malcom-navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.125rem;
+  }
+}
+
+// The menu: one row from tablet width up (site-header).
 .site-nav {
   gap: 1.25rem;
   white-space: nowrap;
 }
-@media (max-width: 575.98px) {
-  .site-nav {
-    gap: 0.85rem;
-  }
-  .malcom-navbar .navbar-brand {
-    margin-right: 0.5rem;
-  }
-}
-// The narrowest phones: a smaller wordmark keeps the menu on one row.
-@media (max-width: 389.98px) {
-  .site-nav {
-    gap: 0.6rem;
-  }
-  .malcom-navbar .navbar-brand {
-    font-size: 0.9rem;
-  }
-}
-@media (max-width: 359.98px) {
-  .malcom-navbar .navbar-brand .logo-word {
-    display: none;
-  }
-}
 
+// Phones: the theme switch and a menu button, 44px tap targets; the links
+// open in a panel under the bar.
+.site-nav-phone {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+
+  // Icon only up to tablet width: the word stays for assistive technology.
+  .theme-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    gap: 0;
+  }
+  .theme-toggle-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-bright);
+    outline-offset: 2px;
+  }
+}
+// Three bars that turn into an X while the menu is open.
+.menu-toggle-bars,
+.menu-toggle-bars::before,
+.menu-toggle-bars::after {
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.menu-toggle-bars {
+  position: relative;
+}
+.menu-toggle-bars::before,
+.menu-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.menu-toggle-bars::before {
+  top: -6px;
+}
+.menu-toggle-bars::after {
+  top: 6px;
+}
+.menu-toggle[aria-expanded="true"] {
+  .menu-toggle-bars {
+    background: transparent;
+  }
+  .menu-toggle-bars::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .menu-toggle-bars::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
+.site-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  // Solid: a blur nested inside the bar's own blur does not render, so the
+  // see-through bar color let the page show through the links.
+  background-color: var(--ground);
+  border-bottom: 1px solid var(--line-soft);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.18);
+
+  ul {
+    margin: 0;
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+  }
+  a:not(.btn) {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  a:not(.btn).active {
+    color: var(--brand-bright);
+  }
+}
+.site-menu-cta {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding-block: 0.75rem;
+  font-size: 1.05rem;
+}
 // Breadcrumbs on the shell pages. They sit in the top padding every hero
 // already leaves for the fixed menu, so no page moves. On phones only the
 // step just above the page shows, as a back link.
@@ -473,6 +587,19 @@ section[id] {
 .page-footer-nav a {
   display: inline-block;
   padding-block: 0.35rem;
+}
+// Phones: two even columns instead of a row that wraps three-then-two, and
+// taller rows to tap.
+@media (max-width: 575.98px) {
+  .page-footer-nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 2.5rem !important;
+    width: 100%;
+  }
+  .page-footer-nav a {
+    padding-block: 0.6rem;
+  }
 }
 .page-footer a:focus-visible {
   outline: 2px solid var(--brand-bright);
