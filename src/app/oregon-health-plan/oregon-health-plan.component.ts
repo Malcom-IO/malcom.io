@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { enhanceExplainer, explainerHtml } from 'oregon-uhp-explainer/explainer';
 import type { EnhancedExplainer } from 'oregon-uhp-explainer/explainer';
 import { QuillquestShellComponent } from '../quillquest/quillquest-shell.component';
@@ -78,9 +78,14 @@ export class OregonHealthPlanComponent {
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     let page: EnhancedExplainer | null = null;
+    let jump = 0;
     const scroller = inject(ViewportScroller);
+    // True only when the visitor opened this page directly (the router has not
+    // finished a navigation yet); back and forward keep the router's own restore.
+    const openedHere = !inject(Router).navigated;
     inject(DestroyRef).onDestroy(() => {
       page?.destroy();
+      if (jump) cancelAnimationFrame(jump); // never set during prerender
       scroller.setOffset([0, 0]);
     });
 
@@ -88,9 +93,19 @@ export class OregonHealthPlanComponent {
     // explainer's sections have less top padding than the site's, so without
     // an offset a heading lands under the fixed navbar (two rows on phones).
     // Set for this page only; the site default is put back on leaving.
+    // A section link (#calculator) would otherwise land the section's own top
+    // padding below the navbar too, so its heading sits ~90px down; the offset
+    // drops that padding so the heading, not the section box, lands under the bar.
     scroller.setOffset(() => {
-      const nav = host.ownerDocument.querySelector('.malcom-navbar');
-      return [0, nav ? Math.ceil(nav.getBoundingClientRect().bottom) + 16 : 0];
+      const doc = host.ownerDocument;
+      const nav = doc.querySelector('.malcom-navbar');
+      const below = nav ? Math.ceil(nav.getBoundingClientRect().bottom) + 16 : 0;
+      const id = hashId(doc);
+      const target = id ? doc.getElementById(id) : null;
+      const pad = target?.matches('.xp-section')
+        ? parseFloat(doc.defaultView?.getComputedStyle(target).paddingTop ?? '') || 0
+        : 0;
+      return [0, Math.max(0, below - pad)];
     });
 
     // The site's light and dark switch drives the page and both calculators.
@@ -104,6 +119,22 @@ export class OregonHealthPlanComponent {
       const root = host.querySelector<HTMLElement>('.uhp-page');
       if (!root) return;
       page = enhanceExplainer(root, { theme: this.theme() });
+      // On a direct load the browser jumps to the hash before the calculator
+      // is built, and building it changes its height, which moves every later
+      // section. Jump again once the calculator has been built.
+      const id = openedHere ? hashId(host.ownerDocument) : '';
+      if (id && host.ownerDocument.getElementById(id)) {
+        jump = requestAnimationFrame(() => scroller.scrollToAnchor(id));
+      }
     });
+  }
+}
+
+/** The id named by the address's hash; a malformed escape gives none. */
+function hashId(doc: Document): string {
+  try {
+    return decodeURIComponent(doc.location.hash.slice(1));
+  } catch {
+    return '';
   }
 }
