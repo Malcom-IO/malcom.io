@@ -45,7 +45,9 @@ app-oregon-health-plan {
 app-oregon-health-plan .uhp-host {
   padding-top: 6.25rem;
 }
-app-oregon-health-plan .uhp-page :is(section, h2, h3)[id] {
+// Sections are left out: the explainer (1.4.2+) sets their margin against
+// their own top padding, so the heading, not the box, clears the bar.
+app-oregon-health-plan .uhp-page :is(h2, h3)[id] {
   scroll-margin-top: 6rem;
 }
 
