@@ -60,16 +60,20 @@ const HEALTH_CARE_PATHS = ['/health-care', '/oregon-universal-health-plan'];
           </ul>
         </div>
         @if (open()) {
+          <!-- Dims the page so the panel reads as a menu on top of it; a tap closes. -->
+          <div class="site-menu-scrim d-md-none" aria-hidden="true" (click)="close()"></div>
           <div id="site-menu" class="site-menu d-md-none">
             <ul class="container list-unstyled">
-              <li><a [routerLink]="['/']" fragment="products" (click)="closeAndFocus()">Products</a></li>
+              <li><a [routerLink]="['/']" fragment="products" (click)="closeAndFocus()"
+                  >Products<span class="menu-chevron" aria-hidden="true">&rsaquo;</span></a
+                ></li>
               <li>
                 <a
                   routerLink="/health-care"
                   [class.active]="inHealthCare"
                   [attr.aria-current]="inHealthCare ? 'true' : null"
                   (click)="closeAndFocus()"
-                  >Health care ideas</a
+                  >Health care ideas<span class="menu-chevron" aria-hidden="true">&rsaquo;</span></a
                 >
               </li>
               <li>
