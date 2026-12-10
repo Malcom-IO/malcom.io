@@ -519,12 +519,6 @@ a {
   }
 }
 
-// The navbar is two rows tall below lg; give the sources strip room under it.
-@media screen and (max-width: 991.98px) {
-  .uhp-hero {
-    padding-top: 10rem;
-  }
-}
 
 // Example households: a name with its particulars underneath.
 .uhp-household-detail {
