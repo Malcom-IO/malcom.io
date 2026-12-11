@@ -18,6 +18,18 @@ interface Bars {
   rows: { label: string; value: string; percent: number; tone: 'good' | 'warn' | 'plain' }[];
 }
 
+/** One bill, set against the first five decisions. */
+interface Comparison {
+  name: string;
+  from: string;
+  href: string;
+  runs: string;
+  pays: string;
+  mustTake: string;
+  whoBuys: string;
+  ownWay: string;
+}
+
 interface Decision {
   title: string;
   bars?: Bars;
@@ -64,7 +76,61 @@ const CBO_2021: Source = { label: 'CBO, 2021', href: 'https://www.cbo.gov/public
   templateUrl: './public-option.component.html',
 })
 export class PublicOptionComponent {
-  readonly updated = 'December 2, 2026';
+  readonly updated = 'December 11, 2026';
+
+  /** Bills in the 2025-2026 Congress, by the first five decisions. */
+  readonly comparisons: Comparison[] = [
+    {
+      name: 'Choose Medicare Act',
+      from: 'Senator Merkley of Oregon, 2025',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s2032is/html/BILLS-119s2032is.htm',
+      runs: 'The federal health department, as a new Medicare Part E',
+      pays: 'Negotiated: no lower than Medicare, no higher than the marketplace average',
+      mustTake: 'Yes, if they take Medicare',
+      whoBuys: 'People not on Medicare or Medicaid, and employers of any size',
+      ownWay: 'Premiums cover it, after $2 billion to start',
+    },
+    {
+      name: 'Medicare-X Choice Act',
+      from: 'Senator Bennet of Colorado, 2025',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3369is/html/BILLS-119s3369is.htm',
+      runs: 'The federal health department',
+      pays: 'Medicare’s rates, up to 50% more in rural areas',
+      mustTake: 'Yes, if they take Medicare',
+      whoBuys: 'People buying their own coverage, and small employers',
+      ownWay: 'Premiums cover it, after $1 billion to start',
+    },
+    {
+      name: 'Medicare at 50 Act',
+      from: 'Senator Baldwin of Wisconsin, 2026',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5700is/html/BILLS-119s5700is.htm',
+      runs: 'Medicare itself',
+      pays: 'Medicare’s rates',
+      mustTake: 'Those who take Medicare',
+      whoBuys: 'People aged 50 to 64',
+      ownWay: 'Premiums set to the average cost, in a fund of their own',
+    },
+    {
+      name: 'State Public Option Act',
+      from: 'Senator Schatz of Hawaii, 2025',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s2073is/html/BILLS-119s2073is.htm',
+      runs: 'Each state, through Medicaid',
+      pays: 'Medicaid’s rates, with primary care at Medicare’s',
+      mustTake: 'Not set in the bill',
+      whoBuys: 'State residents without other coverage',
+      ownWay: 'Premiums capped at 8.5% of income; the public pays the rest',
+    },
+    {
+      name: 'Medicare for All Act',
+      from: 'Senator Sanders of Vermont, 2025',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s1506is/html/BILLS-119s1506is.htm',
+      runs: 'The federal health department',
+      pays: 'Yearly budgets for hospitals, and a fee schedule based on Medicare’s',
+      mustTake: 'Providers sign an agreement and cannot bill patients extra',
+      whoBuys: 'Everyone is covered by the fourth year; a buy-in and a marketplace plan come first',
+      ownWay: 'No premiums; paid from public funds',
+    },
+  ];
 
   readonly decisions: Decision[] = [
     {
@@ -73,11 +139,11 @@ export class PublicOptionComponent {
       options: [
         {
           name: 'A federal plan.',
-          text: "Run by the Department of Health and Human Services, as in the House's 2009 bill.",
+          text: "Run by the Department of Health and Human Services, as in the House's 2009 bill and in the Choose Medicare Act from Senator Jeff Merkley of Oregon.",
         },
         {
           name: 'Medicare, opened up.',
-          text: 'To people aged 50 to 64, as in the Medicare at 50 Act.',
+          text: 'To people aged 50 to 64, as in the Medicare at 50 Act from Senator Tammy Baldwin of Wisconsin.',
         },
         {
           name: 'State rules for private plans.',
@@ -91,10 +157,8 @@ export class PublicOptionComponent {
           label: 'H.R. 3962, sections 321 and 322',
           href: 'https://www.govinfo.gov/content/pkg/BILLS-111hr3962eh/html/BILLS-111hr3962eh.htm',
         },
-        {
-          label: 'Medicare at 50 Act',
-          href: 'https://www.govinfo.gov/content/pkg/BILLS-117s1279is/xml/BILLS-117s1279is.xml',
-        },
+        { label: 'Choose Medicare Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s2032is/html/BILLS-119s2032is.htm' },
+        { label: 'Medicare at 50 Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5700is/html/BILLS-119s5700is.htm' },
       ],
       glow: 'glow-left',
     },
@@ -168,7 +232,7 @@ export class PublicOptionComponent {
           text: 'People buying their own coverage, as in the 2009 bill, which also let some employers send their workers there.',
         },
         { name: 'People aged 50 to 64.', text: 'As in Medicare buy-in bills.' },
-        { name: 'Employers too.', text: 'Any employer could offer it to its workers.' },
+        { name: 'Employers too.', text: 'Any employer could offer it to its workers, as in the Choose Medicare Act.' },
       ],
       figure: '$155 billion',
       why: "in added federal deficits over 2026 to 2031, CBO estimated, to lower Medicare's age to 60.",
@@ -252,7 +316,7 @@ export class PublicOptionComponent {
         },
         {
           label: 'Getting it back',
-          text: 'A state needs a federal waiver to get that money back.',
+          text: 'A state needs a federal waiver to get that money back. The waiver is section 1332 of the Affordable Care Act, which Senator Ron Wyden of Oregon wrote.',
         },
       ],
       figure: '$307 million',
@@ -262,6 +326,10 @@ export class PublicOptionComponent {
         {
           label: 'CMS letter to Colorado, 2026',
           href: 'https://www.cms.gov/files/document/1332-co-2026-ptf-letter.pdf',
+        },
+        {
+          label: 'Senator Wyden, on section 1332',
+          href: 'https://www.finance.senate.gov/ranking-members-news/wyden-statement-on-1332-waiver-rule-from-hhs',
         },
       ],
       glow: 'glow-left',

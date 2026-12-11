@@ -170,6 +170,51 @@
     </div>
   </section>
 
+  <section class="section pt-0" id="bills">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">How this compares with the law and with bills in Congress</h2>
+        <p class="hc-intro">
+          I have found no bill that requires a provider to join the network or to answer.
+          The bills below work on matching, privacy and security.
+        </p>
+        <div class="brand-card glow glow-blue glow-tl edge-top hc-panel">
+          <table class="hc-compare">
+            <thead>
+              <tr>
+                <th scope="col">Change</th>
+                <th scope="col">Required today</th>
+                <th scope="col">What I would add</th>
+                <th scope="col">Bills in Congress</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of comparisons; track c.change) {
+                <tr>
+                  <th scope="row">
+                    {{ c.change }}
+                    <span>
+                      @for (s of c.sources; track s.label; let last = $last) {
+                        <a class="hc-source" [href]="s.href">{{ s.label }}</a>@if (!last) {, }
+                      }
+                    </span>
+                  </th>
+                  <td data-label="Required today">{{ c.today }}</td>
+                  <td data-label="What I would add">{{ c.mine }}</td>
+                  <td data-label="Bills in Congress">{{ c.bills }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="hc-next">
+          Every bill here expires when this Congress ends on January 3, 2027, and would
+          have to be introduced again.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="section pt-0" id="gaps">
     <div class="container">
       <div class="hc-wide">

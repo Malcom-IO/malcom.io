@@ -70,7 +70,7 @@ const CHOOSE_MEDICARE: Source = {
   templateUrl: './medicare-step-up.component.html',
 })
 export class MedicareStepUpComponent {
-  readonly updated = 'December 7, 2026';
+  readonly updated = 'December 11, 2026';
 
   /** Earlier proposals, set against this one. No href marks this page's own row. */
   readonly comparisons: Comparison[] = [
@@ -84,7 +84,7 @@ export class MedicareStepUpComponent {
     },
     {
       name: 'Choose Medicare Act',
-      from: 'Senate, 2025',
+      from: 'Senator Merkley of Oregon, 2025',
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119s2032is/html/BILLS-119s2032is.htm',
       buyIn: 'Yes, called Part E',
       limit: 'Yes, $6,700',
@@ -93,25 +93,52 @@ export class MedicareStepUpComponent {
     },
     {
       name: 'Medicare-X Choice Act',
-      from: 'Senate, 2025',
+      from: 'Senator Bennet of Colorado, 2025',
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3369is/html/BILLS-119s3369is.htm',
       buyIn: 'Yes, on the marketplaces',
-      limit: 'No',
+      limit: 'Not for standard Medicare',
       medigap: 'Untouched',
       advantage: 'Untouched',
     },
     {
       name: 'Medicare at 50 Act',
-      from: 'Senate, 2021',
-      href: 'https://www.govinfo.gov/content/pkg/BILLS-117s1279is/xml/BILLS-117s1279is.xml',
+      from: 'Senator Baldwin of Wisconsin, 2026',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5700is/html/BILLS-119s5700is.htm',
       buyIn: 'Yes, ages 50 to 64',
       limit: 'No',
       medigap: 'Guaranteed for buy-in members',
       advantage: 'Open to buy-in members',
     },
     {
+      name: 'Medicare Expansion and Lowering Costs Now Act',
+      from: 'Representative Krishnamoorthi of Illinois, 2026',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr7909ih/html/BILLS-119hr7909ih.htm',
+      buyIn: 'Yes, ages 50 to 64',
+      limit: 'No, but a public add-on covers most cost sharing',
+      medigap: 'Guaranteed for buy-in members when they sign up',
+      advantage: 'Open to buy-in members',
+    },
+    {
+      name: 'Medicare Cost Cap Act',
+      from: 'Senator Blunt Rochester of Delaware, with Senators Wyden and Merkley of Oregon, 2026',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s4886is/html/BILLS-119s4886is.htm',
+      buyIn: 'No',
+      limit: 'Yes, $5,000 from 2028, in standard Medicare',
+      medigap: 'Untouched',
+      advantage: 'Untouched',
+    },
+    {
+      name: 'Medicare for All Act',
+      from: 'Senator Sanders of Vermont, 2025',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s1506is/html/BILLS-119s1506is.htm',
+      buyIn: 'Yes, at 55, then 45, then 35, over three years; everyone is covered in the fourth',
+      limit: '$1,500 during those years, then almost no cost sharing',
+      medigap: 'Guaranteed during those years',
+      advantage: 'Ends, along with private coverage that duplicates it',
+    },
+    {
       name: 'Medicare for America Act',
-      from: 'House, 2019',
+      from: 'Representative DeLauro of Connecticut, 2019; brought back in 2026',
       href: 'https://www.govinfo.gov/content/pkg/BILLS-116hr2452ih/html/BILLS-116hr2452ih.htm',
       buyIn: 'Yes, and it enrolls many people automatically',
       limit: 'Up to $3,500, by income',
@@ -141,10 +168,12 @@ export class MedicareStepUpComponent {
         },
       ],
       figure: '$9,250',
-      why: "is the most a Medicare Advantage plan may leave a member owing for in-network care in 2026. The average plan's limit is $5,421. A Senate bill would set $6,700 for standard Medicare.",
+      why: "is the most a Medicare Advantage plan may leave a member owing for in-network care in 2026. The average plan's limit is $5,421. Two Senate bills would put a limit in standard Medicare: $5,000 from 2028 in the Medicare Cost Cap Act, whose sponsors include Senators Ron Wyden and Jeff Merkley of Oregon, and $6,700 in Senator Merkley's Choose Medicare Act. Senator Bernie Sanders of Vermont has a bill to add dental, hearing and vision.",
       sources: [
         KFF_MA_BENEFITS,
         CHOOSE_MEDICARE,
+        { label: 'Medicare Cost Cap Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s4886is/html/BILLS-119s4886is.htm' },
+        { label: 'Dental, hearing and vision bill', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s939is/html/BILLS-119s939is.htm' },
         { label: 'Medicare.gov, costs', href: 'https://www.medicare.gov/basics/costs/medicare-costs' },
         { label: 'Medicare.gov, dental', href: 'https://www.medicare.gov/coverage/dental-services' },
         { label: 'eye exams', href: 'https://www.medicare.gov/coverage/eye-exams-routine' },
@@ -165,6 +194,10 @@ export class MedicareStepUpComponent {
           text: 'In most states a Medigap insurer can turn you down for being sick, outside a few sign-up windows.',
         },
         { label: 'The difference', text: 'Medicare Step-Up cannot.' },
+        {
+          label: 'Closest bill',
+          text: 'The Close the Medigap Act, from Representative Lloyd Doggett of Texas, would make Medigap insurers sell to everyone on Medicare. It is not law and has not had a vote.',
+        },
       ],
       figure: '4 states',
       why: 'make Medigap insurers sell to everyone 65 and over, all year or once a year: Connecticut, Maine, Massachusetts and New York. The average Medigap policy cost $244 a month in 2025.',
@@ -181,6 +214,7 @@ export class MedicareStepUpComponent {
           label: 'Medicare.gov, buying Medigap',
           href: 'https://www.medicare.gov/health-drug-plans/medigap/ready-to-buy',
         },
+        { label: 'Close the Medigap Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr610ih/html/BILLS-119hr610ih.htm' },
       ],
       glow: 'glow-teal glow-tl',
     },
@@ -236,7 +270,7 @@ export class MedicareStepUpComponent {
         },
         {
           label: 'Medicare at 50 Act',
-          href: 'https://www.govinfo.gov/content/pkg/BILLS-117s1279is/xml/BILLS-117s1279is.xml',
+          href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5700is/html/BILLS-119s5700is.htm',
         },
         CHOOSE_MEDICARE,
         {

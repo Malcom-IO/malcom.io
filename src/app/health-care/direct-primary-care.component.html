@@ -223,6 +223,56 @@
     </div>
   </section>
 
+  <section class="section pt-0" id="bills">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">How this compares with bills in Congress</h2>
+        <p class="hc-intro">
+          Each bill below does one piece of this. None of them lowers a premium for people
+          with a membership or tells a plan to honor a membership doctor's orders. The Pay
+          PCPs Act goes the other way from my one rule: the plan pays the practice.
+        </p>
+        <div class="brand-card glow glow-blue glow-tl edge-top hc-panel">
+          <table class="hc-compare">
+            <thead>
+              <tr>
+                <th scope="col">Bill or law</th>
+                <th scope="col">Who pays the practice</th>
+                <th scope="col">Who it reaches</th>
+                <th scope="col">The plan's premium</th>
+                <th scope="col">The doctor's orders</th>
+                <th scope="col">Limit on the fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of comparisons; track c.name) {
+                <tr [class.hc-compare-own]="!c.href">
+                  <th scope="row">
+                    @if (c.href) {
+                      <a class="hc-source" [href]="c.href">{{ c.name }}</a>
+                    } @else {
+                      {{ c.name }}
+                    }
+                    <span>{{ c.from }}</span>
+                  </th>
+                  <td data-label="Who pays the practice">{{ c.pays }}</td>
+                  <td data-label="Who it reaches">{{ c.reaches }}</td>
+                  <td data-label="Premium">{{ c.premium }}</td>
+                  <td data-label="Orders">{{ c.orders }}</td>
+                  <td data-label="Fee limit">{{ c.feeLimit }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="hc-next">
+          Every bill here that has not become law expires when this Congress ends on
+          January 3, 2027, and would have to be introduced again.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="section pt-0" id="against">
     <div class="container">
       <div class="hc-wide">
