@@ -26,6 +26,15 @@ interface Topic {
   sources: Source[];
 }
 
+/** One change set beside today's law and the bills in Congress. */
+interface Comparison {
+  change: string;
+  today: string;
+  mine: string;
+  bills: string;
+  sources: Source[];
+}
+
 interface Part {
   title: string;
   /** One sentence, then the details as short labeled points. */
@@ -63,7 +72,7 @@ const HOSPITALS_2025: Source = {
   templateUrl: './health-records.component.html',
 })
 export class HealthRecordsComponent {
-  readonly updated = 'December 7, 2026';
+  readonly updated = 'December 11, 2026';
 
   readonly parts: Part[] = [
     {
@@ -162,8 +171,8 @@ export class HealthRecordsComponent {
           text: 'I would test every record system against one matching standard.',
         },
         {
-          label: 'A House bill',
-          text: 'A 2025 House bill, the MATCH IT Act, would standardize the patient details that systems record and define how a match rate is measured.',
+          label: 'Closest bill',
+          text: 'Not law, and narrower than this. The MATCH IT Act would standardize the patient details that systems record and define how a match rate is measured. Representatives Mike Kelly of Pennsylvania and Bill Foster of Illinois brought it in the House in 2025. Senators Mark Warner of Virginia and Jim Banks of Indiana brought it in the Senate in August 2026. It creates no patient number and leaves the ban alone.',
         },
       ],
       figure: '50%',
@@ -179,8 +188,50 @@ export class HealthRecordsComponent {
           label: 'MATCH IT Act sponsors, 2025',
           href: 'https://kelly.house.gov/media/press-releases/reps-kelly-foster-reintroduce-match-it-act-streamline-americans-health-care',
         },
+        { label: 'Senate MATCH IT Act, 2026', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5246is/html/BILLS-119s5246is.htm' },
       ],
       glow: 'glow-teal glow-br',
+    },
+  ];
+
+  /** Each change beside what the law requires now and what bills in Congress would add. */
+  readonly comparisons: Comparison[] = [
+    {
+      change: '1. A valid request gets an answer',
+      today:
+        'Patients have a right to a copy within 30 days. Blocking exchange is barred, but nobody has to join the network or answer.',
+      mine: 'Every provider joins and answers every approved kind of request.',
+      bills:
+        'None requires joining or answering. Senator Bill Cassidy of Louisiana’s privacy bill writes rules for apps and other holders of health data that today’s privacy law does not cover, including a patient’s right to send that data on to someone they choose.',
+      sources: [
+        { label: 'Patient access rule', href: 'https://www.law.cornell.edu/cfr/text/45/164.524' },
+        { label: 'Blocking law', href: 'https://www.law.cornell.edu/uscode/text/42/300jj-52' },
+        { label: 'Health Information Privacy Reform Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3097rs/html/BILLS-119s3097rs.htm' },
+      ],
+    },
+    {
+      change: '2. An independent body decides who is valid',
+      today: 'The network’s operator and the federal health IT office approve networks. Disputes go to a council of members.',
+      mine: 'A body that sells no record system vets requesters. Fees stay at cost.',
+      bills:
+        'None creates such a body. The Cassidy bill would put apps and data brokers under privacy rules like the ones hospitals follow. The Warner and Wyden bill adds security audits.',
+      sources: [
+        { label: 'Federal rule, 2024', href: 'https://www.govinfo.gov/content/pkg/FR-2024-12-16/html/2024-29163.htm' },
+        { label: 'Health Information Privacy Reform Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3097rs/html/BILLS-119s3097rs.htm' },
+        { label: 'Warner and Wyden bill', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5443is/html/BILLS-119s5443is.htm' },
+      ],
+    },
+    {
+      change: '3. One reliable way to match a patient',
+      today: 'No standard. Each year’s spending law bars work on a national patient number.',
+      mine: 'Lift the ban, and test every record system against one matching standard.',
+      bills:
+        'The MATCH IT Act defines a match rate, sets the patient details to record and pays a Medicare bonus for a 90% match rate. It does not lift the ban.',
+      sources: [
+        { label: '2026 spending law, section 510', href: 'https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm' },
+        { label: 'House MATCH IT Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr2002ih/html/BILLS-119hr2002ih.htm' },
+        { label: 'Senate MATCH IT Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5246is/html/BILLS-119s5246is.htm' },
+      ],
     },
   ];
 
@@ -290,8 +341,10 @@ export class HealthRecordsComponent {
         'One company admitted requesting records as treatment and passing them to law firms, and agreed to a permanent ban from requesting records on both networks. It neither admitted nor denied the rest.',
         'Health Gorilla calls the suit "an attack on interoperability," the trade’s word for record sharing. I have found no ruling on its request to end the case.',
         'More kinds of request that must be answered means more to abuse, so this plan needs audits and penalties I have not designed.',
+        'A September 2026 bill from Senators Mark Warner of Virginia and Ron Wyden of Oregon would set required security standards and audits for health data.',
       ],
       sources: [
+        { label: 'Warner and Wyden bill, 2026', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5443is/html/BILLS-119s5443is.htm' },
         {
           label: 'TechTarget, 2026',
           href: 'https://www.techtarget.com/searchhealthit/feature/Epic-v-Health-Gorilla-The-legal-battle-and-its-implications-explained',
@@ -320,8 +373,15 @@ export class HealthRecordsComponent {
       points: [
         'I have not said who is liable when a required answer is misused.',
         'I have not said whether a patient can opt out of sharing.',
+        'Senator Ron Wyden of Oregon has pressed this point. In December 2025 he asked ten makers of record systems to let patients see and control who opens their records.',
+        'A duty to answer and a patient’s control over who sees the record pull against each other. I have not settled that.',
       ],
-      sources: [],
+      sources: [
+        {
+          label: 'Senator Wyden, December 2025',
+          href: 'https://www.finance.senate.gov/ranking-members-news/wyden-calls-on-health-tech-companies-to-add-privacy-features-letting-patients-view-and-control-access-to-their-medical-records',
+        },
+      ],
     },
     {
       title: 'Privacy laws that hold data back on purpose',

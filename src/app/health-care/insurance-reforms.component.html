@@ -63,6 +63,9 @@
               @if (r.credit) {
                 <p class="hc-credit"><strong>Credit.</strong> {{ r.credit }}</p>
               }
+              @if (r.congress) {
+                <p class="hc-credit"><strong>Closest bill.</strong> {{ r.congress }}</p>
+              }
               @if (r.exception; as ex) {
                 <div class="hc-credit hc-credit--mine">
                   <p class="mb-2"><strong>Exception.</strong> {{ ex.intro }}</p>
@@ -95,6 +98,50 @@
           a co-founder of Cost Plus Drugs, and Wendell Potter, a former Cigna executive, on
           <a [href]="episode">The Weekly Show with Jon Stewart</a>, posted December 2, 2026,
           and the bills named on each card. I checked the numbers and added the case against.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="bills">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">The closest bills, and how far each one goes</h2>
+        <p class="hc-intro">
+          No bill does any of the ten for the whole industry. The closest ones are below.
+          Most stop at Medicare Advantage, most are not law, and I have found no bill at
+          all for change 5, and no stand-alone one for change 1. Oregon's two senators are on several of them.
+        </p>
+        <div class="brand-card glow glow-blue glow-tl edge-top hc-panel">
+          <table class="hc-compare">
+            <thead>
+              <tr>
+                <th scope="col">Bill or law</th>
+                <th scope="col">Change</th>
+                <th scope="col">What it shares with mine</th>
+                <th scope="col">Where mine goes further</th>
+                <th scope="col">Who it covers</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of comparisons; track c.bill) {
+                <tr>
+                  <th scope="row">
+                    <a class="hc-source" [href]="c.href">{{ c.bill }}</a>
+                    <span>{{ c.from }}</span>
+                  </th>
+                  <td data-label="Change">{{ c.change }}</td>
+                  <td data-label="Shares">{{ c.shares }}</td>
+                  <td data-label="Mine goes further">{{ c.further }}</td>
+                  <td data-label="Covers">{{ c.covers }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="hc-next">
+          Every bill here that has not become law expires when this Congress ends on
+          January 3, 2027, and would have to be introduced again.
         </p>
       </div>
     </div>

@@ -36,6 +36,19 @@ interface PriceRow {
   medicare: string;
 }
 
+/** One bill or law set beside this page's proposal. No href marks this page's own row. */
+interface Comparison {
+  name: string;
+  /** Who wrote it, and when. */
+  from: string;
+  href?: string;
+  pays: string;
+  reaches: string;
+  premium: string;
+  orders: string;
+  feeLimit: string;
+}
+
 interface Part {
   title: string;
   /** One sentence, then the details as short labeled points. */
@@ -99,7 +112,7 @@ const MEDICARE_FEES: Source = {
   templateUrl: './direct-primary-care.component.html',
 })
 export class DirectPrimaryCareComponent {
-  readonly updated = 'December 9, 2026';
+  readonly updated = 'December 11, 2026';
   readonly milliman = MILLIMAN;
   readonly hint = HINT;
   readonly aafp = AAFP;
@@ -136,13 +149,23 @@ export class DirectPrimaryCareComponent {
         },
       ],
       credit:
-        'Since January 2026, federal law lets you pair a membership of up to $150 a month ' +
-        'with a health savings account, a tax-free account for medical costs. That ended a ' +
+        'Since January 2026, federal law lets you pair a membership of up to $150 a month, ' +
+        'or $300 when it covers more than one person, with a health savings account, a ' +
+        'tax-free account for medical costs. The limits rise with inflation. That ended a ' +
         'rule that barred people with a membership from putting money in one. It did not ' +
-        'end paying twice.',
+        'end paying twice. The change spent a decade as a bill, the Primary Care Enhancement ' +
+        'Act, led in the Senate since 2015 by Senator Bill Cassidy of Louisiana. Former ' +
+        'Representative Earl Blumenauer of Oregon carried it in the House from 2019.',
       figure: '$99',
       why: 'a month was the median fee people paid on their own in 2025. That is from Hint Health, which sells software to these practices, and covers 2,700 clinicians and 1.4 million members. Counting only primary care doctors’ services, the country spends roughly $25 to $60 a month per person, depending on the measure.',
-      sources: [HINT, IRS, MEPS, NHE],
+      sources: [
+        HINT,
+        IRS,
+        { label: 'Primary Care Enhancement Act, 2019', href: 'https://www.govinfo.gov/content/pkg/BILLS-116hr3708ih/html/BILLS-116hr3708ih.htm' },
+        { label: 'Primary Care Enhancement Act, 2025', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s1719is/html/BILLS-119s1719is.htm' },
+        MEPS,
+        NHE,
+      ],
       glow: 'glow-left',
     },
     {
@@ -167,9 +190,13 @@ export class DirectPrimaryCareComponent {
         },
       ],
       credit:
-        'A bill from Senator Marsha Blackburn would say plainly that Medicaid, the public ' +
-        'program for people with low incomes, may use direct primary care. Today the law ' +
-        'does not clearly allow it.',
+        'A bill from Senator Marsha Blackburn of Tennessee, the Medicaid Primary Care ' +
+        'Improvement Act, would say plainly that Medicaid, the public program for people ' +
+        'with low incomes, may use direct primary care. Today the law does not clearly ' +
+        'allow it. The House passed an earlier version in March 2024 and the Senate did ' +
+        'not take it up. The House bill in this Congress is from Representatives Dan ' +
+        'Crenshaw of Texas and Kim Schrier of Washington. Under these bills the state ' +
+        'pays the practice. Here the money goes to the patient\u2019s account.',
       figure: '8.3%',
       why: 'lower expected medical costs than their coworkers is what members had in the best study so far, by the kind of risk score insurers use. Its authors say the model tends to draw healthier patients when an employer offers it as a choice. An allowance is how people with less money and more illness get in.',
       sources: [
@@ -178,6 +205,8 @@ export class DirectPrimaryCareComponent {
           label: 'Medicaid bill, S. 3298',
           href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3298is/html/BILLS-119s3298is.htm',
         },
+        { label: 'House bill, H.R. 1162', href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr1162ih/html/BILLS-119hr1162ih.htm' },
+        { label: 'House-passed bill, 2024', href: 'https://www.govinfo.gov/content/pkg/BILLS-118hr3836rfs/html/BILLS-118hr3836rfs.htm' },
       ],
       glow: 'glow-blue glow-tl',
     },
@@ -229,9 +258,11 @@ export class DirectPrimaryCareComponent {
       ],
       credit:
         'Letting a patient and a doctor make this agreement one patient at a time, without ' +
-        'the doctor opting out, was proposed by Senators Rand Paul and Lisa Murkowski in ' +
-        'the Medicare Patient Empowerment Act of 2023. Senator Paul has a related bill in ' +
-        'this Congress.',
+        'the doctor opting out, was proposed by Senators Rand Paul of Kentucky and Lisa ' +
+        'Murkowski of Alaska in the Medicare Patient Empowerment Act of 2023. They brought ' +
+        'it back in May 2026 as the Legalizing Premium Health Care Act. One difference: ' +
+        'under their bill the patient can still claim Medicare\u2019s usual payment for ' +
+        'the care. Here the plan pays nothing for it.',
       figure: '2 years',
       why: 'is how long a doctor\u2019s opt-out from Medicare lasts. It renews automatically, and during it the doctor cannot bill Medicare for any patient, except for emergency or urgent care.',
       sources: [
@@ -245,10 +276,7 @@ export class DirectPrimaryCareComponent {
           label: 'Medicare Patient Empowerment Act, 2023',
           href: 'https://www.govinfo.gov/content/pkg/BILLS-118s3403is/html/BILLS-118s3403is.htm',
         },
-        {
-          label: 'Senator Paul, on his 2026 bill',
-          href: 'https://www.paul.senate.gov/dr-rand-paul-introduces-the-legalizing-premium-health-care-act/',
-        },
+        { label: 'Legalizing Premium Health Care Act, 2026', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s4583is/html/BILLS-119s4583is.htm' },
       ],
       glow: 'glow-rose glow-tl',
     },
@@ -266,8 +294,13 @@ export class DirectPrimaryCareComponent {
         },
       ],
       credit:
-        'The ownership rule comes from bills by Senators Elizabeth Warren and Josh Hawley. ' +
-        'It is change 8 in my list of changes to medical insurance.',
+        'The ownership rule comes from the Break Up Big Medicine Act, a 2026 bill by ' +
+        'Senators Elizabeth Warren of Massachusetts and Josh Hawley of Missouri. It covers ' +
+        'insurers, drug benefit managers and drug wholesalers. It does not cover ' +
+        'investors. A September 2026 bill reaches outside owners of any kind: the Stop Corporate Takeovers of ' +
+        'Physicians Act, from Senator Warren with Senators Ron Wyden and Jeff Merkley of ' +
+        'Oregon, and from Representative Val Hoyle of Oregon in the House. The ' +
+        'ownership rule is change 8 in my list of changes to medical insurance.',
       figure: '84% to 60%',
       why: 'is how far independent ownership fell between 2018 and 2023 among practices that charge a membership or retainer fee, in a study by Jane Zhu and colleagues. More of them now belong to outside owners.',
       sources: [
@@ -275,6 +308,8 @@ export class DirectPrimaryCareComponent {
           label: 'Harvard Medical School, on the study',
           href: 'https://hms.harvard.edu/news/how-much-are-concierge-medicine-direct-primary-care-growing',
         },
+        { label: 'Break Up Big Medicine Act, 2026', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3822is/html/BILLS-119s3822is.htm' },
+        { label: 'Stop Corporate Takeovers of Physicians Act, 2026', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5419is/html/BILLS-119s5419is.htm' },
       ],
       glow: 'glow-violet glow-left',
     },
@@ -295,6 +330,14 @@ export class DirectPrimaryCareComponent {
           text: 'A doctor and two nurse practitioners might care for 1,500 to 2,000 people. That is about 600 each, not 500 per doctor, and it still takes many more clinicians than the country has.',
         },
       ],
+      credit:
+        'The closest bills are narrower, and none is law. In 2023 Senators Bernie Sanders of Vermont and Roger ' +
+        'Marshall of Kansas proposed more money for health centers, the National Health ' +
+        'Service Corps and teaching health centers. It cleared committee and went no ' +
+        'further. A 2025 bill led by Senators John Boozman of Arkansas and Raphael ' +
+        'Warnock of Georgia would add up to 14,000 residency places over seven years. ' +
+        'In December 2026 Senator Sanders said he will bring a primary care bill in the ' +
+        'next Congress.',
       figure: '500',
       why: 'patients per doctor, about, is what family physicians reported in a 2026 survey about this model. About half of them were in membership practices. Conventional doctors often carry 2,000 or more. One federal projection puts the country about 109,000 primary care doctors short by 2039.',
       sources: [
@@ -303,6 +346,12 @@ export class DirectPrimaryCareComponent {
         {
           label: "Federal projection, reported by Becker's",
           href: 'https://www.beckershospitalreview.com/workforce/physician-shortage-to-top-208000-by-2039-hrsa/',
+        },
+        { label: 'Primary care and workforce bill, 2023', href: 'https://www.govinfo.gov/content/pkg/BILLS-118s2840rs/html/BILLS-118s2840rs.htm' },
+        { label: 'Residency places bill, 2025', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s2439is/html/BILLS-119s2439is.htm' },
+        {
+          label: 'Senator Sanders, December 2026',
+          href: 'https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-wyden-announce-joint-support-for-medicare-for-all-hearings-holding-pharmaceutical-and-insurance-ceos-accountable/',
         },
       ],
       glow: 'glow-amber glow-bl',
@@ -410,6 +459,59 @@ export class DirectPrimaryCareComponent {
         { label: 'Cost Plus Drugs, on its prices', href: 'https://costplusdrugs.com/faq/' },
       ],
       glow: 'glow-teal glow-tl',
+    },
+  ];
+
+  /** Bills and law set beside this page. No href marks this page's own row. */
+  readonly comparisons: Comparison[] = [
+    {
+      name: 'This page',
+      from: 'My proposal',
+      pays: 'The patient, or a public allowance in the patient\u2019s account',
+      reaches: 'Anyone in a public plan',
+      premium: 'Lower for members',
+      orders: 'Covered',
+      feeLimit: 'None',
+    },
+    {
+      name: 'Health savings account rule',
+      from: 'Law since January 2026',
+      href: 'https://www.irs.gov/pub/irs-drop/n-26-05.pdf',
+      pays: 'The patient, or the patient\u2019s account',
+      reaches: 'People with a high-deductible plan',
+      premium: 'No change',
+      orders: 'Not addressed',
+      feeLimit: '$150 a month, $300 for more than one person',
+    },
+    {
+      name: 'Medicaid Primary Care Improvement Act',
+      from: 'Senator Blackburn; Representatives Crenshaw and Schrier, 2025',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3298is/html/BILLS-119s3298is.htm',
+      pays: 'State Medicaid, a fixed fee',
+      reaches: 'People on Medicaid, if their state chooses',
+      premium: 'No change',
+      orders: 'Not addressed',
+      feeLimit: 'None',
+    },
+    {
+      name: 'Legalizing Premium Health Care Act',
+      from: 'Senators Paul and Murkowski, 2026',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s4583is/html/BILLS-119s4583is.htm',
+      pays: 'The patient, who can still claim Medicare\u2019s payment',
+      reaches: 'People on Medicare, but not those also on Medicaid',
+      premium: 'No change',
+      orders: 'Not addressed',
+      feeLimit: 'None',
+    },
+    {
+      name: 'Pay PCPs Act',
+      from: 'Senators Whitehouse and Cassidy, 2026',
+      href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5269is/html/BILLS-119s5269is.htm',
+      pays: 'Medicare, which could pay part monthly and part per visit',
+      reaches: 'People in standard Medicare',
+      premium: 'No change',
+      orders: 'Not addressed',
+      feeLimit: 'Does not apply',
     },
   ];
 

@@ -128,6 +128,55 @@
     </div>
   </section>
 
+  <section class="section pt-0" id="bills">
+    <div class="container">
+      <div class="hc-wide">
+        <h2 class="h-section">How the bills in Congress answer them</h2>
+        <p class="hc-intro">
+          Five bills from the 2025 to 2026 Congress, set against the first five decisions.
+          The last one is not a public option: it replaces private coverage, and is here
+          for contrast. Oregon's Senator Merkley wrote the first and is a sponsor of the
+          last three. Senator Wyden joined the last in September 2026.
+        </p>
+        <div class="brand-card glow glow-blue glow-tl edge-top hc-panel">
+          <table class="hc-compare">
+            <thead>
+              <tr>
+                <th scope="col">Bill</th>
+                <th scope="col">Who runs it</th>
+                <th scope="col">What it pays</th>
+                <th scope="col">Must providers take it</th>
+                <th scope="col">Who can buy it</th>
+                <th scope="col">Pays its own way</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of comparisons; track c.name) {
+                <tr>
+                  <th scope="row">
+                    <a class="hc-source" [href]="c.href">{{ c.name }}</a>
+                    <span>{{ c.from }}</span>
+                  </th>
+                  <td data-label="Who runs it">{{ c.runs }}</td>
+                  <td data-label="What it pays">{{ c.pays }}</td>
+                  <td data-label="Must providers take it">{{ c.mustTake }}</td>
+                  <td data-label="Who can buy it">{{ c.whoBuys }}</td>
+                  <td data-label="Pays its own way">{{ c.ownWay }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="hc-next">
+          All five expire when this Congress ends on January 3, 2027, and would have to be
+          introduced again. On December 9, 2026 Senators Sanders and Wyden said they will
+          work on Medicare for All in the next Congress, starting with Medicare at 55
+          (<a href="https://rollcall.com/2026/12/09/sanders-wyden-lay-out-joint-effort-to-enact-medicare-for-all">Roll Call</a>).
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="section pt-0" id="machinery">
     <div class="container">
       <div class="hc-wide">
@@ -263,7 +312,7 @@
           }
         </div>
         <p class="hc-next">
-          Oregon's health agency drew up a plan for one in 2021, as a state law required. I can
+          Oregon's health agency drew up a plan for one in 2021, as a state law that year (House Bill 2010) required. I can
           find no law since that creates it.
           <a href="https://chir.georgetown.edu/oregons-public-option-implementation-report-emphasizes-cost-containment-health-equity/">Georgetown CHIR, on Oregon</a>.
           The state's larger effort is the
