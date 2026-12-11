@@ -127,7 +127,7 @@ export class PublicOptionComponent {
       runs: 'The federal health department',
       pays: 'Yearly budgets for hospitals, and a fee schedule based on Medicare’s',
       mustTake: 'Providers sign an agreement and cannot bill patients extra',
-      whoBuys: 'Everyone is covered by the fourth year; a buy-in and a marketplace plan come first',
+      whoBuys: 'Everyone is covered by the fourth year; a buy-in and a public option on the marketplace come first',
       ownWay: 'No premiums; paid from public funds',
     },
   ];
@@ -138,7 +138,7 @@ export class PublicOptionComponent {
       lead: 'There are three models.',
       options: [
         {
-          name: 'A federal plan.',
+          name: 'A federal program.',
           text: "Run by the Department of Health and Human Services, as in the House's 2009 bill and in the Choose Medicare Act from Senator Jeff Merkley of Oregon.",
         },
         {
@@ -146,12 +146,12 @@ export class PublicOptionComponent {
           text: 'To people aged 50 to 64, as in the Medicare at 50 Act from Senator Tammy Baldwin of Wisconsin.',
         },
         {
-          name: 'State rules for private plans.',
-          text: 'The state sets payment and premium rules, and private insurers sell the plans, as in Washington, Colorado and Nevada.',
+          name: 'State rules for private insurers.',
+          text: 'The state sets payment and premium rules, and private insurers sell the coverage, as in Washington, Colorado and Nevada.',
         },
       ],
       figure: '$2 billion',
-      why: 'in start-up money for the federal plan in the 2009 House bill, plus enough to hold 90 days of claims in reserve, all to be repaid from premiums over ten years.',
+      why: 'in start-up money for the federal public option in the 2009 House bill, plus enough to hold 90 days of claims in reserve, all to be repaid from premiums over ten years.',
       sources: [
         {
           label: 'H.R. 3962, sections 321 and 322',
@@ -177,12 +177,12 @@ export class PublicOptionComponent {
         },
       ],
       figure: 'About double',
-      why: "Medicare's rates: what commercial plans paid hospitals in 2020.",
+      why: "Medicare's rates: what commercial insurers paid hospitals in 2020.",
       notes: [
         { label: 'Doctors', text: 'They paid doctors about 25% more than Medicare.' },
         {
           label: 'In 2009',
-          text: 'CBO estimated that a plan paying hospitals Medicare rates, and doctors 5% more, would be about 10% cheaper than a typical private plan.',
+          text: 'CBO estimated that a public option paying hospitals Medicare rates, and doctors 5% more, would be about 10% cheaper than typical private insurance.',
         },
       ],
       sources: [
@@ -197,14 +197,14 @@ export class PublicOptionComponent {
     {
       title: 'Whether doctors and hospitals have to take it',
       lead:
-        'Low rates with voluntary participation can leave a plan with no network. There are ' +
+        'Low rates with voluntary participation can leave a public option with no network. There are ' +
         'three ways to fill it.',
       options: [
         {
           name: 'Tie it to Medicare.',
-          text: "Anyone who takes Medicare patients must take the plan's too.",
+          text: "Anyone who takes Medicare patients must take the public option's too.",
         },
-        { name: 'Require contracts.', text: 'Hospitals must sign with the plan when it offers.' },
+        { name: 'Require contracts.', text: 'Hospitals must sign with the public option when it offers.' },
         { name: 'Pay enough.', text: 'Set rates high enough that they sign up on their own.' },
       ],
       figure: 'Under 2,000',
@@ -212,7 +212,7 @@ export class PublicOptionComponent {
       notes: [
         {
           label: 'What followed',
-          text: "A 2021 law then said that where a county had no public option plan, hospitals paid by the state's employee plans or Medicaid had to contract with one.",
+          text: "A 2021 law then said that where a county had no public option, hospitals paid by the state's employee coverage or Medicaid had to contract with one.",
         },
       ],
       sources: [
@@ -252,17 +252,17 @@ export class PublicOptionComponent {
     {
       title: 'Whether it pays its own way',
       lead:
-        "Most designs make premiums cover the plan's costs, after a start-up loan. Two things " +
+        "Most designs make premiums cover the public option's costs, after a start-up loan. Two things " +
         'then need rules.',
       options: [
         { name: 'Shortfalls.', text: 'What happens when premiums fall short of costs.' },
         {
           name: 'Sicker members.',
-          text: 'Whether the plan shares in the payments that move money between insurers based on how sick their members are.',
+          text: 'Whether the public option shares in the payments that move money between insurers based on how sick their members are.',
         },
       ],
       figure: 'Somewhat higher',
-      why: 'premiums than the average private plan, CBO expected in 2009, for a plan that negotiated its rates.',
+      why: 'premiums than the private average, CBO expected in 2009, for a public option that negotiated its rates.',
       notes: [
         {
           label: 'Why',
@@ -286,7 +286,7 @@ export class PublicOptionComponent {
         { label: 'Why', text: 'It would be smaller than Medicare.' },
         {
           label: 'Like an insurer',
-          text: "If it negotiated rates, built networks and advertised like an insurer, its costs could be similar to private plans'.",
+          text: "If it negotiated rates, built networks and advertised like an insurer, its costs could be similar to private insurers'.",
         },
       ],
       // Bar lengths are shares of 12%.
@@ -294,25 +294,25 @@ export class PublicOptionComponent {
         caption: 'Share of spending that went to administration, 2020',
         rows: [
           { label: 'Traditional Medicare', value: '2%', percent: 17, tone: 'good' },
-          { label: 'Private plans, profit included', value: '12%', percent: 100, tone: 'warn' },
+          { label: 'Private insurers, profit included', value: '12%', percent: 100, tone: 'warn' },
         ],
       },
       figure: '2% vs 12%',
-      why: 'of spending went to administration in 2020: 2% in traditional Medicare, 12% in private plans, where the figure includes profit.',
+      why: 'of spending went to administration in 2020: 2% in traditional Medicare, 12% in private insurance, where the figure includes profit.',
       sources: [CBO_2021],
       glow: 'glow-violet glow-bl',
     },
     {
       title: 'Who keeps the savings',
-      lead: 'Most people who buy on the marketplace get a federal subsidy tied to the price of a benchmark plan.',
+      lead: 'Most people who buy on the marketplace get a federal subsidy tied to a benchmark premium.',
       points: [
         {
           label: 'The federal budget',
           text: 'A cheaper public option lowers that benchmark, so much of the saving goes to the federal budget.',
         },
         {
-          label: 'People in private plans',
-          text: 'And subsidized people who stay in a private plan can end up paying more.',
+          label: 'People with private insurance',
+          text: 'And subsidized people who stay with a private insurer can end up paying more.',
         },
         {
           label: 'Getting it back',
@@ -351,19 +351,19 @@ export class PublicOptionComponent {
         },
         {
           label: "Medicare's role",
-          text: 'A ceiling on prices. The plans may pay doctors and hospitals no more than 160% of what Medicare would, on average. The first bill said 100%.',
+          text: 'A ceiling on prices. Insurers selling it may pay doctors and hospitals no more than 160% of what Medicare would, on average. The first bill said 100%.',
         },
         {
           label: 'Help paying',
-          text: 'Federal subsidies apply as for any marketplace plan. The state adds its own for households under 250% of the poverty line.',
+          text: 'Federal subsidies apply as for anything sold on the marketplace. The state adds its own for households under 250% of the poverty line.',
         },
       ],
       results: [
         'Under 2,000 members in its first year, in 19 of 39 counties.',
-        "In 2023 its average premiums were lower than other plans' for the first time.",
-        'About 40% of the marketplace in 2026, with plans in 38 of 39 counties.',
+        "In 2023 its average premiums were lower than the rest of the marketplace's for the first time.",
+        'About 40% of the marketplace in 2026, sold in 38 of 39 counties.',
       ],
-      lesson: 'A price cap was not enough on its own. Hospitals also had to take the plan.',
+      lesson: 'A price cap was not enough on its own. Hospitals also had to take the public option.',
       sources: [
         {
           label: 'Washington Healthplanfinder',
@@ -420,20 +420,20 @@ export class PublicOptionComponent {
         },
         {
           label: 'Help paying',
-          text: 'Federal subsidies work the same as for any other plan.',
+          text: 'Federal subsidies work the same as for anything else on the marketplace.',
         },
       ],
       results: [
         'Through 2026 every rate hearing was called off, because insurers and hospitals settled on lower rates first.',
         '47% of marketplace sign-ups in 2025, up from 13% in 2023.',
-        "The state's evaluator estimated bronze members paid $33 a month less than similar people in other plans.",
+        "The state's evaluator estimated bronze members paid $33 a month less than similar people with other insurance.",
       ],
       lesson:
         'Targets backed by the power to set rates moved prices, mostly by negotiation. How much is still argued.',
       sources: [
         { label: 'Division of Insurance', href: 'https://doi.colorado.gov/colorado-option' },
         {
-          label: '2026 standard plans',
+          label: '2026 standard benefits',
           href: 'https://doi.colorado.gov/sites/doi/files/documents/2026%20Colorado%20Option%20Standard%20Plans_0.pdf',
         },
         {
@@ -453,19 +453,19 @@ export class PublicOptionComponent {
       facts: [
         {
           label: 'Who can buy it',
-          text: 'Anyone who can buy a marketplace plan, at any income. Sold only through the state marketplace, Nevada Health Link.',
+          text: 'Anyone who can buy on the marketplace, at any income. Sold only through the state marketplace, Nevada Health Link.',
         },
         {
           label: 'Who runs it',
-          text: 'Private insurers under contract with the state. Insurers that run Medicaid plans must bid to offer one to keep that business. The law lets the state run the plan itself "if necessary." It has not.',
+          text: 'Private insurers under contract with the state. Insurers that run Medicaid coverage must bid to offer the public option to keep that business. The law lets the state run the public option itself "if necessary." It has not.',
         },
         {
           label: "Medicare's role",
-          text: 'A floor under prices. The plans must pay doctors and hospitals rates comparable to or better than Medicare\'s.',
+          text: 'A floor under prices. Insurers selling it must pay doctors and hospitals rates comparable to or better than Medicare\'s.',
         },
         {
           label: 'The price rule',
-          text: "Premiums at least 3% below a benchmark plan in the first year, and 15% by the fourth once a state fund that covers insurers' largest claims is counted.",
+          text: "The law's default is premiums 5% below a benchmark, and it lets the state adjust that. For 2026, the first year, the state requires at least 3% below, and 15% by the fourth once a state fund that covers insurers' largest claims is counted.",
         },
         {
           label: 'Help paying',

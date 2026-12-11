@@ -194,7 +194,7 @@ export const routes: Routes = [
       ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         "Ideas from a health care software engineer: insurance, a public option, Medicare, " +
-        "health records, direct primary care and Oregon's plan. Each with sources.",
+        "health records, direct primary care and Oregon's proposal. Each with sources.",
     } satisfies SeoData,
   },
   {
@@ -225,7 +225,7 @@ export const routes: Routes = [
       ogImage: HEALTH_OG_IMAGE,
       ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
-        'The seven decisions that shape a public health plan, what Medicare already has, and ' +
+        'The seven decisions that shape a public option, what Medicare already has, and ' +
         'what Washington, Colorado and Nevada have learned. Each figure with a source.',
     } satisfies SeoData,
   },

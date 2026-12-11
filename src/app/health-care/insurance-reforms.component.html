@@ -9,8 +9,8 @@
           software; I am not a policy professional. Every figure links to its source.
         </p>
         <p class="lead-lg mb-0">
-          These should apply to every plan, including the employer plans that cover most
-          workers and that state insurance law mostly cannot reach.
+          These should apply to all health insurance, including the job-based coverage that
+          most workers have and that state insurance law mostly cannot reach.
         </p>
         <p class="text-muted-2 font-monospace small mt-3 mb-0">
           Updated {{ updated }} &middot; <a routerLink="/health-care">All health care ideas</a>
@@ -21,7 +21,7 @@
       <div class="hc-facts hc-wide">
         <div class="brand-card glow edge-top hc-fact">
           <strong>2.5&times;</strong>
-          <span>Private plans pay hospitals about 2.5 times what Medicare pays for the same care. Change 1 caps that. <a class="hc-source" href="https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html">RAND, 2022 data</a></span>
+          <span>Private insurers pay hospitals about 2.5 times what Medicare pays for the same care. Change 1 caps that. <a class="hc-source" href="https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html">RAND, 2022 data</a></span>
         </div>
         <div class="brand-card glow glow-rose glow-tl edge-top hc-fact">
           <strong>Under 1%</strong>
@@ -30,7 +30,7 @@
         </div>
         <div class="brand-card glow glow-blue glow-br edge-top hc-fact">
           <strong>71%</strong>
-          <span>of workers with job-based coverage are in plans that most state insurance law cannot reach. That is why all ten should cover every plan. <a class="hc-source" href="https://www.kff.org/health-costs/2026-employer-health-benefits-survey/">KFF, 2026 survey</a></span>
+          <span>of workers with job-based coverage are beyond the reach of most state insurance law. That is why all ten should cover all health insurance. <a class="hc-source" href="https://www.kff.org/health-costs/2026-employer-health-benefits-survey/">KFF, 2026 survey</a></span>
           <span class="hc-meter" aria-hidden="true"><i style="width: 71%"></i></span>
         </div>
       </div>
@@ -166,7 +166,7 @@
             <p class="hc-reform-lead">In 2022 the costliest 5% of people accounted for about half of all health spending.</p>
             <ul class="hc-points">
               <li><strong>Per person.</strong> Those people averaged $67,321 each that year. The least costly half averaged $374.</li>
-              <li><strong>Why it matters.</strong> A plan's costs turn on a small number of very sick members, and none of the ten says who should carry them.</li>
+              <li><strong>Why it matters.</strong> An insurer's costs turn on a small number of very sick members, and none of the ten says who should carry them.</li>
             </ul>
             <ng-container [ngTemplateOutlet]="barChart" [ngTemplateOutletContext]="{ $implicit: tailBars }" />
             <p class="hc-why">
@@ -182,15 +182,15 @@
             </div>
             <p class="hc-reform-lead">A public fund pays part of any one person's claims above a set amount, so premiums no longer have to cover the worst years.</p>
             <ul class="hc-points">
-              <li><strong>It has been national.</strong> From 2014 to 2016 a federal program collected from nearly every plan, employer plans included, at $63 a person for 2014, but paid out only to plans people buy on their own, not through a job.</li>
+              <li><strong>It has been national.</strong> From 2014 to 2016 a federal program collected from nearly every insurer and self-funded employer, at $63 a person for 2014, but paid out only for insurance people buy on their own, not through a job.</li>
               <li><strong>Today.</strong> As of May 2026, 18 states had federal approval for a program of their own.</li>
               <li><strong>How one works.</strong> In 2026 Oregon's pays about half of each person's claims between $108,000 and $1 million.</li>
-              <li><strong>Who it skips.</strong> Almost all of the state programs cover only plans people buy on their own. Employers that pay their workers' claims themselves mostly buy private insurance against large ones.</li>
-              <li><strong>What I would do.</strong> One national fund for every plan, job-based ones too, paid for by a small charge on all coverage.</li>
+              <li><strong>Who it skips.</strong> Almost all of the state programs cover only insurance people buy on their own. Employers that pay their workers' claims themselves mostly buy private insurance against large ones.</li>
+              <li><strong>What I would do.</strong> One national fund for all health insurance, job-based coverage too, paid for by a small charge on all coverage.</li>
             </ul>
             <ng-container [ngTemplateOutlet]="barChart" [ngTemplateOutletContext]="{ $implicit: reinsuranceBars }" />
             <p class="hc-why">
-              <strong>15.22%</strong> is how much lower the premium for the benchmark marketplace plan was in 2023, on average across the 17 states then running a program, than it would have been without one, by the federal count.
+              <strong>15.22%</strong> is how much lower the benchmark marketplace premium was in 2023, on average across the 17 states then running a program, than it would have been without one, by the federal count.
               <a class="hc-source" href="https://www.cms.gov/files/document/cciio-data-brief-042024-508-final.pdf">Federal data brief, 2024</a><span>, </span><a class="hc-source" href="https://dfr.oregon.gov/business/reg/health/Documents/reinsurance-program/innovation-waiver-2028-2032.pdf">Oregon's 2026 waiver application</a><span>, </span><a class="hc-source" href="https://www.everycrsreport.com/files/2026-05-05_R44760_8a23bb8b13e8ffbf8cd45a180be6dafc91433712.html">Congressional Research Service, May 2026</a><span>, </span><a class="hc-source" href="https://www.kff.org/affordable-care-act/issue-brief/explaining-health-care-reform-risk-adjustment-reinsurance-and-risk-corridors/">KFF, on the 2014 program</a><span>, </span><a class="hc-source" href="https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/">KFF, 2025 employer survey</a>
             </p>
           </li>
@@ -199,7 +199,7 @@
             <ul class="hc-points">
               <li><strong>Someone else pays.</strong> Premiums fall because taxpayers, or everyone with coverage, pay part of the claims. Total spending on care stays about the same.</li>
               <li><strong>Who gains.</strong> Mostly people who pay full price. For people with a federal subsidy, the subsidy falls along with the premium, so what they pay changes little.</li>
-              <li><strong>A weaker reason to manage costs.</strong> Medicare used to pay 80% of drug costs above a person's yearly out-of-pocket limit. Its advisers said relying on that, as drug prices rose, weakened plans' reason to control costs. Since 2025 Medicare pays 20% for brand-name drugs and 40% for generics.</li>
+              <li><strong>A weaker reason to manage costs.</strong> Medicare used to pay 80% of drug costs above a person's yearly out-of-pocket limit. Its advisers said relying on that, as drug prices rose, weakened insurers' reason to control costs. Since 2025 Medicare pays 20% for brand-name drugs and 40% for generics.</li>
               <li><strong>So.</strong> The fund should pay part of a large claim, never all of it.</li>
             </ul>
             <p class="hc-why">
@@ -208,7 +208,7 @@
           </li>
         </ul>
         <p class="hc-next">
-          The other way to carry the sickest is a public plan that covers them itself:
+          The other way to carry the sickest is public coverage that takes them on itself:
           <a routerLink="/health-care/medicare-step-up">Medicare Step-Up</a> and the
           <a routerLink="/health-care/public-option">public option</a>.
         </p>
@@ -240,8 +240,8 @@
           }
         </ul>
         <p class="hc-next">
-          A different route: <a routerLink="/health-care/medicare-step-up">Medicare Step-Up</a>, a public
-          plan to choose instead of private insurance.
+          A different route: <a routerLink="/health-care/medicare-step-up">Medicare Step-Up</a>, public
+          coverage you could choose instead of private insurance.
         </p>
       </div>
     </div>

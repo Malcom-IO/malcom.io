@@ -110,7 +110,7 @@ export class InsuranceReformsComponent {
         rows: [
           { label: 'Medicare', value: '100%', percent: 40, tone: 'plain' },
           { label: 'A cap at 200%', value: '200%', percent: 80, tone: 'good' },
-          { label: 'Private plans today', value: 'About 250%', percent: 100, tone: 'warn' },
+          { label: 'Private insurers today', value: 'About 250%', percent: 100, tone: 'warn' },
         ],
       },
       lead: 'No hospital may charge any payer more than a set multiple of what Medicare pays.',
@@ -120,8 +120,8 @@ export class InsuranceReformsComponent {
           text: 'Hospitals and insurers still negotiate. They cannot go above the cap.',
         },
         {
-          label: 'Why it reaches every plan',
-          text: 'The rule is on what a hospital may charge, not on what a plan must pay. That is how it can cover the employer plans that state insurance law cannot reach.',
+          label: 'Why it reaches everyone',
+          text: 'The rule is on what a hospital may charge, not on what an insurer or employer must pay. That is how it can reach the job-based coverage that state insurance law cannot.',
         },
         {
           label: 'The legal footing',
@@ -129,7 +129,7 @@ export class InsuranceReformsComponent {
         },
         {
           label: 'Who has started',
-          text: 'Maryland has set hospital rates since 1974, and for every payer, Medicare included, since 1977. Medicare’s part starts moving to the federal government in 2028. Vermont passed a cap in 2025 that applies whichever private plan is paying, with the cap level not yet set and a start planned for hospital budget year 2028.',
+          text: 'Maryland has set hospital rates since 1974, and for every payer, Medicare included, since 1977. Medicare’s part starts moving to the federal government in 2028. Vermont passed a cap in 2025 that applies whichever private insurer is paying, with the cap level not yet set and a start planned for hospital budget year 2028.',
         },
         {
           label: 'What I would do',
@@ -140,11 +140,11 @@ export class InsuranceReformsComponent {
         'None on its own. I have found no stand-alone bill for a national cap. The ' +
         'nearest is one clause in a much larger 2026 House bill, the Medicare for ' +
         'America Act from Representative Rosa DeLauro of Connecticut, which would have ' +
-        'providers accept that plan\u2019s rates from employer plans. In September 2026 a working ' +
+        'providers accept that program\u2019s rates from job-based insurance. In September 2026 a working ' +
         'group of House Democrats backed a cap of 200% of Medicare on the highest ' +
         'hospital prices, but no bill has been written.',
       figure: '$61.9B to $236.6B',
-      why: 'a year is what RAND estimated the country would save on hospital care if every private plan paid between 150% and 100% of Medicare. That is 1.7% to 6.5% of national health spending. A higher cap saves less: the best-studied one so far, Oregon’s 200% cap for its public employees, saved about 4% of plan spending in its first 27 months, with small rural hospitals exempt, and a later study found hospital finances stable.',
+      why: 'a year is what RAND estimated the country would save on hospital care if every private insurer paid between 150% and 100% of Medicare. That is 1.7% to 6.5% of national health spending. A higher cap saves less: the best-studied one so far, Oregon’s 200% cap for its public employees, saved about 4% of spending on their coverage in its first 27 months, with small rural hospitals exempt, and a later study found hospital finances stable.',
       source: {
         label: 'RAND, 2021',
         href: 'https://www.rand.org/pubs/research_reports/RRA805-1.html',
@@ -195,9 +195,9 @@ export class InsuranceReformsComponent {
       congress:
         'Medicare Advantage only, and not law. The Medicare Advantage Improvement Act, ' +
         'from Senators Roger Marshall of Kansas and Sheldon Whitehouse of Rhode Island, ' +
-        'would bar those plans from using coverage rules stricter than standard ' +
-        'Medicare\u2019s. It measures plans against Medicare, not against doctors\u2019 ' +
-        'guidelines. I have found no bill that does this for employer plans.',
+        'would bar those insurers from using coverage rules stricter than standard ' +
+        'Medicare\u2019s. It measures them against Medicare, not against doctors\u2019 ' +
+        'guidelines. I have found no bill that does this for job-based insurance.',
       figure: 'California',
       why: 'requires this already, but only for mental health and addiction care.',
       source: {
@@ -208,12 +208,12 @@ export class InsuranceReformsComponent {
         { label: "Medicare Advantage Improvement Act", href: 'https://www.govinfo.gov/content/pkg/BILLS-119s4384is/html/BILLS-119s4384is.htm' },
       ],
       effect: 'harm',
-      who: 'Congress, for employer plans',
+      who: 'Congress, for job-based insurance',
       glow: 'glow-blue glow-tl',
     },
     {
       title: 'Make prior approval fast and rare',
-      lead: 'Every plan answers within 72 hours, or the request is approved.',
+      lead: 'Every insurer answers within 72 hours, or the request is approved.',
       points: [
         {
           label: 'The clock',
@@ -226,7 +226,7 @@ export class InsuranceReformsComponent {
       ],
       congress:
         'Medicare Advantage only, and not law yet. On December 2, 2026 the House passed ' +
-        'the Improving Seniors\u2019 Timely Access to Care Act. It makes those plans take ' +
+        'the Improving Seniors\u2019 Timely Access to Care Act. It makes those insurers take ' +
         'requests electronically and report their denials, and it lets Medicare set ' +
         'deadlines of 7 days or fewer if it finds that practical. It does not set a ' +
         'deadline itself. Senator Roger Marshall of Kansas leads the Senate bill, and ' +
@@ -235,9 +235,9 @@ export class InsuranceReformsComponent {
         'and Bernie Sanders of Vermont introduced a package that, by their summary, ' +
         'would require an answer within three days. The text is not yet published. ' +
         'Neither approves a request when the deadline passes. I have found no ' +
-        'bill that sets a deadline for employer plans, which cover most workers.',
+        'bill that sets a deadline for job-based insurance, which covers most workers.',
       figure: '7.7%',
-      why: 'of 52.8 million Medicare Advantage requests were denied in 2024. The federal deadline rule that took effect in 2026 does not cover employer plans, federal marketplace plans, or drugs.',
+      why: 'of 52.8 million Medicare Advantage requests were denied in 2024. The federal deadline rule that took effect in 2026 does not cover job-based insurance, insurance sold on the federal marketplace, or drugs.',
       source: {
         label: 'KFF, Medicare Advantage 2024',
         href: 'https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/',
@@ -248,7 +248,7 @@ export class InsuranceReformsComponent {
         { label: "Senate health package, December 2026", href: 'https://www.finance.senate.gov/chairmans-news/senate-finance-help-leaders-introduce-bipartisan-health-care-package/' },
       ],
       effect: 'harm',
-      who: 'Congress, for employer plans',
+      who: 'Congress, for job-based insurance',
       glow: 'glow-teal glow-br',
     },
     {
@@ -266,9 +266,9 @@ export class InsuranceReformsComponent {
       ],
       congress:
         'Reporting only, and not law. The House-passed bill in change 3 makes Medicare ' +
-        'Advantage plans publish their ' +
+        'Advantage insurers publish their ' +
         'denials. A 2026 House bill from Representative Craig Goldman of Texas would ' +
-        'make employer plans and insurers post their denial rates too. Neither adds a ' +
+        'make employers and insurers post their denial rates too. Neither adds a ' +
         'penalty for a pattern of wrong denials.',
       figure: '81%',
       why: 'of appealed Medicare Advantage prior approval denials were overturned in full or in part in 2024. Only 11.5% of those denials were appealed, so this is not a rate for all denials.',
@@ -281,7 +281,7 @@ export class InsuranceReformsComponent {
         { label: "Denial rates bill", href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr9396ih/html/BILLS-119hr9396ih.htm' },
       ],
       effect: 'harm',
-      who: 'Congress, for employer plans',
+      who: 'Congress, for job-based insurance',
       glow: 'glow-rose',
     },
     {
@@ -299,7 +299,7 @@ export class InsuranceReformsComponent {
       ],
       congress:
         'None. I have found no bill for one rulebook. The December 2026 Senate package ' +
-        'would have employer plans and insurers tell a member, item by item, when ' +
+        'would have employers and insurers tell a member, item by item, when ' +
         'prior approval applies. ' +
         'That is disclosure, not one set of rules.',
       figure: '40%',
@@ -325,15 +325,15 @@ export class InsuranceReformsComponent {
         },
         {
           label: 'What blocks it',
-          text: 'Tax rules block most of this today for plans paired with a health savings account.',
+          text: 'Tax rules block most of this today for insurance paired with a health savings account.',
         },
       ],
       congress:
         'Two narrow bills, neither law. In March 2025 the House passed a bill to write ' +
-        'the 2019 chronic-care list into law, for plans paired with a health savings ' +
-        'account. The Senate has not acted, and it lets plans cover that care before ' +
+        'the 2019 chronic-care list into law, for insurance paired with a health savings ' +
+        'account. The Senate has not acted, and it lets insurers cover that care before ' +
         'the deductible without requiring it. Representative Andrea Salinas of Oregon ' +
-        'has a bill to give people on Medicare, not people in private plans, three ' +
+        'has a bill to give people on Medicare, not people with private insurance, three ' +
         'primary care visits a year at no cost.',
       figure: '0 to 1.5%',
       why: 'is the estimated rise in premiums for the 14 chronic-care items the IRS allowed in 2019. The IRS has added a few since. A longer list would cost more.',
@@ -359,14 +359,14 @@ export class InsuranceReformsComponent {
         },
         {
           label: 'Who it skips',
-          text: 'Apply it to employer plans that pay their own claims, which it skips today.',
+          text: 'Apply it to employers that pay their workers’ claims themselves, which it skips today.',
         },
       ],
       congress:
         'One narrow bill, not law. The Care Over Profits Act, a 2026 House bill from ' +
         'Representative Tom Barrett of Michigan, would raise the share that must go to ' +
-        'care from 80% to 85% for plans sold to individuals and small employers. It ' +
-        'does not reach employer plans that pay their own claims. I have found no bill ' +
+        'care from 80% to 85% for insurance sold to individuals and small employers. It ' +
+        'does not reach employers that pay their workers\u2019 claims themselves. I have found no bill ' +
         'that requires nonprofit status.',
       figure: '5.8%',
       why: "of all health spending in 2024, $306 billion, went to private insurers' administration, taxes and profit.",
@@ -385,7 +385,7 @@ export class InsuranceReformsComponent {
       points: [
         {
           label: 'Pharmacy benefit manager',
-          text: 'The company that runs a plan\u2019s drug coverage.',
+          text: 'The company that runs drug coverage for an insurer or employer.',
         },
         {
           label: 'What happens',
@@ -413,12 +413,12 @@ export class InsuranceReformsComponent {
         'is aimed at corporations and private equity and modeled on Oregon\u2019s law.',
       exception: {
         intro:
-          'True nonprofits get a pass. This is the Kaiser Permanente model: a nonprofit health ' +
-          'plan and nonprofit hospitals, working with medical groups owned by their own doctors.',
+          'True nonprofits get a pass. This is the Kaiser Permanente model: a nonprofit ' +
+          'insurer and nonprofit hospitals, working with medical groups owned by their own doctors.',
         conditionsLead:
-          'A system could keep its plan and its doctors together if it meets four conditions.',
+          'A system could keep its insurer and its doctors together if it meets four conditions.',
         conditions: [
-          'The plan and hospitals are nonprofit, with no shareholders.',
+          'The insurer and hospitals are nonprofit, with no shareholders.',
           'The doctors are employed by the system or own their group themselves, with no outside investors.',
           'It publishes what it pays its own doctors and hospitals.',
           'The profit cap in change 7 still applies.',
@@ -477,11 +477,11 @@ export class InsuranceReformsComponent {
         },
         {
           label: 'Already law',
-          text: 'A 2026 law ends pay by share of list price in Medicare drug plans from 2028 and requires that private employer plans receive the full rebate.',
+          text: 'A 2026 law ends pay by share of list price in Medicare drug coverage from 2028 and requires that benefit managers pass the full rebate on to private job-based coverage.',
         },
         {
           label: 'What I would do',
-          text: 'Apply the flat fee to every plan, and have the rebate lower what the patient pays at the counter.',
+          text: 'Apply the flat fee to all drug coverage, and have the rebate lower what the patient pays at the counter.',
         },
         {
           label: 'The cost',
@@ -489,7 +489,7 @@ export class InsuranceReformsComponent {
         },
       ],
       credit:
-        'Congress did the Medicare and employer plan parts. Mark Cuban made the point about patients on The ' +
+        'Congress did the Medicare and job-based parts. Mark Cuban made the point about patients on The ' +
         'Weekly Show: a rebate collected while you are still paying your deductible goes ' +
         'to your employer, not to you.',
       congress:
@@ -498,7 +498,7 @@ export class InsuranceReformsComponent {
         'Ron Wyden of Oregon would stop benefit managers from keeping the difference ' +
         'between what they charge Medicaid and what they pay the pharmacy. That ban is ' +
         'in the December 2026 Senate package. I have found no bill that applies a flat ' +
-        'fee to every plan.',
+        'fee to all drug coverage.',
       figure: '80%',
       why: 'of prescription claims in 2025 went through three benefit managers: CVS Caremark, Express Scripts and Optum Rx. Each is owned by a company that also owns an insurer, which is why change 8 comes first.',
       source: {
@@ -528,11 +528,11 @@ export class InsuranceReformsComponent {
       points: [
         {
           label: 'Already law',
-          text: 'Federal law already bars clauses that stop a plan from sharing provider prices and claims data.',
+          text: 'Federal law already bars clauses that stop an employer or insurer from sharing provider prices and claims data.',
         },
         {
           label: 'What I would do',
-          text: 'Enforce that, and go further: no blacked-out pages, real prices posted instead of estimates, and audits a plan can actually run.',
+          text: 'Enforce that, and go further: no blacked-out pages, real prices posted instead of estimates, and audits an employer can actually run.',
         },
       ],
       credit:
@@ -543,7 +543,7 @@ export class InsuranceReformsComponent {
       congress:
         'Price posting only, and not law. The full Senate has not voted on the Price ' +
         'Tags Act. The December 2026 Senate package would ' +
-        'write the price posting rules for hospitals and health plans into law. Neither ' +
+        'write the price posting rules for hospitals, insurers and employers into law. Neither ' +
         'opens the contracts themselves.',
       figure: 'More than 1,300 pages',
       why: 'is the length of the City of Dallas\u2019s contract with its benefit manager, Mark Cuban said. He says such contracts promise in one section to pass along all rebates, and in another let the company decide what counts as a rebate.',
@@ -607,7 +607,7 @@ export class InsuranceReformsComponent {
       from: 'Passed the House, December 2026; Senator Marshall leads it in the Senate',
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr3514eh/html/BILLS-119hr3514eh.htm',
       shares: 'Electronic requests, published denials, deadlines if Medicare sets them',
-      further: '72 hours for every plan, approval when the deadline passes, penalties',
+      further: '72 hours for every insurer, approval when the deadline passes, penalties',
       covers: 'Medicare Advantage',
     },
     {
@@ -616,8 +616,8 @@ export class InsuranceReformsComponent {
       from: 'Senators Crapo, Wyden, Cassidy and Sanders, December 2026',
       href: 'https://www.finance.senate.gov/chairmans-news/senate-finance-help-leaders-introduce-bipartisan-health-care-package/',
       shares: 'By its sponsors\u2019 summary: answers in three days, posted prices, a Medicaid rule for benefit managers',
-      further: 'Every plan, open contracts, a flat fee everywhere',
-      covers: 'Mostly Medicare Advantage and Medicaid; disclosure only for employer plans',
+      further: 'All insurance, open contracts, a flat fee everywhere',
+      covers: 'Mostly Medicare Advantage and Medicaid; disclosure only for job-based insurance',
     },
     {
       change: '4',
@@ -626,7 +626,7 @@ export class InsuranceReformsComponent {
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr9396ih/html/BILLS-119hr9396ih.htm',
       shares: 'Posted denial rates',
       further: 'Penalties for a pattern of wrong denials',
-      covers: 'Employer plans and insurers',
+      covers: 'Employers and insurers',
     },
     {
       change: '6',
@@ -635,7 +635,7 @@ export class InsuranceReformsComponent {
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr919eh/html/BILLS-119hr919eh.htm',
       shares: 'Chronic care before the deductible',
       further: 'Requires it; the bill only allows it',
-      covers: 'Plans paired with a health savings account',
+      covers: 'Insurance paired with a health savings account',
     },
     {
       change: '7',
@@ -643,8 +643,8 @@ export class InsuranceReformsComponent {
       from: 'Representative Barrett of Michigan, 2026',
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr7861ih/html/BILLS-119hr7861ih.htm',
       shares: 'More of each premium must go to care: 85%, up from 80%',
-      further: 'Employer plans that pay their own claims, or nonprofit status',
-      covers: 'Plans sold to individuals and small employers',
+      further: 'Employers that pay their workers’ claims themselves, or nonprofit status',
+      covers: 'Insurance sold to individuals and small employers',
     },
     {
       change: '8',
@@ -653,7 +653,7 @@ export class InsuranceReformsComponent {
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3822is/html/BILLS-119s3822is.htm',
       shares: 'An insurer cannot own the doctors or pharmacies it pays',
       further: 'An exception for true nonprofits',
-      covers: 'Every plan, public or private',
+      covers: 'All insurance, public or private',
     },
     {
       change: '8',
@@ -669,9 +669,9 @@ export class InsuranceReformsComponent {
       bill: 'The 2026 law on benefit managers',
       from: 'Signed in 2026',
       href: 'https://www.kff.org/medicare/issue-brief/what-to-know-about-pharmacy-benefit-managers-pbms-and-federal-efforts-at-regulation/',
-      shares: 'A flat fee, and the full rebate to the plan',
-      further: 'Every plan, and the rebate lowers the price at the counter',
-      covers: 'Medicare drug plans and private employer plans',
+      shares: 'A flat fee, and the full rebate passed on to the coverage',
+      further: 'All drug coverage, and the rebate lowers the price at the counter',
+      covers: 'Medicare drug coverage and private job-based coverage',
     },
     {
       change: '10',
@@ -680,7 +680,7 @@ export class InsuranceReformsComponent {
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119s2355rs/html/BILLS-119s2355rs.htm',
       shares: 'Actual prices, and claims data for employers',
       further: 'The contracts themselves, with no blacked-out pages',
-      covers: 'Hospitals, health plans and employer plans',
+      covers: 'Hospitals, insurers and employers',
     },
   ];
 
@@ -690,7 +690,7 @@ export class InsuranceReformsComponent {
       title: 'Nonprofit is not the same as cheap',
       points: [
         'Change 8 exempts true nonprofits like Kaiser Permanente.',
-        'But a nonprofit hospital system with its own health plan can still be the only choice in a region and price like it.',
+        'But a nonprofit hospital system with its own insurer can still be the only choice in a region and price like it.',
         'The four conditions are my first attempt at telling the two apart, and they need work.',
         "Hospital prices are change 1's job.",
       ],
@@ -699,7 +699,7 @@ export class InsuranceReformsComponent {
     {
       title: 'Owning the benefit manager may not raise drug costs',
       points: [
-        'A May 2026 inspector general report found that Medicare drug plans tied to a benefit manager had similar net costs for the drugs it studied.',
+        'A May 2026 inspector general report found that Medicare drug coverage tied to a benefit manager had similar net costs for the drugs it studied.',
         'Their members had lower premiums and much higher costs at the counter.',
       ],
       sources: [
