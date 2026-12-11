@@ -99,7 +99,7 @@ const MEDICARE_FEES: Source = {
 
 /**
  * Marcus's case that direct primary care should be a big part of the fix, and
- * how a public plan should make room for it, in seven changes. The money always goes from the
+ * how insurance should make room for it, in seven changes. The money always goes from the
  * patient to the practice; the plan never pays the practice. An opinion page and
  * a working draft: each card credits what it builds on, each figure carries its
  * source, and the case against is on the page.
@@ -128,16 +128,16 @@ export class DirectPrimaryCareComponent {
 
   readonly parts: Part[] = [
     {
-      title: 'A lower premium if you have a membership',
-      lead: 'If you pay a primary care practice directly, you should not also pay the public plan for the same care.',
+      title: 'Lower the premium for people who have a membership',
+      lead: 'If you pay a primary care practice directly, you should not also pay your insurer for the same care.',
       points: [
         {
           label: 'What changes',
-          text: 'The plan stops covering routine primary care for you, and your premium drops by what that care would have cost the plan.',
+          text: 'Your insurance stops covering routine primary care for you, and your premium drops by what that care would have cost it.',
         },
         {
           label: 'Nobody is locked in',
-          text: 'You can start or stop in any month. If you stop, your practice closes or you move, the plan covers your primary care again right away and your premium goes back up.',
+          text: 'You can start or stop in any month. If you stop, your practice closes or you move, your insurance covers your primary care again right away and your premium goes back up.',
         },
         {
           label: 'What counts',
@@ -169,7 +169,7 @@ export class DirectPrimaryCareComponent {
       glow: 'glow-left',
     },
     {
-      title: 'An allowance for people with low incomes, in an account they control',
+      title: 'Give people with low incomes money for a membership, in an account they control',
       lead: 'Someone who cannot afford a membership gets a primary care allowance from the public.',
       points: [
         {
@@ -211,8 +211,8 @@ export class DirectPrimaryCareComponent {
       glow: 'glow-blue glow-tl',
     },
     {
-      title: 'The plan treats your doctor’s orders like any other doctor’s',
-      lead: 'A test, a scan, a prescription or a referral from a membership doctor is covered by the public plan.',
+      title: 'Pay for the tests, scans and prescriptions a membership doctor orders',
+      lead: 'If your membership doctor orders a test, a scan, a prescription or a specialist visit, your insurance pays for it the same as it would for any other doctor.',
       points: [
         {
           label: 'No second sign-off',
@@ -220,11 +220,11 @@ export class DirectPrimaryCareComponent {
         },
         {
           label: 'Medicare already does this',
-          text: 'A doctor who has formally opted out of Medicare can still order and certify tests and services for Medicare patients. Plans with a network often do not. The public plan should copy Medicare’s rule.',
+          text: 'A doctor who has formally opted out of Medicare can still order and certify tests and services for Medicare patients. Insurers with a network often do not accept such orders. Insurers should follow Medicare’s rule.',
         },
         {
           label: 'Same limits',
-          text: 'The plan’s drug list and approval rules still apply, the same as for any other doctor.',
+          text: 'Your insurance’s drug list and approval rules still apply, the same as for any other doctor.',
         },
       ],
       figure: '32',
@@ -236,7 +236,7 @@ export class DirectPrimaryCareComponent {
       glow: 'glow-teal glow-br',
     },
     {
-      title: 'The patient chooses, not the doctor',
+      title: 'Let the patient choose a membership, not the doctor',
       lead: 'Whether your primary care is paid by membership should be your choice, one patient at a time.',
       points: [
         {
@@ -245,15 +245,15 @@ export class DirectPrimaryCareComponent {
         },
         {
           label: 'Instead',
-          text: 'You tell the plan that you get your primary care by membership, and you can change that in any month.',
+          text: 'You tell your insurer that you get your primary care by membership, and you can change that in any month.',
         },
         {
-          label: 'What the plan does',
+          label: 'What your insurer does',
           text: 'It pays your practice nothing for that care and rejects any claim for it.',
         },
         {
           label: 'Everyone else',
-          text: 'The same practice can still bill the plan for patients who have not chosen a membership. So a practice can change over gradually, and nobody loses their doctor because they cannot pay the fee.',
+          text: 'The same practice can still bill insurance for patients who have not chosen a membership. So a practice can change over gradually, and nobody loses their doctor because they cannot pay the fee.',
         },
       ],
       credit:
@@ -262,7 +262,7 @@ export class DirectPrimaryCareComponent {
         'Murkowski of Alaska in the Medicare Patient Empowerment Act of 2023. They brought ' +
         'it back in May 2026 as the Legalizing Premium Health Care Act. One difference: ' +
         'under their bill the patient can still claim Medicare\u2019s usual payment for ' +
-        'the care. Here the plan pays nothing for it.',
+        'the care. Here insurance pays nothing for it.',
       figure: '2 years',
       why: 'is how long a doctor\u2019s opt-out from Medicare lasts. It renews automatically, and during it the doctor cannot bill Medicare for any patient, except for emergency or urgent care.',
       sources: [
@@ -281,7 +281,7 @@ export class DirectPrimaryCareComponent {
       glow: 'glow-rose glow-tl',
     },
     {
-      title: 'Practices stay independent',
+      title: 'Keep insurers from owning membership practices',
       lead: 'A membership practice works because the doctor answers to the patient.',
       points: [
         {
@@ -314,7 +314,7 @@ export class DirectPrimaryCareComponent {
       glow: 'glow-violet glow-left',
     },
     {
-      title: 'More people to do the work',
+      title: 'Train more people for primary care, and build practices as teams',
       lead: 'This is the hard limit.',
       points: [
         {
@@ -357,7 +357,7 @@ export class DirectPrimaryCareComponent {
       glow: 'glow-amber glow-bl',
     },
     {
-      title: 'Let practices pass on wholesale prices, and make them count',
+      title: 'Let practices pass on wholesale prices, and count them toward your yearly limit',
       lead: 'Some membership practices already get their patients low prices. Let every practice do it.',
       points: [
         {
@@ -370,15 +370,15 @@ export class DirectPrimaryCareComponent {
         },
         {
           label: 'Posted prices',
-          text: 'You pay whichever is lower: the practice’s price, or what you would owe under the plan.',
+          text: 'You pay whichever is lower: the practice’s price, or what you would owe through your insurance.',
         },
         {
           label: 'It counts',
-          text: 'Either way it counts toward your yearly limit. The practice reports the purchase, and the plan still pays the practice nothing.',
+          text: 'Either way it counts toward your yearly limit. The practice reports the purchase, and your insurance still pays the practice nothing.',
         },
         {
-          label: 'The plan learns',
-          text: 'The plan should not pay more for a test than a small practice can get it for.',
+          label: 'What insurers learn',
+          text: 'An insurer should not pay more for a test than a small practice can get it for.',
         },
       ],
       credit:
@@ -430,7 +430,7 @@ export class DirectPrimaryCareComponent {
           },
           {
             label: 'Medicines',
-            text: 'In a 2026 study of people with job insurance, when a generic cost the patient more than $15, Cost Plus Drugs was cheaper nearly 80% of the time. Where the patient paid more than $100, the typical bill was about $140 through the plan and about $25 at Cost Plus.',
+            text: 'In a 2026 study of people with job insurance, when a generic cost the patient more than $15, Cost Plus Drugs was cheaper nearly 80% of the time. Where the patient paid more than $100, the typical bill was about $140 through their insurance and about $25 at Cost Plus.',
           },
         ],
         sources: [
@@ -468,7 +468,7 @@ export class DirectPrimaryCareComponent {
       name: 'This page',
       from: 'My proposal',
       pays: 'The patient, or a public allowance in the patient\u2019s account',
-      reaches: 'Anyone in a public plan',
+      reaches: 'Medicare Step-Up or a public option first',
       premium: 'Lower for members',
       orders: 'Covered',
       feeLimit: 'None',
@@ -478,7 +478,7 @@ export class DirectPrimaryCareComponent {
       from: 'Law since January 2026',
       href: 'https://www.irs.gov/pub/irs-drop/n-26-05.pdf',
       pays: 'The patient, or the patient\u2019s account',
-      reaches: 'People with a high-deductible plan',
+      reaches: 'People with high-deductible insurance',
       premium: 'No change',
       orders: 'Not addressed',
       feeLimit: '$150 a month, $300 for more than one person',
@@ -521,9 +521,9 @@ export class DirectPrimaryCareComponent {
       points: [
         'The best study covers one employer for two years.',
         'Members used the emergency room 41% less. Hospital admissions were 20% lower, but that could have been chance.',
-        'In the study’s middle estimate the employer’s plan cost rose 1.3%, counting the fees and the deductible it waived for members. Its estimates ran from 7.8% higher to 5.2% lower.',
+        'In the study’s middle estimate the employer’s health care costs rose 1.3%, counting the fees and the deductible it waived for members. Its estimates ran from 7.8% higher to 5.2% lower.',
         'I have found no controlled study since.',
-        'I believe in this model more than the evidence yet supports. A public plan that makes room for it should measure the results and publish them.',
+        'I believe in this model more than the evidence yet supports. Any insurer that makes room for it should measure the results and publish them.',
       ],
       sources: [
         MILLIMAN,
@@ -545,8 +545,8 @@ export class DirectPrimaryCareComponent {
     {
       title: 'The premium cut can be gamed',
       points: [
-        'Healthy people could take the membership and the cut, leaving the plan with sicker members and higher costs.',
-        'The usual fix is to set the cut by age group, from the plan’s average primary care cost for that group, not person by person. That still favors the healthy a little.',
+        'Healthy people could take the membership and the cut, leaving the insurer with sicker members and higher costs.',
+        'The usual fix is to set the cut by age group, from the insurer’s average primary care cost for that group, not person by person. That still favors the healthy a little.',
         'Letting people start and stop in any month makes gaming easier too. I would still not lock anyone in.',
       ],
       sources: [],
@@ -565,7 +565,7 @@ export class DirectPrimaryCareComponent {
       title: 'There are not enough doctors',
       points: [
         'If every practice switched tomorrow, most people would have no doctor.',
-        'Change 6 is a direction, not a plan. I have not said how many training places, who pays for them, or how long it takes.',
+        'Change 6 is a direction, not a worked-out proposal. I have not said how many training places, who pays for them, or how long it takes.',
       ],
       sources: [],
     },
@@ -575,7 +575,7 @@ export class DirectPrimaryCareComponent {
         'Wholesale deals cover generic medicines, routine lab tests and basic scans.',
         'They do little for brand-name drugs, which were 80% of drug spending in a 2022 federal report.',
         'A handful of states bar or tightly limit doctors from dispensing medicines, and others add permits or conditions. The usual worry, as I understand it, is that a doctor who sells what they prescribe has a reason to prescribe more.',
-        'Under a public plan with low costs at the counter, these deals matter less. They help most where deductibles are high, as they are today.',
+        'Where insurance has low costs at the counter, these deals matter less. They help most where deductibles are high, as they are today.',
       ],
       sources: [
         {
@@ -591,18 +591,18 @@ export class DirectPrimaryCareComponent {
     {
       title: 'Two kinds of patient in one waiting room',
       points: [
-        'Change 4 lets a practice have members and patients it bills the plan for. Members could get the long visits and everyone else what is left.',
+        'Change 4 lets a practice have members and patients it bills insurance for. Members could get the long visits and everyone else what is left.',
         'A practice could also push people to join: pay the fee, or wait three weeks.',
-        'So a practice could not drop a patient, or make them wait longer, for saying no to a membership. That is a public rule, but only on the side of the practice the plan pays for.',
-        'The cleaner choice is all members and no plan billing, which is today’s opt-out. I did not pick it because it leaves the most people without a doctor.',
+        'So a practice could not drop a patient, or make them wait longer, for saying no to a membership. That is a public rule, but only on the side of the practice that insurance pays for.',
+        'The cleaner choice is all members and no insurance billing, which is today’s opt-out. I did not pick it because it leaves the most people without a doctor.',
       ],
       sources: [],
     },
     {
-      title: 'It needs a public plan to exist',
+      title: 'It starts with coverage that does not exist yet',
       points: [
-        'Changes 1, 3, 4 and 7 are rules for a plan that is not law.',
-        'Until one is, the same rules could be asked of private insurers, and I expect they would resist.',
+        'Changes 1, 3, 4 and 7 are written first for Medicare Step-Up or a public option, and neither is law.',
+        'Until either is, the same rules could be asked of private insurers, and I expect they would resist.',
       ],
       sources: [],
     },
