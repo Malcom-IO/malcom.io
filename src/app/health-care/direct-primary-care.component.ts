@@ -220,7 +220,7 @@ export class DirectPrimaryCareComponent {
         },
         {
           label: 'Medicare already does this',
-          text: 'A doctor who has formally opted out of Medicare can still order and certify tests and services for Medicare patients. Private insurers with a network often do not accept such orders. Insurers should follow Medicare’s rule.',
+          text: 'A doctor who has formally opted out of Medicare can still order and certify tests and services for Medicare patients. Insurers with a network often do not accept such orders. Insurers should follow Medicare’s rule.',
         },
         {
           label: 'Same limits',
@@ -521,7 +521,7 @@ export class DirectPrimaryCareComponent {
       points: [
         'The best study covers one employer for two years.',
         'Members used the emergency room 41% less. Hospital admissions were 20% lower, but that could have been chance.',
-        'In the study’s middle estimate the employer’s health insurance costs rose 1.3%, counting the fees and the deductible it waived for members. Its estimates ran from 7.8% higher to 5.2% lower.',
+        'In the study’s middle estimate the employer’s health care costs rose 1.3%, counting the fees and the deductible it waived for members. Its estimates ran from 7.8% higher to 5.2% lower.',
         'I have found no controlled study since.',
         'I believe in this model more than the evidence yet supports. Any insurer that makes room for it should measure the results and publish them.',
       ],
@@ -602,7 +602,7 @@ export class DirectPrimaryCareComponent {
       title: 'It starts with coverage that does not exist yet',
       points: [
         'Changes 1, 3, 4 and 7 are written first for Medicare Step-Up or a public option, and neither is law.',
-        'Until one is, the same rules could be asked of private insurers, and I expect they would resist.',
+        'Until either is, the same rules could be asked of private insurers, and I expect they would resist.',
       ],
       sources: [],
     },
