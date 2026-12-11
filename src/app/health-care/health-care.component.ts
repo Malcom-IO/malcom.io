@@ -153,7 +153,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <h2>Direct primary care for everyone, not just people who can pay twice</h2>
                 <p>
                   Direct primary care is a flat monthly fee paid to a doctor who has time for
-                  you. Seven changes so a public plan makes room for it and everyone can have
+                  you. Seven changes so insurance makes room for it and everyone can have
                   one.
                 </p>
                 <span class="hc-idea-go">Read the proposal <span aria-hidden="true">&rarr;</span></span>
