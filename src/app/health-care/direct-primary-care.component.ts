@@ -100,7 +100,7 @@ const MEDICARE_FEES: Source = {
 /**
  * Marcus's case that direct primary care should be a big part of the fix, and
  * how insurance should make room for it, in seven changes. The money always goes from the
- * patient to the practice; the plan never pays the practice. An opinion page and
+ * patient to the practice; insurance never pays the practice. An opinion page and
  * a working draft: each card credits what it builds on, each figure carries its
  * source, and the case against is on the page.
  */

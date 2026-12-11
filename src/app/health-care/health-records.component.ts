@@ -340,7 +340,7 @@ export class HealthRecordsComponent {
         'They say nearly 300,000 records were taken under false claims of treatment and marketed to lawyers.',
         'One company admitted requesting records as treatment and passing them to law firms, and agreed to a permanent ban from requesting records on both networks. It neither admitted nor denied the rest.',
         'Health Gorilla calls the suit "an attack on interoperability," the trade’s word for record sharing. I have found no ruling on its request to end the case.',
-        'More kinds of request that must be answered means more to abuse, so this plan needs audits and penalties I have not designed.',
+        'More kinds of request that must be answered means more to abuse, so this proposal needs audits and penalties I have not designed.',
         'A September 2026 bill from Senators Mark Warner of Virginia and Ron Wyden of Oregon would set required security standards and audits for health data.',
       ],
       sources: [
@@ -424,7 +424,7 @@ export class HealthRecordsComponent {
     {
       title: 'Washington is heading the other way',
       points: [
-        'Medicare’s own plan for record sharing is "a voluntary blueprint" and "not intended to create new regulatory burdens."',
+        'Medicare’s own effort on record sharing is "a voluntary blueprint" and "not intended to create new regulatory burdens."',
         'An October 2026 rule removed 14 of the 60 requirements for certifying a record system and left changes to the blocking rules undecided.',
       ],
       sources: [

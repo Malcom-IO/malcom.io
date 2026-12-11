@@ -38,13 +38,13 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
             <h2>Six ideas, in short</h2>
             <ol>
               <li>
-                <a routerLink="/oregon-universal-health-plan"><span aria-hidden="true">1</span><span>Oregon’s Universal Health Plan, explained <small>One public plan for the whole state, paid for with taxes</small></span></a>
+                <a routerLink="/oregon-universal-health-plan"><span aria-hidden="true">1</span><span>Oregon’s Universal Health Plan, explained <small>Public coverage for everyone in the state, paid for with taxes</small></span></a>
               </li>
               <li>
                 <a routerLink="/health-care/insurance-reforms"><span aria-hidden="true">2</span><span>Ten changes to medical insurance <small>Rules that help whoever ends up paying</small></span></a>
               </li>
               <li>
-                <a routerLink="/health-care/public-option"><span aria-hidden="true">3</span><span>What a public option would actually take <small>A government-backed plan sold next to private ones</small></span></a>
+                <a routerLink="/health-care/public-option"><span aria-hidden="true">3</span><span>What a public option would actually take <small>Government-backed insurance sold next to private insurance</small></span></a>
               </li>
               <li>
                 <a routerLink="/health-care/medicare-step-up"><span aria-hidden="true">4</span><span>Medicare Step-Up <small>A fuller Medicare anyone could choose</small></span></a>
@@ -63,7 +63,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <span class="card-eyebrow">1 &middot; Explainer &middot; Takes no position</span>
                 <h2>Oregon's Universal Health Plan, explained</h2>
                 <p>
-                  One public health plan for everyone in the state, paid for with new taxes
+                  Public coverage for everyone in the state, paid for with new taxes
                   instead of premiums. What it covers, the five tax models side by side, and a
                   calculator for what your household would pay.
                 </p>
@@ -88,7 +88,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
               </div>
               <div class="hc-figures" aria-hidden="true">
                 <div><strong>10</strong><span>changes, in order of size</span></div>
-                <div><strong>2.5&times;</strong><span>what private plans pay hospitals vs. Medicare</span></div>
+                <div><strong>2.5&times;</strong><span>what private insurers pay hospitals vs. Medicare</span></div>
                 <div><strong>&lt;1%</strong><span>of denied marketplace claims are appealed</span></div>
               </div>
             </a>
@@ -98,7 +98,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <span class="card-eyebrow">3 &middot; Explainer &middot; Working draft</span>
                 <h2>What a public option would actually take</h2>
                 <p>
-                  A government-backed plan sold next to private ones. The seven decisions that shape
+                  Government-backed insurance sold next to private insurance. The seven decisions that shape
                   one, what Medicare already has, and what Washington, Colorado and Nevada have
                   learned.
                 </p>
@@ -167,7 +167,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
           </div>
           <p class="hc-next">
             Also here: <a routerLink="/oregon-universal-health-plan/opinion">two things I would
-            change in Oregon's plan</a>.
+            change in Oregon's proposal</a>.
           </p>
         </div>
       </section>
@@ -178,7 +178,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
             <h2 class="h-section">Help me get this right</h2>
             <p>
               I am one person with a point of view and a lot of sources. If you run a
-              practice, a hospital, a health plan or a public program, or you write the laws,
+              practice, a hospital, an insurer or a public program, or you write the laws,
               you know things I do not. Tell me what is wrong and what is missing.
             </p>
             <p>

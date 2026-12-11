@@ -150,7 +150,7 @@ export class MedicareStepUpComponent {
       from: 'Center for American Progress, 2018',
       href: 'https://www.americanprogress.org/article/medicare-extra-for-all/',
       buyIn: 'Yes, open to everyone',
-      limit: 'In the new plan, by income',
+      limit: 'In the new program, by income',
       medigap: 'Not named; duplicate coverage barred',
       advantage: 'Kept under a new name',
     },
@@ -158,7 +158,7 @@ export class MedicareStepUpComponent {
 
   readonly parts: Part[] = [
     {
-      title: 'A yearly limit, and the extras Medicare Advantage plans have',
+      title: 'A yearly limit, and the extras Medicare Advantage has',
       lead: 'Medicare Step-Up sets a limit, in law, on what a member pays in a year.',
       points: [
         { label: 'Also covered', text: 'It also covers dental, vision and hearing care.' },
@@ -168,7 +168,7 @@ export class MedicareStepUpComponent {
         },
       ],
       figure: '$9,250',
-      why: "is the most a Medicare Advantage plan may leave a member owing for in-network care in 2026. The average plan's limit is $5,421. Two Senate bills would put a limit in standard Medicare: $5,000 from 2028 in the Medicare Cost Cap Act, whose sponsors include Senators Ron Wyden and Jeff Merkley of Oregon, and $6,700 in Senator Merkley's Choose Medicare Act. Senator Bernie Sanders of Vermont has a bill to add dental, hearing and vision.",
+      why: "is the most Medicare Advantage may leave a member owing for in-network care in 2026. The average limit is $5,421. Two Senate bills would put a limit in standard Medicare: $5,000 from 2028 in the Medicare Cost Cap Act, whose sponsors include Senators Ron Wyden and Jeff Merkley of Oregon, and $6,700 in Senator Merkley's Choose Medicare Act. Senator Bernie Sanders of Vermont has a bill to add dental, hearing and vision.",
       sources: [
         KFF_MA_BENEFITS,
         CHOOSE_MEDICARE,
@@ -220,12 +220,12 @@ export class MedicareStepUpComponent {
     },
     {
       title: 'People not on Medicare can buy it',
-      lead: 'Medicare Step-Up is sold on the Affordable Care Act marketplaces, such as HealthCare.gov, next to private plans.',
+      lead: 'Medicare Step-Up is sold on the Affordable Care Act marketplaces, such as HealthCare.gov, next to private insurance.',
       points: [
         { label: 'Employers', text: 'They can offer it.' },
         {
           label: 'Standard Medicare',
-          text: 'It is not sold this way: it has no yearly limit, and marketplace plans must have one.',
+          text: 'It is not sold this way: it has no yearly limit, and marketplace insurance must have one.',
         },
         {
           label: 'People on Medicare',
@@ -233,7 +233,7 @@ export class MedicareStepUpComponent {
         },
       ],
       figure: '$10,000',
-      why: 'a year is what one study estimated a Medicare buy-in would cost people aged 50 to 64 in 2022: about $8,000 less than a high-coverage (gold) marketplace plan for a 60-year-old. It also found premiums would rise 3% to 9% for people who stayed in individual-market plans. That estimate counted on Medicare paying less than private plans do; a plan paying hospitals more, as this one could, would cost more.',
+      why: 'a year is what one study estimated a Medicare buy-in would cost people aged 50 to 64 in 2022: about $8,000 less than high-coverage (gold) marketplace insurance for a 60-year-old. It also found premiums would rise 3% to 9% for people who stayed in individual-market insurance. That estimate counted on Medicare paying less than private insurers do; a buy-in paying hospitals more, as this one could, would cost more.',
       sources: [
         { label: 'RAND, 2019', href: 'https://www.rand.org/news/press/2019/11/18.html' },
         {
@@ -250,7 +250,7 @@ export class MedicareStepUpComponent {
         { label: 'A separate fund', text: 'That premium is kept in a fund separate from Medicare’s.' },
         {
           label: 'Subsidies',
-          text: 'The usual marketplace subsidies apply, as they do to any plan sold there.',
+          text: 'The usual marketplace subsidies apply, as they do to anything sold there.',
         },
         {
           label: 'People on Medicare',
@@ -262,7 +262,7 @@ export class MedicareStepUpComponent {
         },
       ],
       figure: '$202.90',
-      why: 'a month is the standard Part B premium in 2026, about a quarter of what that coverage costs for people 65 and over. Taxes pay the rest. Three Senate bills that would let people buy into a Medicare-based plan each set the buy-in premium to cover its full cost.',
+      why: 'a month is the standard Part B premium in 2026, about a quarter of what that coverage costs for people 65 and over. Taxes pay the rest. Three Senate bills that would let people buy into Medicare-based coverage each set the buy-in premium to cover its full cost.',
       sources: [
         {
           label: 'Federal Register, Part B 2026',
@@ -295,7 +295,7 @@ export class MedicareStepUpComponent {
         },
       ],
       figure: '44%',
-      why: "of the hospitals in one 2021 projection would be affected by a 200% cap on all private plans' prices, with an average revenue cut of 25% for those hospitals. Rural and critical access hospitals were exempt. In 2022, one study found, private plans paid hospitals 254% of Medicare on average. So a cap on every plan would mostly hit the hospitals that charge the most. One plan paying less moves far less money.",
+      why: "of the hospitals in one 2021 projection would be affected by a 200% cap on all private insurers' prices, with an average revenue cut of 25% for those hospitals. Rural and critical access hospitals were exempt. In 2022, one study found, private insurers paid hospitals 254% of Medicare on average. So a cap that applies to every insurer would mostly hit the hospitals that charge the most. One program paying less moves far less money.",
       sources: [
         { label: 'CRFB, 2021', href: 'https://www.crfb.org/papers/capping-hospital-prices' },
         { label: 'RAND, 2022 data', href: 'https://www.rand.org/pubs/research_reports/RRA1144-2-v2.html' },
@@ -340,7 +340,7 @@ export class MedicareStepUpComponent {
       title: 'Drugs, and members who buy in',
       points: [
         'I have not said whether Medicare Step-Up includes drug coverage or leaves it separate (Part D).',
-        'I have not said how it adds the maternity and children’s care that marketplace plans must cover.',
+        'I have not said how it adds the maternity and children’s care that marketplace insurance must cover.',
       ],
       sources: [],
     },
@@ -348,8 +348,8 @@ export class MedicareStepUpComponent {
       title: 'Whether it is cheaper',
       points: [
         'I have not picked what it pays hospitals under the 200% cap.',
-        'Near the cap its premium may not beat private plans’.',
-        'Washington’s public option is capped at 160% of Medicare overall. Its average premiums were not lower than other plans’ until 2023, its third year.',
+        'Near the cap its premium may not beat private insurers’.',
+        'Washington’s public option is capped at 160% of Medicare overall. Its average premiums were not lower than the rest of the marketplace’s until 2023, its third year.',
       ],
       sources: [
         {
@@ -371,7 +371,7 @@ export class MedicareStepUpComponent {
           href: 'https://www.kff.org/medicare/medigap-guaranteed-issue-requirements-an-overview-of-federal-and-state-rules/',
         },
         {
-          label: 'KFF, Medigap plans',
+          label: 'KFF, on Medigap',
           href: 'https://www.kff.org/medicare/issue-brief/key-facts-about-medigap-enrollment-and-premiums-for-medicare-beneficiaries/',
         },
       ],
@@ -381,7 +381,7 @@ export class MedicareStepUpComponent {
       points: [
         'In 2024 hospitals lost 12.1% on standard Medicare patients, and those rated relatively efficient lost a median of 1%.',
         'Across all payers, hospitals’ operating margin was 6.5%.',
-        'A plan that pays less than private plans, and draws members from them, would cut hospital revenue.',
+        'Coverage that pays less than private insurers, and draws members from them, would cut hospital revenue.',
       ],
       sources: [
         {
@@ -393,8 +393,8 @@ export class MedicareStepUpComponent {
     {
       title: 'Two groups that need their own path',
       points: [
-        'Nearly 8.2 million people are in special needs plans, many of them also on Medicaid.',
-        'About 5.7 million are in plans from a former employer or union.',
+        'Nearly 8.2 million people are in Medicare Advantage coverage built for special needs, many of them also on Medicaid.',
+        'About 5.7 million get Medicare Advantage through a former employer or union.',
       ],
       sources: [
         {
@@ -414,7 +414,7 @@ export class MedicareStepUpComponent {
     {
       title: 'Marketplace subsidies',
       points: [
-        'A cheaper public plan can shrink the subsidy for people who stay in private plans.',
+        'A cheaper public choice can shrink the subsidy for people who stay with private insurers.',
       ],
       sources: [],
       link: {
