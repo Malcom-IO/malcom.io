@@ -276,7 +276,7 @@ export const routes: Routes = [
       ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         "One person's case for direct primary care: a flat monthly fee paid to your doctor, " +
-        'and seven changes so a public plan makes room for it. Each figure with a source.',
+        'and seven changes so insurance makes room for it. Each figure with a source.',
     } satisfies SeoData,
   },
   { path: '**', redirectTo: '' },
