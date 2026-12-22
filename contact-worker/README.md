@@ -18,7 +18,7 @@ in Cloudflare (encrypted) and injected at runtime — safe to keep in the public
 
 ```bash
 cd contact-worker
-npm install
+npm ci
 npx wrangler login
 
 # secrets — stored in Cloudflare, never committed:
@@ -39,6 +39,12 @@ Hand that URL + your **Turnstile site key** over to wire up the front-end form.
 - `MAIL_FROM` — the sender; must be on your Resend-verified domain
   (`contact@malcom.io`). Until the domain is verified, Resend only lets you send
   from `onboarding@resend.dev` to your own account email — useful for a first test.
+
+## Tests
+
+`npm test` runs the Worker's own tests with every network call stubbed: nothing is
+sent and no install is needed. The site's deploy workflow runs them too, but it does
+**not** deploy this Worker. After a change here, run `npx wrangler deploy` yourself.
 
 ## Local test
 

@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Set up Node (from .nvmrc → 24 LTS)
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -36,6 +36,9 @@ jobs:
         run: npm test
         env:
           CI: true
+
+      - name: Run contact Worker tests
+        run: npm --prefix contact-worker test
 
       - name: Build (prerendered static site)
         run: npm run build
