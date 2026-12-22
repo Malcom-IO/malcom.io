@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { QuillquestShellComponent } from '../quillquest/quillquest-shell.component';
+import { HEALTH_PACKAGE } from './health-package';
 
 interface Source {
   label: string;
@@ -70,7 +71,8 @@ const CHOOSE_MEDICARE: Source = {
   templateUrl: './medicare-step-up.component.html',
 })
 export class MedicareStepUpComponent {
-  readonly updated = 'December 11, 2026';
+  readonly updated = 'December 21, 2026';
+  readonly healthPackage = HEALTH_PACKAGE;
 
   /** Earlier proposals, set against this one. No href marks this page's own row. */
   readonly comparisons: Comparison[] = [

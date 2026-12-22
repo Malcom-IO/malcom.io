@@ -82,12 +82,12 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <h2>Ten changes to medical insurance</h2>
                 <p>
                   Rules that would make insurance work better whoever ends up paying for it, from
-                  capping hospital prices to ending slow approvals and wrongful denials.
+                  capping hospital prices to faster approvals and denials that are easier to overturn.
                 </p>
                 <span class="hc-idea-go">Read the ten <span aria-hidden="true">&rarr;</span></span>
               </div>
               <div class="hc-figures" aria-hidden="true">
-                <div><strong>10</strong><span>changes, in order of size</span></div>
+                <div><strong>10</strong><span>changes, hospital prices first</span></div>
                 <div><strong>2.5&times;</strong><span>what private insurers pay hospitals vs. Medicare</span></div>
                 <div><strong>&lt;1%</strong><span>of denied marketplace claims are appealed</span></div>
               </div>
@@ -135,7 +135,7 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
                 <h2>Getting health records out shouldn't be this hard</h2>
                 <p>
                   The format, the law and the national network for sharing records already
-                  exist. Joining is voluntary and most requests can go unanswered. Three changes
+                  exist. Joining is voluntary and most kinds of request can go unanswered. Three changes
                   that would fix that.
                 </p>
                 <span class="hc-idea-go">Read the proposal <span aria-hidden="true">&rarr;</span></span>
@@ -169,6 +169,22 @@ import { QuillquestShellComponent } from '../quillquest/quillquest-shell.compone
             Also here: <a routerLink="/oregon-universal-health-plan/opinion">two things I would
             change in Oregon's proposal</a>.
           </p>
+        </div>
+      </section>
+
+      <section class="section pt-0" id="fit">
+        <div class="container">
+          <div class="hc-wide">
+            <h2 class="h-section">How these fit together</h2>
+            <p class="hc-intro">These are separate ideas, not one package.</p>
+            <ul class="hc-points hc-hero-points">
+              <li><strong>The ten changes</strong> fix the insurance most people have now, job-based coverage included.</li>
+              <li><strong>Medicare Step-Up</strong> is public coverage you could choose instead. The public option page covers what any choice like that has to settle.</li>
+              <li><strong>Direct primary care</strong> works alongside coverage: members pay their doctor directly, and insurance covers the rest. I would start it in Medicare Step-Up or a public option.</li>
+              <li><strong>The records changes</strong> apply whoever pays.</li>
+              <li><strong>Oregon's proposal</strong> is a separate route, for one state: public coverage for everyone, paid for with taxes.</li>
+            </ul>
+          </div>
         </div>
       </section>
 

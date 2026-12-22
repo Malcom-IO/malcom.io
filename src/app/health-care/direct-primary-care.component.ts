@@ -112,7 +112,7 @@ const MEDICARE_FEES: Source = {
   templateUrl: './direct-primary-care.component.html',
 })
 export class DirectPrimaryCareComponent {
-  readonly updated = 'December 11, 2026';
+  readonly updated = 'December 21, 2026';
   readonly milliman = MILLIMAN;
   readonly hint = HINT;
   readonly aafp = AAFP;
@@ -297,7 +297,8 @@ export class DirectPrimaryCareComponent {
         'The ownership rule comes from the Break Up Big Medicine Act, a 2026 bill by ' +
         'Senators Elizabeth Warren of Massachusetts and Josh Hawley of Missouri. It covers ' +
         'insurers, drug benefit managers and drug wholesalers. It does not cover ' +
-        'investors. A September 2026 bill reaches outside owners of any kind: the Stop Corporate Takeovers of ' +
+        'investors. A September 2026 bill reaches outside owners such as private equity, with exceptions ' +
+        'for hospitals and nonprofits: the Stop Corporate Takeovers of ' +
         'Physicians Act, from Senator Warren with Senators Ron Wyden and Jeff Merkley of ' +
         'Oregon, and from Representative Val Hoyle of Oregon in the House. The ' +
         'ownership rule is change 8 in my list of changes to medical insurance.',
@@ -471,7 +472,7 @@ export class DirectPrimaryCareComponent {
       reaches: 'Medicare Step-Up or a public option first',
       premium: 'Lower for members',
       orders: 'Covered',
-      feeLimit: 'None',
+      feeLimit: 'None, except that the allowance counts as full payment',
     },
     {
       name: 'Health savings account rule',

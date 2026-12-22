@@ -14,6 +14,7 @@ import { Router, RouterLink } from '@angular/router';
 import { enhanceExplainer, explainerHtml } from 'oregon-uhp-explainer/explainer';
 import type { EnhancedExplainer } from 'oregon-uhp-explainer/explainer';
 import { QuillquestShellComponent } from '../quillquest/quillquest-shell.component';
+import { anchorOffset, hashId } from '../shared/anchor-offset';
 import { ThemeService, defaultTheme } from '../shared/theme.service';
 
 /**
@@ -86,7 +87,7 @@ export class OregonHealthPlanComponent {
     inject(DestroyRef).onDestroy(() => {
       page?.destroy();
       if (jump) cancelAnimationFrame(jump); // never set during prerender
-      scroller.setOffset([0, 0]);
+      scroller.setOffset(() => anchorOffset(host.ownerDocument, 'section'));
     });
 
     // The router's anchor scrolling ignores CSS scroll-margin, and the
@@ -96,17 +97,7 @@ export class OregonHealthPlanComponent {
     // A section link (#calculator) would otherwise land the section's own top
     // padding below the navbar too, so its heading sits ~90px down; the offset
     // drops that padding so the heading, not the section box, lands under the bar.
-    scroller.setOffset(() => {
-      const doc = host.ownerDocument;
-      const nav = doc.querySelector('.malcom-navbar');
-      const below = nav ? Math.ceil(nav.getBoundingClientRect().bottom) + 16 : 0;
-      const id = hashId(doc);
-      const target = id ? doc.getElementById(id) : null;
-      const pad = target?.matches('.xp-section')
-        ? parseFloat(doc.defaultView?.getComputedStyle(target).paddingTop ?? '') || 0
-        : 0;
-      return [0, Math.max(0, below - pad)];
-    });
+    scroller.setOffset(() => anchorOffset(host.ownerDocument, '.xp-section'));
 
     // The site's light and dark switch drives the page and both calculators.
     effect(() => {
@@ -127,14 +118,5 @@ export class OregonHealthPlanComponent {
         jump = requestAnimationFrame(() => scroller.scrollToAnchor(id));
       }
     });
-  }
-}
-
-/** The id named by the address's hash; a malformed escape gives none. */
-function hashId(doc: Document): string {
-  try {
-    return decodeURIComponent(doc.location.hash.slice(1));
-  } catch {
-    return '';
   }
 }

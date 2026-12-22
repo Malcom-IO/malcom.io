@@ -148,15 +148,19 @@
                     or in part.
                   </li>
                   <li>
-                    On December 2, 2026 the House passed a bill that makes insurers report their
-                    denials and lets Medicare set deadlines for these decisions. The Senate version is
-                    led by Senator Roger Marshall of Kansas, with Senator Jeff Merkley of
-                    Oregon among its first sponsors.
+                    Since 2026 these insurers have had 7 days to answer, or 72 hours if the
+                    request is urgent, and must post their overall denial rates.
+                  </li>
+                  <li>
+                    On December 20, 2026 Congress passed a health package that would make them
+                    publish denials for each kind of care from 2029 and let Medicare shorten
+                    the deadlines. It is {{ healthPackage.status }}.
                   </li>
                 </ul>
                 <a class="hc-source" href="https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/">KFF, 2024 data</a><span>, </span>
-                <a class="hc-source" href="https://www.govinfo.gov/content/pkg/BILLS-119hr3514eh/html/BILLS-119hr3514eh.htm">House-passed bill</a><span>, </span>
-                <a class="hc-source" href="https://www.govinfo.gov/content/pkg/BILLS-119s1816is/html/BILLS-119s1816is.htm">Senate bill</a>
+                <a class="hc-source" href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">Medicare agency, on the 2026 rule</a><span>, </span>
+                <a class="hc-source" [href]="healthPackage.text">Health package, as passed</a><span>, </span>
+                <a class="hc-source" [href]="healthPackage.vote">American Hospital Association, on the vote</a>
               </li>
             </ul>
           </div>
@@ -226,7 +230,7 @@
           these bills, named below.
         </p>
         <div class="brand-card glow glow-blue glow-tl edge-top hc-panel">
-          <table class="hc-compare">
+          <table class="hc-compare" aria-label="Other proposals beside this one">
             <thead>
               <tr>
                 <th scope="col">Proposal</th>

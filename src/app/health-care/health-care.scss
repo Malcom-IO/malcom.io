@@ -335,10 +335,14 @@ a:not(.btn) {
   white-space: nowrap;
   border: 1px solid color-mix(in srgb, var(--t) 45%, transparent);
   background: color-mix(in srgb, var(--t) 12%, transparent);
-  color: var(--t);
+  // Pulled toward the ink color: on its own tint the plain color misses 4.5:1.
+  color: color-mix(in srgb, var(--t) 82%, var(--emphasis));
 }
 .hc-tag--saves {
   --t: var(--brand-bright);
+}
+.hc-tag--small {
+  --t: var(--teal-text);
 }
 .hc-tag--harm {
   --t: var(--info-text);

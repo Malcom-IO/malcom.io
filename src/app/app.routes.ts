@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { QuillquestComponent } from './quillquest/quillquest.component';
+import { NotFoundComponent } from './not-found/not-found.component';
 import { PrivacyComponent } from './privacy/privacy.component';
 import { SeoData } from './shared/seo-title-strategy';
 
@@ -64,8 +65,8 @@ const QUILLQUEST_APP = {
   url: 'https://quillquest.net/',
   image: QQ_OG_IMAGE,
   description:
-    'A free learning game for grades 3–8 — spelling, times tables, division and touch typing. ' +
-    'The iOS and Android apps play offline. No ads, no tracking, and no accounts.',
+    'A free learning game for grades 3–8: spelling, times tables and division, plus touch typing in ' +
+    'the browser. The iOS and Android apps play offline. No ads, no tracking, and no accounts.',
   audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
   // Live on both stores — App Store (2026-07-15) + Google Play (2026-07-21).
   // InStock reflects that the app is now downloadable.
@@ -198,7 +199,7 @@ export const routes: Routes = [
     } satisfies SeoData,
   },
   {
-    // Opinion, and labeled a working draft: ten insurance reforms, largest first.
+    // Opinion, and labeled a working draft: ten insurance reforms, hospital prices first.
     path: 'health-care/insurance-reforms',
     loadComponent: () =>
       import('./health-care/insurance-reforms.component').then(
@@ -258,7 +259,7 @@ export const routes: Routes = [
       ogImageAlt: 'Health care is a mess. Here are some ideas. From a health care software engineer, with sources.',
       description:
         "One person's proposal: the standards and the network for sharing health records " +
-        'exist, but most requests can go unanswered. Three changes, each figure with a source.',
+        'exist, but most kinds of request can go unanswered. Three changes, each figure with a source.',
     } satisfies SeoData,
   },
   {
@@ -279,5 +280,12 @@ export const routes: Routes = [
         'and seven changes so insurance makes room for it. Each figure with a source.',
     } satisfies SeoData,
   },
-  { path: '**', redirectTo: '' },
+  {
+    // GitHub Pages answers an unknown address with 404.html, the app's empty shell,
+    // and a real 404 status. Say so instead of quietly showing the homepage.
+    path: '**',
+    component: NotFoundComponent,
+    title: 'Page not found | Malcom IO',
+    data: { robots: 'noindex' } satisfies SeoData,
+  },
 ];

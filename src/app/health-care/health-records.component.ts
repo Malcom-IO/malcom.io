@@ -72,7 +72,7 @@ const HOSPITALS_2025: Source = {
   templateUrl: './health-records.component.html',
 })
 export class HealthRecordsComponent {
-  readonly updated = 'December 11, 2026';
+  readonly updated = 'December 21, 2026';
 
   readonly parts: Part[] = [
     {

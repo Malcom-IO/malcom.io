@@ -2,9 +2,10 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { QuillquestShellComponent } from '../quillquest/quillquest-shell.component';
+import { HEALTH_PACKAGE } from './health-package';
 
 /** What a change mostly does. Drives the colored tag on each card. */
-type Effect = 'saves' | 'harm' | 'costs';
+type Effect = 'saves' | 'small' | 'harm' | 'costs';
 
 interface Source {
   label: string;
@@ -79,12 +80,13 @@ interface Reform {
 
 const EFFECT_LABEL: Record<Effect, string> = {
   saves: 'Lowers spending',
+  small: 'Small effect on spending',
   harm: 'Less delay and denial',
   costs: 'Adds a little to premiums',
 };
 
 /**
- * Marcus's ten insurance reforms, in order of size. Changes 8 to 10 draw on a
+ * Marcus's ten insurance reforms, hospital prices first. Changes 8 to 10 draw on a
  * Weekly Show episode and on bills in Congress, and each says so on its card. An opinion page and a
  * working draft: every figure carries its source, and the page asks readers to
  * correct it. Keep each card to a one-sentence rule, a few short labeled points, one figure and one link.
@@ -97,13 +99,13 @@ const EFFECT_LABEL: Record<Effect, string> = {
   templateUrl: './insurance-reforms.component.html',
 })
 export class InsuranceReformsComponent {
-  readonly updated = 'December 11, 2026';
+  readonly updated = 'December 21, 2026';
   readonly episode = EPISODE;
   readonly effectLabel = EFFECT_LABEL;
 
   readonly reforms: Reform[] = [
     {
-      title: 'Cap what hospitals can charge',
+      title: 'Cap what hospitals can be paid',
       // Bar lengths are shares of 250%.
       bars: {
         caption: 'What a hospital is paid, as a share of Medicare',
@@ -113,7 +115,7 @@ export class InsuranceReformsComponent {
           { label: 'Private insurers today', value: 'About 250%', percent: 100, tone: 'warn' },
         ],
       },
-      lead: 'No hospital may charge any payer more than a set multiple of what Medicare pays.',
+      lead: 'No hospital may collect from any payer more than a set multiple of what Medicare pays.',
       points: [
         {
           label: 'A ceiling, not a price list',
@@ -121,7 +123,7 @@ export class InsuranceReformsComponent {
         },
         {
           label: 'Why it reaches everyone',
-          text: 'The rule is on what a hospital may charge, not on what an insurer or employer must pay. That is how it can reach the job-based coverage that state insurance law cannot.',
+          text: 'The rule is on what a hospital may collect, not on what an insurer or employer must pay. That is how it can reach the job-based coverage that state insurance law cannot.',
         },
         {
           label: 'The legal footing',
@@ -188,8 +190,12 @@ export class InsuranceReformsComponent {
       lead: "Whether treatment is medically necessary is judged by independent specialty-society guidelines, not the insurer's own criteria.",
       points: [
         {
-          label: 'Disputes',
-          text: 'Disputes go to outside review, and the result is binding.',
+          label: 'Already law',
+          text: 'For most coverage, job-based included, a denial that turns on medical judgment can go to outside review, and the result binds the insurer or employer.',
+        },
+        {
+          label: 'What is new',
+          text: 'The standard the reviewer applies: the doctors\u2019 guidelines, not the insurer\u2019s.',
         },
       ],
       congress:
@@ -205,6 +211,7 @@ export class InsuranceReformsComponent {
         href: 'https://california.public.law/codes/health_and_safety_code_section_1374.721',
       },
       more: [
+        { label: 'Federal outside review rule', href: 'https://www.law.cornell.edu/cfr/text/29/2590.715-2719' },
         { label: "Medicare Advantage Improvement Act", href: 'https://www.govinfo.gov/content/pkg/BILLS-119s4384is/html/BILLS-119s4384is.htm' },
       ],
       effect: 'harm',
@@ -220,32 +227,40 @@ export class InsuranceReformsComponent {
           text: 'The 72 hours are counted from the first request.',
         },
         {
+          label: 'Today',
+          text: 'Job-based insurance has 72 hours for urgent requests and 15 days for the rest, which it can extend once by 15 more. A missed deadline lets you go to court. It does not approve the request.',
+        },
+        {
           label: 'Fewer requests',
           text: 'Doctors who are almost always approved skip the step automatically.',
         },
       ],
       congress:
-        'Medicare Advantage only, and not law yet. On December 2, 2026 the House passed ' +
-        'the Improving Seniors\u2019 Timely Access to Care Act. It makes those insurers take ' +
-        'requests electronically and report their denials, and it lets Medicare set ' +
-        'deadlines of 7 days or fewer if it finds that practical. It does not set a ' +
-        'deadline itself. Senator Roger Marshall of Kansas leads the Senate bill, and ' +
-        'Senator Jeff Merkley of Oregon is one of its first sponsors. On December 10 ' +
-        'Senators Mike Crapo of Idaho, Ron Wyden of Oregon, Bill Cassidy of Louisiana ' +
-        'and Bernie Sanders of Vermont introduced a package that, by their summary, ' +
-        'would require an answer within three days. The text is not yet published. ' +
-        'Neither approves a request when the deadline passes. I have found no ' +
-        'bill that sets a deadline for job-based insurance, which covers most workers.',
+        'Medicare Advantage only. On December 20, 2026 Congress passed a health package, ' +
+        'the Health Care Extenders and Improvement Act. It is ' + HEALTH_PACKAGE.status + '. ' +
+        'Since 2026 those insurers have had to post their overall denial rates. From ' +
+        '2029 the package also makes them take requests electronically and publish ' +
+        'denials for each kind of care. It lets Medicare set deadlines of 7 days or fewer if it finds ' +
+        'that practical, but sets none itself, and it does not approve a request when a ' +
+        'deadline passes. Senators Mike Crapo of Idaho, Ron Wyden of Oregon, Bill Cassidy ' +
+        'of Louisiana and Bernie Sanders of Vermont introduced the Senate version. Much the same ' +
+        'rules had passed the House on their own on December 2, in a bill that Senator ' +
+        'Roger Marshall of Kansas leads in the Senate, with Senator Jeff Merkley of Oregon ' +
+        'among its first sponsors. I have found no bill that shortens the deadlines for ' +
+        'job-based insurance, which covers most workers.',
       figure: '7.7%',
-      why: 'of 52.8 million Medicare Advantage requests were denied in 2024. The federal deadline rule that took effect in 2026 does not cover job-based insurance, insurance sold on the federal marketplace, or drugs.',
+      why: 'of 52.8 million Medicare Advantage requests were denied in 2024. A federal rule that took effect in 2026 gives those insurers 7 days to answer, or 72 hours if the request is urgent. Those deadlines do not cover job-based insurance, insurance sold on the federal marketplace, or drugs.',
       source: {
         label: 'KFF, Medicare Advantage 2024',
         href: 'https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/',
       },
       more: [
-        { label: "House-passed bill", href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr3514eh/html/BILLS-119hr3514eh.htm' },
-        { label: "Senate bill", href: 'https://www.govinfo.gov/content/pkg/BILLS-119s1816is/html/BILLS-119s1816is.htm' },
-        { label: "Senate health package, December 2026", href: 'https://www.finance.senate.gov/chairmans-news/senate-finance-help-leaders-introduce-bipartisan-health-care-package/' },
+        { label: 'Medicare agency, on the 2026 rule', href: 'https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f' },
+        { label: 'Federal deadlines for job-based insurance', href: 'https://www.law.cornell.edu/cfr/text/29/2560.503-1' },
+        { label: 'Health package, as passed', href: HEALTH_PACKAGE.text },
+        { label: 'American Hospital Association, on the vote', href: HEALTH_PACKAGE.vote },
+        { label: 'The December 2 House bill', href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr3514eh/html/BILLS-119hr3514eh.htm' },
+        { label: 'Its Senate version', href: 'https://www.govinfo.gov/content/pkg/BILLS-119s1816is/html/BILLS-119s1816is.htm' },
       ],
       effect: 'harm',
       who: 'Congress, for job-based insurance',
@@ -263,25 +278,31 @@ export class InsuranceReformsComponent {
           label: 'The pattern',
           text: 'High overturn rates bring fines.',
         },
+        {
+          label: 'Already law, mostly unused',
+          text: 'The Affordable Care Act requires insurers and employers to report how many claims they deny. So far the government collects it only for insurance sold through HealthCare.gov.',
+        },
       ],
       congress:
-        'Reporting only, and not law. The House-passed bill in change 3 makes Medicare ' +
-        'Advantage insurers publish their ' +
-        'denials. A 2026 House bill from Representative Craig Goldman of Texas would ' +
+        'Reporting only. Since 2026 Medicare Advantage insurers have had to post their ' +
+        'overall denial rates. The package in change 3 would make them publish denials ' +
+        'for each kind of care from 2029. A 2026 House bill from Representative Craig Goldman of Texas would ' +
         'make employers and insurers post their denial rates too. Neither adds a ' +
         'penalty for a pattern of wrong denials.',
       figure: '81%',
-      why: 'of appealed Medicare Advantage prior approval denials were overturned in full or in part in 2024. Only 11.5% of those denials were appealed, so this is not a rate for all denials.',
+      why: 'of appealed Medicare Advantage prior approval denials were overturned in full or in part in 2024. Only 11.5% of those denials were appealed, so this is not a rate for all denials. On HealthCare.gov the same year, insurers upheld 66% of the appeals they decided.',
       source: {
         label: 'KFF, Medicare Advantage 2024',
         href: 'https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/',
       },
       more: [
-        { label: "House-passed bill", href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr3514eh/html/BILLS-119hr3514eh.htm' },
+        { label: 'KFF, HealthCare.gov 2024', href: 'https://www.kff.org/private-insurance/claims-denials-and-appeals-in-aca-marketplace-plans-in-2024/' },
+        { label: 'The reporting law', href: 'https://www.law.cornell.edu/uscode/text/42/300gg-15a' },
+        { label: 'Health package, as passed', href: HEALTH_PACKAGE.text },
         { label: "Denial rates bill", href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr9396ih/html/BILLS-119hr9396ih.htm' },
       ],
       effect: 'harm',
-      who: 'Congress, for job-based insurance',
+      who: 'A federal agency, then Congress',
       glow: 'glow-rose',
     },
     {
@@ -298,18 +319,18 @@ export class InsuranceReformsComponent {
         },
       ],
       congress:
-        'None. I have found no bill for one rulebook. The December 2026 Senate package ' +
-        'would have employers and insurers tell a member, item by item, when ' +
-        'prior approval applies. ' +
+        'None. I have found no bill for one rulebook. The package in change 3 ' +
+        'would, from 2029, have employers and insurers tell a member who asks, item by item, ' +
+        'whether prior approval applies. ' +
         'That is disclosure, not one set of rules.',
       figure: '40%',
-      why: 'of medical prior approvals were fully electronic in the 2025 industry index.',
+      why: 'of medical prior approvals were fully electronic in the 2025 industry index. Both sides are behind: 63% of medical insurers were still building the new electronic connection, and 20% of providers had started.',
       source: {
         label: 'CAQH Index, 2025',
         href: 'https://index.caqh.org/hubfs/Index/CAQH_IndexReport_2025_Executive%20Report_v6.pdf',
       },
       more: [
-        { label: "Senate health package, December 2026", href: 'https://www.finance.senate.gov/chairmans-news/senate-finance-help-leaders-introduce-bipartisan-health-care-package/' },
+        { label: 'Health package, as passed', href: HEALTH_PACKAGE.text },
       ],
       effect: 'harm',
       who: 'A federal agency',
@@ -359,7 +380,11 @@ export class InsuranceReformsComponent {
         },
         {
           label: 'Who it skips',
-          text: 'Apply it to employers that pay their workers’ claims themselves, which it skips today.',
+          text: 'Employers that pay their workers’ claims themselves. They charge no premium to cap, so make the companies that run that coverage disclose their fees, and cap those.',
+        },
+        {
+          label: 'Do not expect much',
+          text: 'Insurers’ profit margins swing but are thin: 2.2% in 2023, 0.4% in 2025 and 4.1% in the first half of 2026, by their state filings. A 2019 study found insurers met the current rule by paying more in claims, not by lowering premiums.',
         },
       ],
       congress:
@@ -374,8 +399,14 @@ export class InsuranceReformsComponent {
         label: 'AMA, from federal spending data',
         href: 'https://www.ama-assn.org/system/files/prp-national-health-expenditures-increased-healthcare-utilization.pdf',
       },
-      more: [{ label: 'Care Over Profits Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr7861ih/html/BILLS-119hr7861ih.htm' }],
-      effect: 'saves',
+      more: [
+        { label: 'State insurance regulators, first half of 2026', href: 'https://content.naic.org/sites/default/files/health-2026-mid-year-industry-report.pdf' },
+        { label: 'State insurance regulators, 2025', href: 'https://content.naic.org/sites/default/files/2025-annual-health-industry-commentary.pdf' },
+        { label: 'State insurance regulators, 2024', href: 'https://content.naic.org/sites/default/files/2024-annual-health-industry-commentary.pdf' },
+        { label: 'American Economic Association, on the 2019 study', href: 'https://www.aeaweb.org/research/regulating-health-insurers-aca-medical-loss-ratio' },
+        { label: 'Care Over Profits Act', href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr7861ih/html/BILLS-119hr7861ih.htm' },
+      ],
+      effect: 'small',
       who: 'Congress',
       glow: 'glow-violet glow-tl',
     },
@@ -493,11 +524,10 @@ export class InsuranceReformsComponent {
         'Weekly Show: a rebate collected while you are still paying your deductible goes ' +
         'to your employer, not to you.',
       congress:
-        'Medicaid only, and not law. The 2026 law left Medicaid out. A bill from ' +
-        'Senators Mike Crapo of Idaho and ' +
-        'Ron Wyden of Oregon would stop benefit managers from keeping the difference ' +
-        'between what they charge Medicaid and what they pay the pharmacy. That ban is ' +
-        'in the December 2026 Senate package. I have found no bill that applies a flat ' +
+        'Medicaid only. The 2026 law left Medicaid out. The package in change 3, once signed, would stop ' +
+        'benefit managers from keeping the difference between what they charge Medicaid ' +
+        'insurers and what they pay the pharmacy, and limit them to a fee. Senators Mike ' +
+        'Crapo of Idaho and Ron Wyden of Oregon had proposed that in a bill of their own. I have found no bill that applies a flat ' +
         'fee to all drug coverage.',
       figure: '80%',
       why: 'of prescription claims in 2025 went through three benefit managers: CVS Caremark, Express Scripts and Optum Rx. Each is owned by a company that also owns an insurer, which is why change 8 comes first.',
@@ -515,7 +545,7 @@ export class InsuranceReformsComponent {
           href: 'https://fiercehealthcare.com/payer/cbo-hhs-rebate-rule-would-boost-federal-spending-by-177b-lead-to-higher-part-d-premiums',
         },
         { label: "Crapo and Wyden bill", href: 'https://www.govinfo.gov/content/pkg/BILLS-119s3345is/html/BILLS-119s3345is.htm' },
-        { label: "Senate health package, December 2026", href: 'https://www.finance.senate.gov/chairmans-news/senate-finance-help-leaders-introduce-bipartisan-health-care-package/' },
+        { label: 'Health package, as passed', href: HEALTH_PACKAGE.text },
         { label: 'The Weekly Show, at 1 hour 9 minutes', href: EPISODE + '&t=4150s' },
       ],
       effect: 'saves',
@@ -541,10 +571,11 @@ export class InsuranceReformsComponent {
         'John Hickenlooper of Colorado, would require actual prices. A Senate committee ' +
         'approved it 21 to 1 in July 2026.',
       congress:
-        'Price posting only, and not law. The full Senate has not voted on the Price ' +
-        'Tags Act. The December 2026 Senate package would ' +
-        'write the price posting rules for hospitals, insurers and employers into law. Neither ' +
-        'opens the contracts themselves.',
+        'Part of it. The package in change 3, once signed, would write the price posting rules for hospitals, ' +
+        'insurers and employers into law. For employers with 50 or more workers it would also ' +
+        'bar contracts that limit audits, claims data or what the employer can learn ' +
+        'about fees. It would not open the contracts to anyone else. The full Senate has not voted on ' +
+        'the Price Tags Act.',
       figure: 'More than 1,300 pages',
       why: 'is the length of the City of Dallas\u2019s contract with its benefit manager, Mark Cuban said. He says such contracts promise in one section to pass along all rebates, and in another let the company decide what counts as a rebate.',
       source: { label: 'The Weekly Show, at 17 minutes', href: EPISODE + '&t=1040s' },
@@ -557,7 +588,7 @@ export class InsuranceReformsComponent {
           label: 'Price Tags Act status',
           href: 'https://www.hfma.org/price-transparency/healthcare-price-transparency-legislation-2/',
         },
-        { label: "Senate health package, December 2026", href: 'https://www.finance.senate.gov/chairmans-news/senate-finance-help-leaders-introduce-bipartisan-health-care-package/' },
+        { label: 'Health package, as passed', href: HEALTH_PACKAGE.text },
 
       ],
       effect: 'saves',
@@ -598,26 +629,17 @@ export class InsuranceReformsComponent {
       from: 'Senators Marshall and Whitehouse, 2026',
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119s4384is/html/BILLS-119s4384is.htm',
       shares: 'Limits rules insurers write for themselves',
-      further: 'Doctors\u2019 guidelines set the standard, and outside review is binding',
+      further: 'Doctors\u2019 guidelines set the standard, for all insurance',
       covers: 'Medicare Advantage',
     },
     {
-      change: '3 and 4',
-      bill: 'Improving Seniors\u2019 Timely Access to Care Act',
-      from: 'Passed the House, December 2026; Senator Marshall leads it in the Senate',
-      href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr3514eh/html/BILLS-119hr3514eh.htm',
-      shares: 'Electronic requests, published denials, deadlines if Medicare sets them',
-      further: '72 hours for every insurer, approval when the deadline passes, penalties',
-      covers: 'Medicare Advantage',
-    },
-    {
-      change: '3, 5, 9 and 10',
+      change: '3, 4, 5, 9 and 10',
       bill: 'Health Care Extenders and Improvement Act',
-      from: 'Senators Crapo, Wyden, Cassidy and Sanders, December 2026',
-      href: 'https://www.finance.senate.gov/chairmans-news/senate-finance-help-leaders-introduce-bipartisan-health-care-package/',
-      shares: 'By its sponsors\u2019 summary: answers in three days, posted prices, a Medicaid rule for benefit managers',
-      further: 'All insurance, open contracts, a flat fee everywhere',
-      covers: 'Mostly Medicare Advantage and Medicaid; disclosure only for job-based insurance',
+      from: 'Passed by Congress December 20, 2026; waiting for the president\u2019s signature',
+      href: HEALTH_PACKAGE.text,
+      shares: 'Electronic requests, denials published by kind of care, posted prices, employer audits, a fee for benefit managers',
+      further: '72 hours for every insurer, approval when the deadline passes, penalties, a flat fee everywhere, contracts anyone can read',
+      covers: 'Prior approval and denials: Medicare Advantage. Benefit managers: Medicaid. Prices: hospitals, insurers and employers. Audits: employers with 50 or more workers.',
     },
     {
       change: '4',
@@ -643,7 +665,7 @@ export class InsuranceReformsComponent {
       from: 'Representative Barrett of Michigan, 2026',
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119hr7861ih/html/BILLS-119hr7861ih.htm',
       shares: 'More of each premium must go to care: 85%, up from 80%',
-      further: 'Employers that pay their workers’ claims themselves, or nonprofit status',
+      further: 'Fees for running employers\u2019 own coverage, or nonprofit status',
       covers: 'Insurance sold to individuals and small employers',
     },
     {
@@ -661,7 +683,7 @@ export class InsuranceReformsComponent {
       from: 'Senators Warren, Wyden and Merkley; Representative Hoyle, 2026',
       href: 'https://www.govinfo.gov/content/pkg/BILLS-119s5419is/html/BILLS-119s5419is.htm',
       shares: 'Doctors\u2019 practices stay out of corporate hands',
-      further: 'Pharmacies too; the bill reaches outside owners of any kind, which mine does not',
+      further: 'Pharmacies too; the bill reaches outside owners such as private equity, which mine does not',
       covers: 'Medical practices',
     },
     {
