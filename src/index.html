@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-bs-theme="dark">
+<html lang="en" class="no-js" data-theme="dark" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
   <title>Malcom IO — Custom software, healthcare systems to Mac apps</title>
@@ -15,6 +15,8 @@
        with shared/theme.service.ts. -->
   <script>
     (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
       try {
         var path = location.pathname.replace(/\/+$/, '');
         var prefix = '/oregon-universal-health-plan';
@@ -23,7 +25,6 @@
         try { theme = localStorage.getItem(oregon ? 'theme-oregon' : 'theme'); } catch (e) {}
         // No saved choice: the part's own default, in case this markup is the 404 fallback.
         if (theme !== 'light' && theme !== 'dark') theme = oregon ? 'light' : 'dark';
-        var root = document.documentElement;
         root.setAttribute('data-theme', theme);
         root.setAttribute('data-bs-theme', theme);
         var meta = document.querySelector('meta[name="theme-color"]');
@@ -31,8 +32,6 @@
       } catch (e) {}
     })();
   </script>
-  <!-- Without JavaScript the switch cannot work. -->
-  <noscript><style>.theme-toggle { display: none !important; }</style></noscript>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">

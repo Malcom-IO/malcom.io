@@ -76,7 +76,7 @@ const CBO_2021: Source = { label: 'CBO, 2021', href: 'https://www.cbo.gov/public
   templateUrl: './public-option.component.html',
 })
 export class PublicOptionComponent {
-  readonly updated = 'December 11, 2026';
+  readonly updated = 'December 21, 2026';
 
   /** Bills in the 2025-2026 Congress, by the first five decisions. */
   readonly comparisons: Comparison[] = [
@@ -281,7 +281,7 @@ export class PublicOptionComponent {
     },
     {
       title: 'What it costs to run',
-      lead: 'CBO expects it to cost more to run than traditional Medicare, the part the government runs itself.',
+      lead: 'CBO expects it to cost more to run than standard Medicare, the part the government runs itself.',
       points: [
         { label: 'Why', text: 'It would be smaller than Medicare.' },
         {
@@ -293,12 +293,12 @@ export class PublicOptionComponent {
       bars: {
         caption: 'Share of spending that went to administration, 2020',
         rows: [
-          { label: 'Traditional Medicare', value: '2%', percent: 17, tone: 'good' },
+          { label: 'Standard Medicare', value: '2%', percent: 17, tone: 'good' },
           { label: 'Private insurers, profit included', value: '12%', percent: 100, tone: 'warn' },
         ],
       },
       figure: '2% vs 12%',
-      why: 'of spending went to administration in 2020: 2% in traditional Medicare, 12% in private insurance, where the figure includes profit.',
+      why: 'of spending went to administration in 2020: 2% in standard Medicare, 12% in private insurance, where the figure includes profit.',
       sources: [CBO_2021],
       glow: 'glow-violet glow-bl',
     },

@@ -65,7 +65,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--brand-bright); // --brand falls just short of 4.5:1 over a glow
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
@@ -133,9 +133,23 @@ body {
   color: var(--muted) !important;
 }
 
+// Bootstrap's default link is the logo green, which is too light to read on the
+// light theme's ground (2.9:1). These are light --brand-bright and --brand.
+[data-theme='light'] {
+  --bs-link-color-rgb: 20, 108, 46;
+  --bs-link-hover-color-rgb: 24, 118, 47;
+}
+
 // The nav's primary action: a compact button beside the text links.
 .nav-cta {
   align-self: center;
+}
+
+// Without JavaScript the theme switch cannot work. The script in index.html
+// removes the class. (A <style> in <noscript> does not survive prerendering: it
+// is escaped to text, which ends <head> early for parsers that run no scripts.)
+.no-js .theme-toggle {
+  display: none !important;
 }
 
 // ----------------------------------------------------------------- layout
