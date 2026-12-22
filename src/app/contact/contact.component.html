@@ -28,6 +28,7 @@
             formControlName="name"
             aria-required="true"
             autocomplete="name"
+            maxlength="200"
             [class.is-invalid]="contactForm.controls.name.invalid && contactForm.controls.name.touched"
             [attr.aria-invalid]="
               contactForm.controls.name.invalid && contactForm.controls.name.touched ? 'true' : null
@@ -49,6 +50,7 @@
             formControlName="email"
             aria-required="true"
             autocomplete="email"
+            maxlength="254"
             [class.is-invalid]="contactForm.controls.email.invalid && contactForm.controls.email.touched"
             [attr.aria-invalid]="
               contactForm.controls.email.invalid && contactForm.controls.email.touched ? 'true' : null
@@ -76,14 +78,23 @@
         </div>
 
         <div class="col-12">
-          <label for="body" class="form-label">Your message</label>
+          <label for="body" class="form-label required">Your message</label>
           <textarea
             id="body"
             formControlName="body"
             class="form-control"
             rows="6"
-            aria-describedby="body-hint"
+            maxlength="10000"
+            aria-required="true"
+            [class.is-invalid]="contactForm.controls.body.invalid && contactForm.controls.body.touched"
+            [attr.aria-invalid]="
+              contactForm.controls.body.invalid && contactForm.controls.body.touched ? 'true' : null
+            "
+            [attr.aria-describedby]="
+              contactForm.controls.body.invalid && contactForm.controls.body.touched ? 'body-err body-hint' : 'body-hint'
+            "
             placeholder="What you're building, who it's for, your timeline, and any compliance needs (HIPAA, Part 11)."></textarea>
+          <div id="body-err" class="invalid-feedback">Please write a message.</div>
           <p id="body-hint" class="form-text text-muted-2 mb-0">Please don't include patient information.</p>
         </div>
 

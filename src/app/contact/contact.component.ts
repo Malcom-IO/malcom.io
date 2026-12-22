@@ -38,10 +38,11 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAADwMRSPJhDBDL3BT';
 })
 export class ContactComponent {
   contactForm = new FormGroup({
-    name: new FormControl('', Validators.required),
+    // The pattern refuses a value that is only spaces, as the Worker does.
+    name: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
     email: new FormControl('', [Validators.required, Validators.email]),
     subject: new FormControl(''),
-    body: new FormControl(''),
+    body: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
     website: new FormControl(''), // honeypot — humans leave this empty
   });
 
